@@ -2202,7 +2202,7 @@ Promise.race([
 ]).then(()=>{gameReady=true;$('#loader').classList.add('done');setTimeout(()=>{$('#loader').hidden=true;$('#introTap').hidden=false},300)});
 $$('[data-lang]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();setLang(b.dataset.lang)}));
 ['pointerdown','touchend'].forEach(ev=>$('#langSw').addEventListener(ev,e=>e.stopPropagation())); // tapping the switch on the first screen doesn't start the game
-window.__th={tosti,tostiPress,get AC(){return AC},lead,INST,SFX,snd,catchSnd,get leadBus(){return leadBus},get sfxBus(){return sfxBus},get songBus(){return songBus},setLang,get LANG(){return LANG},TX,NAME,THREE,get tut(){return tut},Q,renderer,scene,camera,chef,setQ:g=>{save.set.gfx=g;applyQuality()},buildSong,SONGS,travelFor,lanesFor,get state(){return state},startLevel,get G(){return G1},press,release,unlock,go,introGo,save:()=>save,songNow};
+window.__th={tosti,tostiPress,heatGlows,get AC(){return AC},lead,INST,SFX,snd,catchSnd,get leadBus(){return leadBus},get sfxBus(){return sfxBus},get songBus(){return songBus},setLang,get LANG(){return LANG},TX,NAME,THREE,get tut(){return tut},Q,renderer,scene,camera,chef,setQ:g=>{save.set.gfx=g;applyQuality()},buildSong,SONGS,travelFor,lanesFor,get state(){return state},startLevel,get G(){return G1},press,release,unlock,go,introGo,save:()=>save,songNow};
 }
 </script>
 </body>
