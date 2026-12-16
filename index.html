@@ -390,7 +390,7 @@ td.r,th.r{text-align:right}
   <h2>Pick a song</h2>
   <div class="scroller" id="cards"></div>
   <div class="lvctl">
-  <div class="seg" id="diffSeg"><button data-d="0">Easy (age 5+)</button><button data-d="1">Normal</button><button data-d="2">Hard</button></div>
+  <div class="seg" id="diffSeg"><button data-d="0">Easy</button><button data-d="1">Normal</button><button data-d="2">Hard</button></div>
   <div class="navbtns">
     <button class="round" id="cPrev" aria-label="Previous song">‹</button>
     <button class="btn" id="playBtn">Play</button>
@@ -505,7 +505,7 @@ td.r,th.r{text-align:right}
     <div class="phead"><h2>Settings</h2><button class="xbtn" aria-label="Close" data-x="title">&times;</button></div>
     <div class="flow2"><div>
     <div class="set"><label for="vMusic">Music volume</label><output id="oMusic"></output><input type="range" id="vMusic" min="0" max="1" step="0.05"></div>
-    <div class="set"><label for="vSfx">Effects and jungle volume</label><output id="oSfx"></output><input type="range" id="vSfx" min="0" max="1" step="0.05"></div>
+    <div class="set"><label for="vSfx">Effects and kitchen volume</label><output id="oSfx"></output><input type="range" id="vSfx" min="0" max="1" step="0.05"></div>
     <div class="set"><label for="vSpeed">Belt speed</label><output id="oSpeed"></output><input type="range" id="vSpeed" min="0" max="3" step="1"></div>
     <div class="set"><label for="vOff">Audio delay fix</label><output id="oOff"></output><input type="range" id="vOff" min="-150" max="150" step="10"></div>
     <p style="font-size:13px;opacity:.75;margin-top:-4px">If your hits feel early, raise the delay fix. Bluetooth headphones usually need +100 ms or more.</p>
@@ -577,7 +577,6 @@ const DUTCH={
 "Settings": "Instellingen",
 "Chef Toni makes the best tosti in town": "Chef Toni maakt de lekkerste tosti van de stad",
 "Pick a song": "Kies een liedje",
-"Easy (age 5+)": "Makkelijk (5+)",
 "Easy": "Makkelijk",
 "Normal": "Normaal",
 "Hard": "Moeilijk",
@@ -618,7 +617,7 @@ const DUTCH={
 "{song} · {score} points": "{song} · {score} punten",
 "Song cleared!": "Liedje gehaald!",
 "Song cleared": "Liedje gehaald",
-"Legendary munching!": "Legendarisch gesmikkeld!",
+"Legendary cooking!": "Legendarisch gekookt!",
 "Full combo!": "Alles geraakt!",
 "New high score! Initials": "Nieuwe topscore! Initialen",
 "Save": "Bewaar",
@@ -663,7 +662,7 @@ const DUTCH={
 "Golden Jacket": "Gouden koksbuis",
 "The logo likes attention. Lots of it, very fast.": "Het logo houdt van aandacht. Heel veel, heel snel.",
 "Bonus song: Midnight Snack": "Bonusliedje: Middernachtsnack",
-"A moth is fluttering round the kitchen. Catch it on the title screen.": "Er fladdert een mot door de keuken. Vang hem op het titelscherm.",
+"One of the red lamps over Chef Toni hides a song. Tap it on the title screen.": "Een van de rode lampen boven Chef Toni verstopt een liedje. Tik erop op het titelscherm.",
 "Head chef look": "Chef-kok-look",
 "Finish any song without dropping a single ingredient.": "Haal een liedje zonder één ingrediënt te missen.",
 "Slow Jam mode": "Slome-jam-stand",
@@ -671,7 +670,7 @@ const DUTCH={
 "Bonus song: Mega Tosti Stomp": "Bonusliedje: Mega-tostistamp",
 "Earn 5 stars on Lunch Rush.": "Haal 5 sterren bij Lunchspits.",
 "Music volume": "Volume muziek",
-"Effects and jungle volume": "Volume effecten en jungle",
+"Effects and kitchen volume": "Volume effecten en keuken",
 "Belt speed": "Snelheid band",
 "Audio delay fix": "Geluidsvertraging",
 "If your hits feel early, raise the delay fix. Bluetooth headphones usually need +100 ms or more.": "Voelen je tikken te vroeg? Zet de vertraging hoger. Bluetooth-koptelefoons hebben meestal +100 ms of meer nodig.",
@@ -713,7 +712,7 @@ const DUTCH={
 "Wait for it to reach the pan, then tap!": "Wacht tot het bij het pannetje is en tik dan!",
 "Wait for it to reach the pan, then hold!": "Wacht tot het bij het pannetje is en houd dan vast!",
 "Yum!": "Mmm!",
-"Munch!": "Smullen!",
+"Tasty!": "Lekker!",
 "Lovely!": "Heerlijk!",
 "Oops, keep your finger down until the tail is gone! Press and hold again.": "Oeps, houd je vinger erop tot de staart weg is! Houd opnieuw vast.",
 "Brilliant!": "Geweldig!",
@@ -729,13 +728,13 @@ const DUTCH={
 "Kitchen king! 100": "Keukenkoning! 100",
 "Super chef! 150": "Superkok! 150",
 "200! Unstoppable": "200! Niet te stoppen",
-"300! Mythical munching": "300! Legendarisch gesmikkel",
+"300! Mythical cooking": "300! Legendarisch gekookt",
 "25 in a row, {n}!": "25 op rij, {n}!",
 "Tosti legend {n}! 50": "Tostilegende {n}! 50",
 "100! Kitchen champion {n}": "100! Keukenkampioen {n}",
 "150! Go {n}!": "150! Hup {n}!",
 "200, {n}! Unstoppable": "200, {n}! Niet te stoppen",
-"300! {n} the mythical muncher": "300! {n} de legendarische smikkelaar",
+"300! {n} the mythical chef": "300! {n} de legendarische chef",
 "Breakfast Toast": "Ontbijttoast",
 "Butter Groove": "Botergroove",
 "Flip It Over": "Omdraaien maar",
@@ -748,13 +747,14 @@ const DUTCH={
 "Tosti Legend": "Tostilegende",
 "Midnight Snack": "Middernachtsnack",
 "Mega Tosti Stomp": "Mega-tostistamp",
-"calm": "rustig",
-"bounce": "verend",
-"latin": "latin",
-"shuffle": "shuffle",
-"rock": "rock",
-"drive": "stuwend",
-"tribal": "tribal",
+"oompah": "hoempa",
+"polka": "polka",
+"swing": "swing",
+"bossa": "bossa",
+"disco": "disco",
+"reggae": "reggae",
+"funk": "funk",
+"tango": "tango",
 "stomp": "stampend",
 "Tosti Hero for {n}": "Tosti Hero voor {n}",
 "Chef Toni's Tosti Jam with {n}": "Chef Toni's tostijam met {n}",
@@ -802,38 +802,48 @@ const ITEMS=[
 ];
 const PC={bread:['#e8b060','#fff0c8','#b8742c'],cheese:['#ffd54a','#fff2a0','#f3b62a'],ham:['#f7a8b4','#ffd8dc','#e0707e'],tomato:['#ff4a3a','#ffb04a','#c81e1e'],pineapple:['#ffe070','#fff4b0','#f6b82a']}; // hit colours
 const DEBK={bread:'leaf',cheese:'petal',ham:'petal',tomato:'drop',pineapple:'drop'}; // what flies off: crumbs, shreds, juice
-const SCALES={majp:[0,2,4,7,9],minp:[0,3,5,7,10]};
-const P1=[[0,'M'],[7,'M'],[9,'m'],[5,'M']],P2=[[0,'m'],[10,'M'],[8,'M'],[10,'M']],P3=[[0,'M'],[9,'m'],[5,'M'],[7,'M']],
-      P4=[[0,'M'],[10,'M'],[5,'M'],[0,'M']],P5=[[0,'M'],[5,'M'],[9,'m'],[7,'M']],P6=[[0,'m'],[5,'M'],[0,'m'],[7,'m']],
-      P7=[[0,'m'],[8,'M'],[3,'M'],[10,'M']],P8=[[0,'m'],[8,'M'],[10,'M'],[0,'m']];
+// lanes climb a scale from the chord's root; chords may carry a seventh
+const SCALES={major:[0,2,4,5,7,9,11],mixo:[0,2,4,5,7,9,10],dorian:[0,2,3,5,7,9,10],harm:[0,2,3,5,7,8,11],blues:[0,3,5,6,7,10],hexa:[0,2,4,7,9,11]};
+const CHQ={M:[0,4,7],m:[0,3,7],'7':[0,4,7,10],M7:[0,4,7,11],m7:[0,3,7,10]};
+const K1=[[0,'M'],[5,'M'],[7,'7'],[0,'M']],          // I IV V7 I, a fairground oompah
+      K2=[[0,'M7'],[9,'m7'],[2,'m7'],[7,'7']],       // I vi ii V, the jazz turnaround
+      K3=[[0,'m7'],[5,'m7'],[10,'7'],[3,'M7']],      // i iv VII III
+      K4=[[0,'M'],[4,'7'],[5,'M'],[5,'m']],          // I III7 IV iv
+      K5=[[2,'m7'],[7,'7'],[0,'M7'],[9,'7']],        // ii V I VI7
+      K6=[[0,'m'],[7,'m'],[8,'M7'],[5,'m7']],        // i v VI iv
+      K7=[[0,'M'],[7,'M'],[5,'M'],[7,'7']],          // I V IV V7
+      K8=[[0,'m'],[1,'M'],[0,'m'],[7,'7']];          // i bII i V7, a tango
 const SONGS=[
- {name:'Breakfast Toast',bpm:82,root:62,sc:'majp',prog:P1,lead:'marimba',gr:'calm',env:'dawn',dens:0},
- {name:'Butter Groove',bpm:92,root:57,sc:'minp',prog:P2,lead:'kalimba',gr:'bounce',env:'morning',dens:0},
- {name:'Flip It Over',bpm:100,root:65,sc:'majp',prog:P3,lead:'steel',gr:'latin',env:'noon',dens:1},
- {name:'Cheese Shuffle',bpm:106,root:60,sc:'majp',prog:P4,lead:'pluck',gr:'shuffle',env:'afternoon',dens:1},
- {name:'Ham Hop',bpm:116,root:67,sc:'majp',prog:P5,lead:'marimba',gr:'bounce',env:'golden',dens:1},
- {name:'Tomato Swing',bpm:112,root:62,sc:'minp',prog:P6,lead:'flute',gr:'shuffle',env:'overcast',dens:2},
- {name:'Rainy Day Tosti',bpm:124,root:64,sc:'minp',prog:P7,lead:'pluck',gr:'rock',env:'storm',dens:2},
- {name:'Pineapple Tango',bpm:128,root:58,sc:'majp',prog:P1,lead:'steel',gr:'latin',env:'sunset',dens:2},
- {name:'Lunch Rush',bpm:140,root:57,sc:'minp',prog:P8,lead:'pluck',gr:'drive',env:'dusk',dens:3},
- {name:'Tosti Legend',bpm:150,root:62,sc:'minp',prog:P7,lead:'bell',gr:'drive',env:'night',dens:3},
- {name:'Midnight Snack',bpm:120,root:66,sc:'minp',prog:P6,lead:'kalimba',gr:'tribal',env:'moth',dens:2,secret:'moth'},
- {name:'Mega Tosti Stomp',bpm:96,root:52,sc:'minp',prog:P8,lead:'bell',gr:'stomp',env:'ancient',dens:3,secret:'mega'}
+ {name:'Breakfast Toast',bpm:84,root:60,sc:'hexa',prog:K1,lead:'toypiano',gr:'oompah',env:'dawn',dens:0},
+ {name:'Butter Groove',bpm:90,root:55,sc:'dorian',prog:K3,lead:'organ',gr:'funk',env:'morning',dens:0},
+ {name:'Flip It Over',bpm:100,root:62,sc:'mixo',prog:K7,lead:'accordion',gr:'polka',env:'noon',dens:1},
+ {name:'Cheese Shuffle',bpm:104,root:58,sc:'major',prog:K2,lead:'glass',gr:'swing',env:'afternoon',dens:1},
+ {name:'Ham Hop',bpm:116,root:64,sc:'hexa',prog:K4,lead:'whistle',gr:'disco',env:'golden',dens:1},
+ {name:'Tomato Swing',bpm:110,root:57,sc:'major',prog:K5,lead:'organ',gr:'swing',env:'overcast',dens:2},
+ {name:'Rainy Day Tosti',bpm:122,root:63,sc:'dorian',prog:K6,lead:'bottle',gr:'reggae',env:'storm',dens:2},
+ {name:'Pineapple Tango',bpm:126,root:62,sc:'harm',prog:K8,lead:'accordion',gr:'tango',env:'sunset',dens:2},
+ {name:'Lunch Rush',bpm:140,root:57,sc:'mixo',prog:K7,lead:'whistle',gr:'polka',env:'dusk',dens:3},
+ {name:'Tosti Legend',bpm:148,root:62,sc:'blues',prog:K3,lead:'organ',gr:'funk',env:'night',dens:3},
+ {name:'Midnight Snack',bpm:118,root:65,sc:'dorian',prog:K6,lead:'bottle',gr:'bossa',env:'moth',dens:2,secret:'moth'},
+ {name:'Mega Tosti Stomp',bpm:96,root:52,sc:'harm',prog:K8,lead:'accordion',gr:'stomp',env:'ancient',dens:3,secret:'mega'}
 ];
 // a song of their own: everything about it comes from the letters of the name, so the same name always gives the same tune
 if(NAME){let h=2166136261;for(const ch of NAME.toLowerCase())h=Math.imul(h^ch.codePointAt(0),16777619)>>>0;
  const pick=(a,k)=>a[(h>>>k)%a.length];
  if(save.selOwn){save.sel=SONGS.length;delete save.selOwn;persist()}
- SONGS.push({name:NAME+(/s$/i.test(NAME)?"' Song":"'s Song"),bpm:88+(h%5)*5,root:57+(h>>>3)%10,sc:pick(['majp','majp','minp'],5),prog:pick([P1,P3,P4,P5],7),lead:pick(['marimba','kalimba','steel','bell','flute'],9),gr:pick(['calm','bounce','latin','shuffle'],11),env:pick(['dawn','morning','golden','sunset','noon'],13),dens:1,personal:true,seed:h})}
+ SONGS.push({name:NAME+(/s$/i.test(NAME)?"' Song":"'s Song"),bpm:88+(h%5)*5,root:57+(h>>>3)%10,sc:pick(['hexa','major','mixo','dorian'],5),prog:pick([K1,K2,K5,K7],7),lead:pick(['toypiano','glass','accordion','whistle','bottle','organ'],9),gr:pick(['oompah','swing','bossa','disco','reggae'],11),env:pick(['dawn','morning','golden','sunset','noon'],13),dens:1,personal:true,seed:h})}
+// steps 0-15 of a bar: k kick (stock pot), s snare (frying pan), rim (spoon on glass), cl (wooden spoons), tom (roasting tin),
+// sh whisk, cg saucepans, st off-beat accordion stabs, bs/bn bass steps and the interval each plays
 const GROOVES={
- calm:{k:[0,10],rim:[4,12],sh:[0,2,4,6,8,10,12,14],cg:[6,14],bs:[0,10],bn:[0,7]},
- bounce:{k:[0,6,8],s:[4,12],sh:[...Array(16).keys()],shv:.6,cg:[3,7,11,15],bs:[0,6,8,14],bn:[0,0,7,12]},
- latin:{k:[0,3,8,11],cl:[0,3,6,10,12],cg:[2,6,7,14,15],sh:[0,2,4,6,8,10,12,14],bs:[0,3,8,11],bn:[0,7,0,7]},
- shuffle:{swing:.55,k:[0,8],s:[4,12],sh:[0,2,4,6,8,10,12,14],cg:[10,14],bs:[0,6,8,14],bn:[0,7,0,12]},
- rock:{k:[0,7,8,10],s:[4,12],sh:[0,2,4,6,8,10,12,14],bs:[0,2,4,6,8,10,12,14],bn:[0,0,0,0,0,0,7,7]},
- drive:{k:[0,4,8,12],s:[4,12],sh:[...Array(16).keys()],shv:.7,cg:[2,10],bs:[2,6,10,14],bn:[0,0,7,0]},
- tribal:{k:[0,8,11],tom:[4,6,12,14,15],sh:[0,2,4,6,8,10,12,14],cg:[3,7,10],bs:[0,8,11],bn:[0,0,7]},
- stomp:{k:[0,4,8,12],big:1,s:[12],tom:[14,15],sh:[2,6,10,14],bs:[0,4,8,12],bn:[0,0,0,7]}
+ oompah:{k:[0,8],cl:[4,12],st:[4,12],sh:[2,6,10,14],shv:.6,bs:[0,8],bn:[0,7]},
+ polka:{k:[0,4,8,12],st:[2,6,10,14],sh:[2,6,10,14],s:[4,12],bs:[0,4,8,12],bn:[0,7,0,7]},
+ swing:{swing:.6,k:[0,10],rim:[4,12],sh:[0,4,6,8,12,14],shv:.8,bs:[0,4,8,12],bn:[0,4,7,9]},
+ bossa:{k:[0,6,8,14],rim:[0,6,12],cl:[3,10],sh:[0,2,4,6,8,10,12,14],bs:[0,6,8,14],bn:[0,7,7,0]},
+ disco:{k:[0,4,8,12],s:[4,12],sh:[2,6,10,14],shv:1.3,cg:[7,15],bs:[0,2,4,6,8,10,12,14],bn:[0,12,0,12,0,12,0,12]},
+ reggae:{k:[8],s:[8],st:[4,12],sh:[2,6,10,14],rim:[14],bs:[0,3,6,10],bn:[0,0,7,5]},
+ funk:{k:[0,3,10],s:[4,12],sh:[...Array(16).keys()],shv:.55,cg:[7,15],bs:[0,3,6,10,11],bn:[0,0,12,10,7]},
+ tango:{k:[0,8],cl:[0,6,8,12],st:[0,6,8,12],sh:[4,12],bs:[0,6,8,12],bn:[0,0,7,7]},
+ stomp:{k:[0,4,8,12],big:1,s:[4,12],tom:[14,15],st:[2,10],sh:[2,6,10,14],bs:[0,4,8,12],bn:[0,0,0,7]}
 };
 const RHY=[
  [[1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0],[1,0,0,0,0,0,0,0,1,0,0,0,1,0,0,0],[1,0,0,0,1,0,0,0,1,0,0,0,0,0,0,0]],
@@ -853,7 +863,7 @@ const ENVS={
  sunset:{top:'#3b2d6b',mid:'#e8607a',bot:'#ffb36b',fog:'#a85e70',sun:[.2,.06,-1],sunC:'#ff9a5a',L:['#ffb8b0','#2e2030',.85,'#ff8a5a',1.25],p:'mote',snd:['chop','clink','ding'],sw:'linear-gradient(160deg,#3b2d6b,#e8607a 60%,#ffb36b)'},
  dusk:{top:'#1d1430',mid:'#7a2e3a',bot:'#c4593e',fog:'#4d2630',sun:[-.2,.03,-1],sunC:'#ff6a3a',L:['#c88a90','#1c1218',.7,'#ff7040',.9],p:'mote',snd:['sizzle','bubble'],sw:'linear-gradient(160deg,#1d1430,#7a2e3a 60%,#c4593e)'},
  night:{top:'#050a1a',mid:'#0f2140',bot:'#1d3a4a',fog:'#0d1e2a',sun:[.3,.5,-1],sunC:'#e8f0ff',moon:1,L:['#7a9ad0','#0a1410',.6,'#a8c0ff',.55],p:'firefly',stars:1,snd:['bubble','tick'],sw:'linear-gradient(160deg,#050a1a,#0f2140 60%,#1d3a4a)'},
- moth:{top:'#0b0620',mid:'#2a1650',bot:'#4a2b6a',fog:'#1e1236',sun:[-.3,.45,-1],sunC:'#f0e0ff',moon:1,L:['#a088d0','#120a1a',.6,'#d0b8ff',.55],p:'firefly',stars:1,moths:1,snd:['tick','bubble'],sw:'linear-gradient(160deg,#0b0620,#2a1650 60%,#4a2b6a)'},
+ moth:{top:'#0b0620',mid:'#2a1650',bot:'#4a2b6a',fog:'#1e1236',sun:[-.3,.45,-1],sunC:'#f0e0ff',moon:1,L:['#a088d0','#120a1a',.6,'#d0b8ff',.55],p:'firefly',stars:1,snd:['tick','bubble'],sw:'linear-gradient(160deg,#0b0620,#2a1650 60%,#4a2b6a)'},
  ancient:{top:'#4a3a2a',mid:'#c48a4a',bot:'#f0c27a',fog:'#9a6e44',sun:[.2,.2,-1],sunC:'#ffd08a',L:['#f0d0a0','#2a2014',.95,'#ffc070',1.2],p:'dust',snd:['sizzle'],sw:'linear-gradient(160deg,#4a3a2a,#c48a4a 60%,#f0c27a)'}
 };
 // per-environment look: grade = [highlight tint, shadow tint, amount], cov = cloud cover threshold (lower = more cloud), cb = cloud brightness
@@ -876,7 +886,7 @@ const FACTS=[
 ];
 const SECRETS=[
  {k:'gold',n:'Golden Jacket',h:'The logo likes attention. Lots of it, very fast.'},
- {k:'moth',n:'Bonus song: Midnight Snack',h:'A moth is fluttering round the kitchen. Catch it on the title screen.'},
+ {k:'moth',n:'Bonus song: Midnight Snack',h:'One of the red lamps over Chef Toni hides a song. Tap it on the title screen.'},
  {k:'maned',n:'Head chef look',h:'Finish any song without dropping a single ingredient.'},
  {k:'slow',n:'Slow Jam mode',h:'Good chefs are patient. Press and hold Chef Toni on the title screen.'},
  {k:'mega',n:'Bonus song: Mega Tosti Stomp',h:'Earn 5 stars on Lunch Rush.'}
@@ -919,73 +929,106 @@ function initAudio(){
  const conv=AC.createConvolver();conv.buffer=ir;revIn=AC.createGain();revIn.gain.value=.3;revIn.connect(conv);conv.connect(comp);
  musicBus=AC.createGain();musicBus.connect(comp);sfxBus=AC.createGain();sfxBus.connect(comp);
  ambBus=AC.createGain();ambBus.connect(sfxBus);leadBus=AC.createGain();leadBus.gain.value=1.1;leadBus.connect(musicBus);
- applyVol();loadSounds();
+ applyVol();
  if(AC.state==='suspended')AC.resume();
 }
-/* recorded sound effects (CC0, see sounds/CREDITS.txt). Each falls back to its synthesised version until it has loaded. */
-const SND={},SND_FILES=['munch1','munch2','munch3','munch4','rustle','snap','click','tap','confirm','sparkle'];
-const MUNCH_G=[0,.56,1,1.5,1.2]; // evens out the loudness of the four bites
-// download straight away; decode once the first tap has created the audio context
-const SND_RAW=Object.fromEntries(SND_FILES.map(n=>[n,fetch('/sounds/'+n+'.mp3').then(r=>r.ok?r.arrayBuffer():Promise.reject()).catch(()=>null)]));
-function loadSounds(){SND_FILES.forEach(n=>SND_RAW[n].then(b=>b&&new Promise((res,rej)=>AC.decodeAudioData(b.slice(0),res,rej))).then(buf=>{if(buf)SND[n]=buf}).catch(()=>{}))}
-function snd(n,t,v=1,rate=1){const b=SND[n];if(!b||!AC)return false;const s=AC.createBufferSource();s.buffer=b;s.playbackRate.value=rate;s.connect(G(sfxBus,v));s.start(Math.max(t||0,AC.currentTime));return true}
-function munch(t,heavy){const i=1+Math.random()*4|0;return snd('munch'+i,t,MUNCH_G[i]*.5,(heavy?.86:1)*rnd(.93,1.1))}
+/* sound effects, all made on the spot: no recordings. snd(name,…) plays one by name. */
+const KS={
+ rustle:(t,v,r)=>SFX.rustle(t,v*1.2),
+ snap:(t,v,r)=>SFX.snap(t,v,r),
+ click:(t,v,r)=>{const g=G(sfxBus);H(g,t,.001,v*.5,.035);O('triangle',1250*r,t,.05,g);const g2=G(sfxBus);H(g2,t,.001,v*.2,.012);Nz(t,.02,F('bandpass',2200*r,2,g2))}, // a wooden spoon tap
+ tap:(t,v,r)=>{const g=G(sfxBus);H(g,t,.001,v*1.1,.07);[1046,1663].forEach((f,i)=>O('sine',f*r,t,.09,G(g,i?.5:1)))}, // a tap on a pot lid
+ confirm:(t,v,r)=>{const g=G(sfxBus);send(g,.3);H(g,t,.001,v*.65,.7);[2637,2637*2.76,2637*5.4].forEach((f,i)=>O('sine',f*r,t,.8,G(g,[1,.35,.12][i])))}, // the service bell on the pass
+ sparkle:(t,v,r)=>{[84,88,91,96,100].forEach((m,i)=>lead(t+i*.06,m+12*Math.log2(r),'glass',v*.3,0,sfxBus))} // wine glasses chiming upwards
+};
+function snd(n,t,v=1,rate=1){const f=AC&&KS[n];if(!f)return false;f(Math.max(t||0,AC.currentTime),v,rate);return true}
+// every ingredient lands in a hot pan: a tss of butter, a tiny tink of the pan, then its own sound
+function catchSnd(t,k){
+ const s=G(sfxBus,0);s.gain.setValueAtTime(.0001,t);s.gain.exponentialRampToValueAtTime(.09,t+.01);s.gain.exponentialRampToValueAtTime(.0001,t+.22);Nz(t,.25,F('highpass',4200,.6,s));
+ const p=G(sfxBus);H(p,t,.001,.05,.08);O('sine',2600*rnd(.97,1.03),t,.1,p);
+ const g=G(sfxBus);
+ if(k==='bread'){H(g,t,.004,.35,.09);Nz(t,.12,F('lowpass',450,.8,g));SFX.rustle(t+.01,.22)} // a soft fwump and a crunch
+ else if(k==='cheese'){H(g,t,.003,.3,.12);const x=O('sine',340,t,.15,g);x.frequency.exponentialRampToValueAtTime(130,t+.1)} // a gooey splat
+ else if(k==='ham'){H(g,t,.001,.3,.06);Nz(t,.08,F('bandpass',1100,1,g));const g2=G(sfxBus);H(g2,t,.002,.2,.07);O('sine',190,t,.09,g2)} // a slap
+ else{const hi=k==='pineapple';H(g,t,.002,.25,.1);const x=O('sine',hi?560:420,t,.13,g);x.frequency.exponentialRampToValueAtTime(hi?1300:900,t+.08); // a juicy plop
+  const g2=G(sfxBus);H(g2,t,.002,.12,.12);Nz(t,.14,F('bandpass',hi?2600:1400,1.2,g2))}}
 function applyVol(){if(!AC)return;musicBus.gain.value=save.set.music;sfxBus.gain.value=save.set.sfx}
 function G(dest,v=1){const g=AC.createGain();g.gain.value=v;g.connect(dest);return g}
 function O(type,f,t,dur,dest){const o=AC.createOscillator();o.type=type;o.frequency.setValueAtTime(f,t);o.connect(dest);o.start(t);o.stop(t+dur+.05);return o}
 function Nz(t,dur,dest){const s=AC.createBufferSource();s.buffer=NB;s.connect(dest);s.start(t,Math.random()*(4-Math.min(3.9,dur+.1)),dur+.05);return s}
 function F(type,f,q,dest){const b=AC.createBiquadFilter();b.type=type;b.frequency.value=f;b.Q.value=q;b.connect(dest);return b}
+function H(g,t,a,p,d){g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(p,t+a);g.gain.setTargetAtTime(0,t+a,d/3)} // like E, but a linear attack and a smooth decay: louder and more predictable for short hits
 function E(g,t,a,p,d){g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(p,.0002),t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+d)}
 function send(n,a){const g=AC.createGain();g.gain.value=a;n.connect(g);g.connect(revIn)}
+/* the kitchen band: pots for drums, a whisk for the hi-hat, spoons, pans, a little tuba and a radio organ */
 const INST={
- kick(t,o,v=.9,big){const g=G(o);E(g,t,.004,v,big?.7:.34);const x=O('sine',big?120:150,t,big?.8:.4,g);x.frequency.exponentialRampToValueAtTime(big?30:44,t+(big?.25:.12));if(big){const g2=G(o);E(g2,t,.003,v*.5,.25);Nz(t,.3,F('lowpass',300,.7,g2))}},
- snare(t,o,v=.6){const g=G(o);E(g,t,.002,v*.5,.17);Nz(t,.2,F('highpass',1400,.7,g));const g2=G(o);E(g2,t,.002,v*.38,.09);const x=O('triangle',210,t,.12,g2);x.frequency.exponentialRampToValueAtTime(150,t+.08)},
- rim(t,o,v=.4){const g=G(o);E(g,t,.001,v*.45,.035);O('triangle',1750,t,.05,g);const g2=G(o);E(g2,t,.001,v*.3,.02);Nz(t,.03,F('bandpass',2600,3,g2))},
- clave(t,o,v=.4){const g=G(o);E(g,t,.001,v*.45,.06);O('sine',2450,t,.08,g)},
- shaker(t,o,v=.25){const g=G(o);E(g,t,.012,v*.3,.05);Nz(t,.08,F('bandpass',6800,1,g))},
- conga(t,o,v=.5,hi){const f=hi?340:228;const g=G(o);E(g,t,.002,v*.55,.26);const x=O('sine',f*1.45,t,.3,g);x.frequency.exponentialRampToValueAtTime(f,t+.025);const g2=G(o);E(g2,t,.001,v*.22,.015);Nz(t,.03,F('bandpass',1800,1.5,g2))},
- tom(t,o,v=.6,f=105){const g=G(o);E(g,t,.003,v*.7,.42);const x=O('sine',f*1.7,t,.5,g);x.frequency.exponentialRampToValueAtTime(f,t+.06)},
- bass(t,o,m,dur,v=.5){const f=mtof(m),g=G(o),lp=AC.createBiquadFilter();lp.type='lowpass';lp.Q.value=3;lp.frequency.setValueAtTime(1200,t);lp.frequency.exponentialRampToValueAtTime(260,t+.25);lp.connect(g);
-  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v*.5,t+.012);g.gain.setTargetAtTime(v*.28,t+.05,.15);g.gain.setTargetAtTime(.0001,t+dur,.05);
-  O('triangle',f,t,dur+.3,lp);O('sine',f,t,dur+.3,g)},
- pad(t,o,ms,dur,v=.1){const g=G(o,0),lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=950;lp.Q.value=.4;lp.connect(g);send(g,.7);
-  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.5);g.gain.setValueAtTime(v,t+Math.max(.6,dur-.1));g.gain.linearRampToValueAtTime(0,t+dur+.5);
-  for(const m of ms)for(const dt of [-8,8]){const x=O('sawtooth',mtof(m),t,dur+.6,lp);x.detune.value=dt}},
- gust(t,o){const g=G(o,0);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.18,t+.5);g.gain.linearRampToValueAtTime(0,t+.75);const b=AC.createBiquadFilter();b.type='bandpass';b.Q.value=1;b.frequency.setValueAtTime(400,t);b.frequency.exponentialRampToValueAtTime(5000,t+.7);b.connect(g);Nz(t,.8,b)}
+ kick(t,o,v=.9,big){ // a stock pot hit with a soft mallet
+  const g=G(o);E(g,t,.003,v,big?.6:.28);const x=O('sine',big?100:92,t,big?.7:.35,g);x.frequency.exponentialRampToValueAtTime(big?34:48,t+(big?.22:.1));
+  const g2=G(o);E(g2,t,.002,v*.18,.09);O('sine',big?190:176,t,.12,g2);
+  const g3=G(o);E(g3,t,.001,v*.25,.02);Nz(t,.03,F('lowpass',900,.8,g3))},
+ snare(t,o,v=.6){ // a slap on a frying pan
+  const g=G(o);E(g,t,.002,v*.42,.12);Nz(t,.15,F('bandpass',1900,.8,g));
+  const g2=G(o);E(g2,t,.001,v*.2,.16);[523,829,1371].forEach((f,i)=>O('sine',f,t,.2,G(g2,[1,.6,.35][i])))},
+ rim(t,o,v=.4){const g=G(o);send(g,.2);E(g,t,.001,v*.25,.14);[3136,4706].forEach((f,i)=>O('sine',f,t,.16,G(g,i?.4:1)))}, // a spoon on a glass
+ clave(t,o,v=.4){const g=G(o);E(g,t,.001,v*.5,.04);O('triangle',880,t,.06,g);const g2=G(o);E(g2,t,.001,v*.2,.015);Nz(t,.02,F('bandpass',1500,2,g2))}, // two wooden spoons
+ shaker(t,o,v=.25){const g=G(o,0);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v*.28,t+.025);g.gain.exponentialRampToValueAtTime(.0001,t+.09);const b=F('bandpass',4200,1.2,g);b.frequency.setValueAtTime(3000,t);b.frequency.exponentialRampToValueAtTime(7500,t+.08);Nz(t,.11,b)}, // a whisk swished round a bowl
+ conga(t,o,v=.5,hi){const f=hi?392:294;const g=G(o);E(g,t,.002,v*.45,.18);O('sine',f,t,.22,g);O('sine',f*2.13,t,.1,G(g,.25))}, // two small saucepans
+ tom(t,o,v=.6,f=105){const g=G(o);E(g,t,.003,v*.6,.5);const x=O('sine',f*1.3,t,.55,g);x.frequency.exponentialRampToValueAtTime(f,t+.04);O('sine',f*1.51,t,.4,G(g,.3))}, // a big roasting tin
+ bass(t,o,m,dur,v=.5){ // a little tuba: soft attack, round tone
+  const f=mtof(m),g=G(o,0),lp=F('lowpass',520,1.2,g),d=Math.max(dur,.1);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v*.42,t+.035);g.gain.setTargetAtTime(v*.3,t+.06,.1);g.gain.setTargetAtTime(.0001,t+d,.04);
+  O('sawtooth',f,t,d+.3,lp);O('sine',f,t,d+.3,G(g,.6))},
+ pad(t,o,ms,dur,v=.1){ // a kitchen-radio organ holding the chord, with a slow wobble
+  const g=G(o,0),lp=F('lowpass',1700,.5,g);send(g,.5);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*.6,t+.15);g.gain.setValueAtTime(v*.6,t+Math.max(.2,dur-.1));g.gain.linearRampToValueAtTime(0,t+dur+.3);
+  O('sine',5.8,t,dur+.4,G(g.gain,v*.1));
+  for(const m of ms){O('sine',mtof(m),t,dur+.4,lp);O('square',mtof(m)*2,t,dur+.4,G(lp,.06))}},
+ stab(t,o,ms,v=.3){ // a short accordion chord on the off-beat
+  const g=G(o);E(g,t,.008,v*.2,.13);const bp=F('bandpass',1300,.6,g);for(const m of ms)for(const dt of [-6,6]){const x=O('sawtooth',mtof(m+12),t,.2,bp);x.detune.value=dt}},
+ gust(t,o){const g=G(o);send(g,.6);E(g,t,.002,.05,1.2);[2093,2093*2.76,2093*5.4].forEach((f,i)=>O('sine',f,t,1.3,G(g,[1,.3,.12][i])))} // the oven timer dings at the end of each part
 };
-const PARTS={marimba:[[1,1,.9],[4,.22,.09],[9.9,.05,.03]],kalimba:[[1,1,1.3],[5.4,.25,.12],[2.01,.1,.4]],steel:[[1,1,1.1],[2,.45,.6],[3,.25,.35],[4.1,.12,.2]],bell:[[1,1,1.8],[2.76,.4,.8],[5.4,.2,.4],[8.9,.08,.2]]};
+const PARTS={toypiano:[[1,1,.9],[4.17,.3,.12],[9.4,.08,.04]],glass:[[1,1,2.2],[2.32,.3,1.1],[4.25,.1,.5]]};
 function lead(t,m,tim,v=.5,dur=0,dest=leadBus){
  const f=mtof(m),g=G(dest,0);send(g,.3);g.gain.setValueAtTime(v,t);
  const P=PARTS[tim];
- if(P){
-  const strike=(tt,amp)=>{for(const [r,a,d] of P){const pg=G(g,0);pg.gain.setValueAtTime(.0001,tt);pg.gain.exponentialRampToValueAtTime(a*amp,tt+.004);pg.gain.exponentialRampToValueAtTime(.0001,tt+.004+d);O('sine',f*r,tt,d+.05,pg)}};
+ if(P){ // struck: a toy piano, or a wet finger round a wine glass
+  const strike=(tt,amp)=>{for(const [r,a,d] of P){const pg=G(g,0);pg.gain.setValueAtTime(.0001,tt);pg.gain.exponentialRampToValueAtTime(a*amp,tt+(tim==='glass'?.012:.003));pg.gain.exponentialRampToValueAtTime(.0001,tt+.004+d);O('sine',f*r,tt,d+.05,pg)}};
   strike(t,1);
-  if(dur>.25){const step=tim==='bell'?.3:.14;for(let k=step;k<dur;k+=step)strike(t+k,.5)}
- }else if(tim==='pluck'){
-  const lp=AC.createBiquadFilter();lp.type='lowpass';lp.Q.value=2;lp.frequency.setValueAtTime(3600,t);lp.frequency.exponentialRampToValueAtTime(500,t+.35);
-  const pg=G(g,0);lp.connect(pg);const hold=Math.max(dur,.05);
-  pg.gain.setValueAtTime(.0001,t);pg.gain.exponentialRampToValueAtTime(.55,t+.005);pg.gain.setTargetAtTime(dur>0?.25:.0001,t+.01,dur>0?.4:.18);pg.gain.setTargetAtTime(.0001,t+hold,.08);
-  O('sawtooth',f,t,hold+.6,lp);const x=O('square',f*1.003,t,hold+.6,lp);x.detune.value=4;
- }else{ // flute
-  const pg=G(g,0),hold=Math.max(dur,.3);pg.gain.setValueAtTime(0,t);pg.gain.linearRampToValueAtTime(.5,t+.05);pg.gain.setValueAtTime(.42,t+hold);pg.gain.linearRampToValueAtTime(0,t+hold+.15);
-  const x=O('sine',f,t,hold+.2,pg);const lg=G(x.frequency,f*.012);O('sine',5.2,t,hold+.2,lg);O('triangle',f*2,t,hold+.2,G(pg,.08));
-  const ng=G(g,0);ng.gain.setValueAtTime(0,t);ng.gain.linearRampToValueAtTime(.05,t+.03);ng.gain.linearRampToValueAtTime(.015,t+.12);ng.gain.linearRampToValueAtTime(0,t+hold+.1);Nz(t,hold+.2,F('bandpass',f*2,6,ng));
+  if(dur>.25){const step=tim==='glass'?.35:.15;for(let k=step;k<dur;k+=step)strike(t+k,.45)}
+ }else if(tim==='accordion'){ // reeds: two detuned saws through a bellows filter, with a wobble
+  const hold=Math.max(dur,.18),pg=G(g,0),bp=F('bandpass',1500,.5,pg);
+  pg.gain.setValueAtTime(0,t);pg.gain.linearRampToValueAtTime(.62,t+.02);pg.gain.setValueAtTime(.55,t+hold);pg.gain.linearRampToValueAtTime(0,t+hold+.08);
+  for(const dt of [-7,7]){const x=O('sawtooth',f,t,hold+.15,bp);x.detune.value=dt}O('square',f/2,t,hold+.15,G(bp,.25));O('sine',6,t,hold+.15,G(pg.gain,.05));
+ }else if(tim==='organ'){ // drawbars: root, octave, twelfth and fifteenth, a key click and a fast wobble
+  const hold=Math.max(dur,.15),pg=G(g,0);pg.gain.setValueAtTime(0,t);pg.gain.linearRampToValueAtTime(.42,t+.006);pg.gain.setValueAtTime(.36,t+hold);pg.gain.linearRampToValueAtTime(0,t+hold+.06);
+  [[1,1],[2,.5],[3,.28],[4,.15]].forEach(([r,a])=>O('sine',f*r,t,hold+.1,G(pg,a)));const ck=G(g);E(ck,t,.001,.06,.01);Nz(t,.02,F('bandpass',3000,1,ck));O('sine',6.7,t,hold+.1,G(pg.gain,.05));
+ }else if(tim==='bottle'){ // blowing across the top of a bottle: breathy and soft
+  const hold=Math.max(dur,.22),pg=G(g,0);pg.gain.setValueAtTime(0,t);pg.gain.linearRampToValueAtTime(.5,t+.035);pg.gain.setValueAtTime(.42,t+hold);pg.gain.linearRampToValueAtTime(0,t+hold+.12);
+  O('sine',f,t,hold+.2,pg);O('sine',f*3,t,hold+.2,G(pg,.04));
+  const ng=G(g,0);ng.gain.setValueAtTime(0,t);ng.gain.linearRampToValueAtTime(.09,t+.02);ng.gain.linearRampToValueAtTime(.025,t+.1);ng.gain.linearRampToValueAtTime(0,t+hold+.1);Nz(t,hold+.2,F('bandpass',f,8,ng));
+ }else{ // whistle: kettle-bright, scooping up into each note
+  const hold=Math.max(dur,.16),pg=G(g,0);pg.gain.setValueAtTime(0,t);pg.gain.linearRampToValueAtTime(.36,t+.02);pg.gain.setValueAtTime(.3,t+hold);pg.gain.linearRampToValueAtTime(0,t+hold+.07);
+  const x=O('sine',f*.89,t,hold+.15,pg);x.frequency.exponentialRampToValueAtTime(f,t+.06);
+  const lg=G(x.frequency,0);lg.gain.setValueAtTime(0,t);lg.gain.linearRampToValueAtTime(f*.018,t+.25);O('sine',7,t,hold+.15,lg);
+  const ng=G(g,0);ng.gain.setValueAtTime(.03,t);ng.gain.linearRampToValueAtTime(0,t+hold+.07);Nz(t,hold+.15,F('bandpass',f*2,5,ng));
  }
  return g;
 }
 const SFX={
- rustle(t,v=.3){for(let i=0;i<4;i++){const tt=t+i*.017+Math.random()*.01,g=G(sfxBus);E(g,tt,.002,v*(1-i*.18),.025+Math.random()*.02);Nz(tt,.06,F('bandpass',2500+Math.random()*3500,.9,g))}},
+ rustle(t,v=.3){for(let i=0;i<5;i++){const tt=t+i*.022+Math.random()*.012,g=G(sfxBus);H(g,tt,.001,v*(1-i*.15)*.8,.018+Math.random()*.015);Nz(tt,.04,F('bandpass',1800+Math.random()*3000,1.4,g))}}, // toast crunching
  thock(t,v=.5){const g=G(sfxBus);E(g,t,.002,v*.6,.11);const x=O('sine',290,t,.15,g);x.frequency.exponentialRampToValueAtTime(110,t+.09);const g2=G(sfxBus);E(g2,t,.001,v*.3,.02);Nz(t,.03,F('lowpass',1700,.7,g2));const g3=G(sfxBus);E(g3,t+.015,.01,v*.16,.08);const b=AC.createBiquadFilter();b.type='bandpass';b.Q.value=2.5;b.frequency.setValueAtTime(700,t);b.frequency.exponentialRampToValueAtTime(2400,t+.1);b.connect(g3);Nz(t+.015,.1,b)},
  sizzle(t,v=.4,d=.9){const g=G(sfxBus,0);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*.32,t+.03);g.gain.setTargetAtTime(0,t+.15,d*.35);Nz(t,d+.3,F('highpass',3200,.5,g));for(let i=0;i<9;i++){const tt=t+Math.random()*d,g2=G(sfxBus);E(g2,tt,.001,v*rnd(.08,.18),.012);Nz(tt,.02,F('bandpass',rnd(2500,6000),2,g2))}},
  pop(t,v=.3){const g=G(sfxBus);E(g,t,.002,v*.35,.06);const x=O('sine',700,t,.08,g);x.frequency.exponentialRampToValueAtTime(1500,t+.05)},
- snap(t,v=.5){[0,.028].forEach((d,i)=>{const g=G(sfxBus);E(g,t+d,.001,v*(i?.32:.6),.025);Nz(t+d,.04,F('highpass',2300,.8,g))});const g=G(sfxBus);E(g,t,.002,v*.4,.1);const x=O('sine',120,t,.12,g);x.frequency.exponentialRampToValueAtTime(60,t+.1)},
+ snap(t,v=.5,r=1){const g=G(sfxBus);H(g,t,.001,v*.42,.13);[233,371,557].forEach((f,i)=>O('sine',f*r,t,.16,G(g,[1,.5,.3][i])));const g2=G(sfxBus);H(g2,t,.002,v*.3,.05);Nz(t,.07,F('lowpass',800,.7,g2))}, // a dull clonk on a pan
+ clatter(t,v=.6){[0,.09,.16,.22,.3].forEach((d,i)=>{const g=G(sfxBus);send(g,.25);H(g,t+d,.001,v*(.5-i*.08),.3-i*.04);[311,497,743,1093].forEach((f,j)=>O('sine',f*(1-i*.05)*rnd(.97,1.03),t+d,.32,G(g,[1,.6,.4,.25][j])))});
+  const g=G(sfxBus);H(g,t,.002,v*.4,.1);Nz(t,.12,F('lowpass',700,.7,g))}, // a stack of pans hits the floor
  sour(t,m){const g=G(sfxBus);E(g,t,.005,.1,.22);const lp=F('lowpass',700,1,g);O('square',mtof(m-1),t,.28,lp);O('square',mtof(m)*1.03,t,.28,lp)},
  whoosh(t,v=.4,d=.7){const g=G(sfxBus,0);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*.5,t+d*.6);g.gain.linearRampToValueAtTime(0,t+d);const b=AC.createBiquadFilter();b.type='bandpass';b.Q.value=1.2;b.frequency.setValueAtTime(300,t);b.frequency.exponentialRampToValueAtTime(4500,t+d);b.connect(g);Nz(t,d+.1,b)},
- chime(t,ms,v=.22){ms.forEach((m,i)=>lead(t+i*.075,m,'bell',v,0,sfxBus))},
- call(t,v=.15){const g=G(sfxBus,0);send(g,.6);const bp=F('bandpass',1250,.7,g);const x=O('sine',560,t,1.35,bp);
-  x.frequency.linearRampToValueAtTime(720,t+.32);x.frequency.exponentialRampToValueAtTime(1500,t+.44);x.frequency.linearRampToValueAtTime(1380,t+1.2);
-  const lg=G(x.frequency,0);lg.gain.setValueAtTime(0,t);lg.gain.linearRampToValueAtTime(28,t+.6);O('sine',6.2,t,1.35,lg);
-   g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.08);g.gain.linearRampToValueAtTime(v*.7,t+.34);g.gain.linearRampToValueAtTime(v,t+.48);g.gain.linearRampToValueAtTime(0,t+1.28)},
+ chime(t,ms,v=.22){ms.forEach((m,i)=>lead(t+i*.075,m,'glass',v,0,sfxBus))},
+ call(t,v=.15){const g=G(sfxBus,0);send(g,.5); // a slide whistle: whee-oo-whee!
+  const x=O('sine',700,t,1.1,g);x.frequency.exponentialRampToValueAtTime(1700,t+.35);x.frequency.exponentialRampToValueAtTime(1100,t+.55);x.frequency.exponentialRampToValueAtTime(2100,t+.9);
+  O('sine',1400,t,1.1,G(g,.08)).frequency.exponentialRampToValueAtTime(4200,t+.9);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*.9,t+.06);g.gain.setValueAtTime(v*.9,t+.85);g.gain.linearRampToValueAtTime(0,t+1.05)},
  thunder(t){const g=G(sfxBus,0);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.65,t+.08);g.gain.exponentialRampToValueAtTime(.001,t+3.3);Nz(t,3.4,F('lowpass',200,.6,g))},
  click(){if(!AC)return;snd('click',AC.currentTime,.45,rnd(.96,1.06))||INST.clave(AC.currentTime,sfxBus,.25)},
  confirm(){if(!AC)return;snd('confirm',AC.currentTime,.55)||INST.clave(AC.currentTime,sfxBus,.3)}
@@ -1003,7 +1046,7 @@ function loopNoise(dest){const s=AC.createBufferSource();s.buffer=NB;s.loop=true
 function setAmbience(env){
  if(!AC)return;
  ambNodes.forEach(n=>{try{n.stop()}catch(e){}});ambNodes=[];
- const wg=G(ambBus,.05);ambNodes.wind=wg;loopNoise(F('lowpass',450,.5,wg));
+ const wg=G(ambBus,.045);ambNodes.wind=wg;loopNoise(F('bandpass',220,.9,wg));{const hm=AC.createOscillator();hm.frequency.value=100;hm.connect(G(wg,.12));hm.start();ambNodes.push(hm)} // the extractor fan and the fridge
  if(env.rain){const rg=G(ambBus,.2);loopNoise(F('bandpass',2400,.4,rg));const rg2=G(ambBus,.12);loopNoise(F('lowpass',700,.5,rg2))}
  if(env.fry){const cg=G(ambBus,0);loopNoise(F('highpass',3600,.5,cg));const lf=AC.createOscillator();lf.frequency.value=.7;const lg=G(cg.gain,.006);lf.connect(lg);lf.start();ambNodes.push(lf);cg.gain.value=.012}
 }
@@ -1378,13 +1421,6 @@ function applySkin(){
  m.btnMat.color.copy(col(s==='maned'?'#f2d27a':s==='gold'?'#7a4a10':'#2c2c30'));
  m.hatMat.color.copy(col(s==='gold'?'#fff1b8':'#ffffff'));m.scarfMat.color.copy(col(s==='maned'?'#ffd23f':'#e3412f'));
 }
-// moths
-const moths=[];
-function makeMoth(sc=1){const g=new THREE.Group();const wm=new THREE.MeshStandardMaterial({color:col('#d9c9a0'),roughness:.8,side:THREE.DoubleSide});const ws=new THREE.Shape();ws.moveTo(0,0);ws.quadraticCurveTo(.25,.22,.3,.05);ws.quadraticCurveTo(.22,-.12,0,0);
- const wg=new THREE.ShapeGeometry(ws);const L=new THREE.Mesh(wg,wm),R=new THREE.Mesh(wg,wm);R.scale.x=-1;g.add(L,R);const b=new THREE.Mesh(new THREE.SphereGeometry(.04,6,5),new THREE.MeshStandardMaterial({color:col('#6a5a40')}));b.scale.set(1,1,2.6);g.add(b);
- const hb=new THREE.Mesh(new THREE.SphereGeometry(.6,6,5),new THREE.MeshBasicMaterial({visible:false}));g.add(hb);g.scale.setScalar(sc);g.userData={L,R,hb,ph:Math.random()*10,sp:rnd(.6,1.1),rad:rnd(1.3,2)};return g}
-for(let i=0;i<3;i++){const m=makeMoth(1.4);world.add(m);moths.push(m)}
-const swarm=[];for(let i=0;i<26;i++){const m=makeMoth(1.6);m.visible=false;world.add(m);swarm.push(m)}
 
 /* ================= TOSTI IRON =================
    Every ingredient you catch flies from its pan into an open tosti iron on the right-hand counter. When the
@@ -1553,7 +1589,7 @@ function applyEnv(name){
  sun.position.set(e.sun[0]*20+4,Math.max(4,e.sun[1]*20+6),8);fitShadow();setGrade(e);
  rim.intensity=e.moon?1.1:.35;rim.color.set(e.moon?0xa8c4ff:0x99ccff);
  stars.visible=!!e.stars;shafts.forEach(s=>{s.visible=!!e.shafts;s.material.uniforms.colr.value.set(e.sunC)});
- swarm.forEach(m=>m.visible=!!e.moths);lampGlows.forEach(g=>g.material.opacity=e.moon?.8:e.rain?.7:.45);
+ lampGlows.forEach(g=>g.material.opacity=e.moon?.8:e.rain?.7:.45);
  setAmbParticles(e.p);setAmbience(e);nextBird=0;splashP.visible=false;
 }
 
@@ -1580,7 +1616,7 @@ function buildComposer(){
  bokehPass=new THREE.BokehPass(scene,camera,{focus:9,aperture:.0006,maxblur:.0065,width:sz.x>>1,height:sz.y>>1});
  const br=bokehPass.render.bind(bokehPass);bokehPass.render=function(...a){const vis=noDepth.map(o=>o.visible);noDepth.forEach(o=>o.visible=false);br(...a);noDepth.forEach((o,i)=>o.visible=vis[i])};
  composer.addPass(bokehPass);
- bloomPass=new THREE.UnrealBloomPass(new THREE.Vector2(sz.x,sz.y),.6,.5,.82);composer.addPass(bloomPass);
+ bloomPass=new THREE.UnrealBloomPass(new THREE.Vector2(sz.x,sz.y),.35,.4,.97); // a high threshold: the pale kitchen walls must not glow, only lamps, flames and Melt lightcomposer.addPass(bloomPass);
  // final pass: shockwave, chromatic fringe, colour grade, vignette, film grain
  finalPass=new THREE.ShaderPass({uniforms:finalU,vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
   fragmentShader:`uniform sampler2D tDiffuse;uniform float time,asp,vig,grain,ca,gAmt,shock,shockR;uniform vec2 shockC;uniform vec3 gA,gB;varying vec2 vUv;
@@ -1608,18 +1644,19 @@ function buildSong(si,diff){
  for(const [sec,len] of tmpl){
   for(let b=0;b<len;b++,bar++){
    const ch=sec==='C'?S.prog[(b+2)%S.prog.length]:S.prog[b%S.prog.length];
-   const tri=[0,ch[1]==='M'?4:3,7].map(x=>S.root-12+ch[0]+x);
+   const tri=CHQ[ch[1]].map(x=>S.root-12+ch[0]+x);
    // backing
    const full=sec==='A'||sec==='B',bv=sec==='B'?1:.85;
    ev.push([T(bar,0),'pad',tri,16*s16,sec==='in'||sec==='out'?.07:.1]);
    if(sec!=='in'){
     (sec==='C'||sec==='out'?[0]:Gr.k).forEach(st=>ev.push([T(bar,st),'kick',.85*bv,Gr.big]));
     if(full){(Gr.s||[]).forEach(st=>ev.push([T(bar,st),'snare',.55*bv]));(Gr.rim||[]).forEach(st=>ev.push([T(bar,st),'rim',.45]));(Gr.cl||[]).forEach(st=>ev.push([T(bar,st),'clave',.35]));(Gr.tom||[]).forEach((st,j)=>ev.push([T(bar,st),'tom',.5,j%2?95:130]))}
+    if(sec!=='C')(Gr.st||[]).forEach(st=>ev.push([T(bar,st),'stab',tri,sec==='B'?.36:.28]));
     if(sec!=='out')Gr.bs.forEach((st,j)=>{const nx=Gr.bs[j+1]??16;ev.push([T(bar,st),'bass',S.root-24+ch[0]+(Gr.bn[j]||0),(nx-st)*s16*.9,.55])});
    }
    if(sec!=='out')Gr.sh.forEach(st=>ev.push([T(bar,st),'shaker',(st%4?.16:.26)*(Gr.shv||1)*(sec==='B'?1.2:1)]));
    if(Gr.cg&&(full||sec==='in'))Gr.cg.forEach((st,j)=>ev.push([T(bar,st),'conga',.42,j%2]));
-   if(b===len-1&&sec!=='out')ev.push([T(bar,12),'gust']);
+   if(b===len-1&&sec!=='out'){ev.push([T(bar,12),'gust']);[13,14,15].forEach((st,j)=>ev.push([T(bar,st),'conga',.32+j*.06,j<2]))} // the oven timer, and a roll on the saucepans
    // chart
    if(sec==='in'&&b===0)continue;
    let dens=Math.max(0,Math.min(4,S.dens+({in:-1,A:0,B:1,C:0,out:-1}[sec])+(diff-1)));
@@ -1657,12 +1694,12 @@ function lat(){return AC?(AC.outputLatency||AC.baseLatency||0)+save.set.offset/1
 function songNow(){return AC?AC.currentTime-startAt-lat():0}
 function travel(){return G1?G1.travel:SPEEDS[save.set.speed].t}
 const NEAR=0,FAR=-58;
-function newSongBus(){if(songBus){const old=songBus;old.gain.setTargetAtTime(0,AC.currentTime,.05);setTimeout(()=>{try{old.disconnect()}catch(e){}},600)}songBus=AC.createGain();songBus.connect(musicBus)}
+function newSongBus(){if(songBus){const old=songBus;old.gain.setTargetAtTime(0,AC.currentTime,.05);setTimeout(()=>{try{old.disconnect()}catch(e){}},600)}songBus=AC.createGain();songBus.gain.value=1.4;songBus.connect(musicBus)} // the kitchen band plays a little quieter than it's written, so lift it
 function sched(){
  if(!G1||!AC||state!=='play')return;
  const horizon=AC.currentTime+.25;
  while(evI<G1.ev.length&&G1.ev[evI][0]+startAt<horizon){const e=G1.ev[evI++],t=Math.max(AC.currentTime,e[0]+startAt);
-  switch(e[1]){case 'pad':INST.pad(t,songBus,e[2],e[3],e[4]);break;case 'kick':INST.kick(t,songBus,e[2],e[3]);break;case 'snare':INST.snare(t,songBus,e[2]);break;case 'rim':INST.rim(t,songBus,e[2]);break;case 'clave':INST.clave(t,songBus,e[2]);break;case 'tom':INST.tom(t,songBus,e[2],e[3]);break;case 'bass':INST.bass(t,songBus,e[2],e[3],e[4]);break;case 'shaker':INST.shaker(t,songBus,e[2]);break;case 'conga':INST.conga(t,songBus,e[2],e[3]);break;case 'gust':INST.gust(t,songBus);break}}
+  switch(e[1]){case 'pad':INST.pad(t,songBus,e[2],e[3],e[4]);break;case 'stab':INST.stab(t,songBus,e[2],e[3]);break;case 'kick':INST.kick(t,songBus,e[2],e[3]);break;case 'snare':INST.snare(t,songBus,e[2]);break;case 'rim':INST.rim(t,songBus,e[2]);break;case 'clave':INST.clave(t,songBus,e[2]);break;case 'tom':INST.tom(t,songBus,e[2],e[3]);break;case 'bass':INST.bass(t,songBus,e[2],e[3],e[4]);break;case 'shaker':INST.shaker(t,songBus,e[2]);break;case 'conga':INST.conga(t,songBus,e[2],e[3]);break;case 'gust':INST.gust(t,songBus);break}}
 }
 function startLevel(si){
  initAudio();
@@ -1728,16 +1765,16 @@ function tutNext(){
 }
 function tutHint(lane,label){const h=$('#tapHint');if(lane<0){h.classList.remove('on');return}h.dataset.lane=lane;h.querySelector('b').textContent=TX(label);h.classList.toggle('hold',label==='Hold');h.classList.add('on');tutPlaceHint()}
 function tutPlaceHint(){const h=$('#tapHint');if(!h.classList.contains('on'))return;const pad=padsEl.children[+h.dataset.lane];if(!pad)return;const r=pad.getBoundingClientRect();h.style.left=(r.left+r.width/2)+'px';h.style.top=(r.bottom-Math.min(110,r.height*.35))+'px'}
-function tutYum(n){const t=AC.currentTime;munch(t);lead(t,SONGS[tut.si].root+12+[0,4,7,12][tut.step%4],'marimba',.4,0,leadBus);
+function tutYum(n){const t=AC.currentTime;catchSnd(t,ITEMS[n.lane].k);lead(t,SONGS[tut.si].root+12+[0,4,7,12][tut.step%4],'toypiano',.4,0,leadBus);
  {const k=ITEMS[n.lane].k;burst(LX[n.lane],.4,0,[LANE_C[n.lane],'#ffffff',PC[k][0]],14,1);debris(DEBK[k],LX[n.lane],.4,0,PC[k],10)}strikes[n.lane].flash=1;
  chef.chew=.6;const lx=LX[n.lane];chef.turnT=lx*.2;if(lx<0)chef.rL=1;else chef.rR=1;tostiAdd(n.lane)}
 function tutPress(l){
  const n=tut&&tut.n;if(!n||tut.done)return;
  if(l!==n.lane){snd('tap',AC.currentTime,.25);tutCoach(TX(TUT[tut.step].text)+'<br><span style="opacity:.75;font-size:.85em">'+TX('Try the {c} pad.',{c:TX(n.lane?'red':'green')})+'</span>');return}
  if(n.z<-5){snd('tap',AC.currentTime,.25);tutCoach(TX(n.hold?'Wait for it to reach the pan, then hold!':'Wait for it to reach the pan, then tap!'));return}
- if(!n.hold){tutYum(n);releaseMesh(n);tut.n=null;tutHint(-1);tutCoach(TX(['Yum!','Munch!','Lovely!'][tut.step%3]),true);setTimeout(()=>{if(tut&&!tut.done)tutNext()},900);return}
+ if(!n.hold){tutYum(n);releaseMesh(n);tut.n=null;tutHint(-1);tutCoach(TX(['Yum!','Tasty!','Lovely!'][tut.step%3]),true);setTimeout(()=>{if(tut&&!tut.done)tutNext()},900);return}
  n.holding=true;n.lastT=performance.now();n.z=0;tutHint(n.lane,'Hold');tutCoach(TX('Keep holding…'));if(n.left===n.hold)tutYum(n);
- n.leadG=lead(AC.currentTime,SONGS[tut.si].root+12+[0,4,7,12][tut.step%4],'marimba',.35,n.left+.2,leadBus);
+ n.leadG=lead(AC.currentTime,SONGS[tut.si].root+12+[0,4,7,12][tut.step%4],'toypiano',.35,n.left+.2,leadBus);
 }
 function tutRelease(l){const n=tut&&tut.n;if(!n||!n.holding||l!==n.lane)return;n.holding=false;if(n.leadG)stopLead(n.leadG);
  if(n.left>0){snd('tap',AC.currentTime,.2);tutCoach(TX('Oops, keep your finger down until the tail is gone! Press and hold again.'))}}
@@ -1781,7 +1818,7 @@ function hit(n,dt){
  const ad=Math.abs(dt),pw=PERFWIN[G1.diff];const j=ad<pw?['Perfect','#ffe36a']:ad<GREATWIN[G1.diff]?['Great','#ffd23f']:['Good','#f6edd6'];j[0]=TX(j[0]);if(ad<pw)S.perfect++;showJudge(j[0],j[1]);
  const t=AC.currentTime;
  n.leadG=lead(t,n.pitch,G1.timbre,.42,n.dur,leadBus);
- const k=ITEMS[n.lane].k;if(!munch(t,k==='pineapple'))SFX.pop(t,.25);if(k==='bread')snd('rustle',t,.2,rnd(.95,1.12))||SFX.rustle(t,.28);
+ const k=ITEMS[n.lane].k;catchSnd(t,k);
  const st=strikes[n.lane];st.flash=1;
  const pc=PC[k];
  const hx=LX[n.lane];burst(hx,.4,0,pc,S.powOn?16:8,1);
@@ -1792,7 +1829,7 @@ function hit(n,dt){
  if(n.dur>0){n.holding=true;G1.holds[n.lane]=n;n.holdBeats=0}else{releaseMesh(n)}
  chef.chew=.45;{const lx=LX[n.lane];chef.turnT=lx*.2;if(lx<-.3){if(chef.rR<.25)chef.rL=1}else if(lx>.3){if(chef.rL<.25)chef.rR=1}else chef.dip=1}
  const m=curMult();if(m>G1.lastMult){bumpMult();if(m>1&&m<=4&&!S.powOn)callout(TX('{m}× multiplier',{m}),'#ffd23f')}G1.lastMult=m;
- const msk=(NAME?{25:'25 in a row, {n}!',50:'Tosti legend {n}! 50',100:'100! Kitchen champion {n}',150:'150! Go {n}!',200:'200, {n}! Unstoppable',300:'300! {n} the mythical muncher'}:{25:'25 in a row!',50:'Tosti legend! 50',100:'Kitchen king! 100',150:'Super chef! 150',200:'200! Unstoppable',300:'300! Mythical munching'})[S.streak],ms=msk&&TX(msk,{n:NAME});if(ms){callout(ms,'#ffcf4a');chef.cheer=1.2}
+ const msk=(NAME?{25:'25 in a row, {n}!',50:'Tosti legend {n}! 50',100:'100! Kitchen champion {n}',150:'150! Go {n}!',200:'200, {n}! Unstoppable',300:'300! {n} the mythical chef'}:{25:'25 in a row!',50:'Tosti legend! 50',100:'Kitchen king! 100',150:'Super chef! 150',200:'200! Unstoppable',300:'300! Mythical cooking'})[S.streak],ms=msk&&TX(msk,{n:NAME});if(ms){callout(ms,'#ffcf4a');chef.cheer=1.2}
 }
 function finishHold(n,done){n.holding=false;G1.holds[n.lane]=null;if(!done&&n.leadG)stopLead(n.leadG);if(done){callout2('+'+Math.round(n.holdPts||0))}releaseMesh(n)}
 function miss(n){
@@ -1880,11 +1917,11 @@ if(IOS)$('#iosTip').hidden=false;
 // logo secret
 let logoTaps=[];$('#logo').addEventListener('pointerdown',()=>{const t=performance.now();logoTaps.push(t);logoTaps=logoTaps.filter(x=>t-x<1800);if(logoTaps.length>=6){logoTaps=[];unlock('gold')}else if(AC)snd('click',AC.currentTime,.35,1.1+logoTaps.length*.08)||SFX.pop(AC.currentTime,.15)});
 
-// title raycasts (moth, long-press chef)
+// title raycasts (a heat lamp, long-press chef)
 const ray=new THREE.Raycaster(),pm=new THREE.Vector2();let holdT=null,holdStart=0;
 $('#gl').addEventListener('pointerdown',e=>{
  if(state!=='title')return;pm.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(pm,camera);
- if(ray.intersectObjects(moths.map(m=>m.userData.hb)).length){unlock('moth');return}
+ if(ray.intersectObjects(heatGlows).length){unlock('moth');return}
  if(ray.intersectObject(chef.hit).length){holdStart=performance.now();clearTimeout(holdT);holdT=setTimeout(()=>{if(!save.secrets.slow)toast(TX('Keep holding…'))},1000);chef.poke=1;if(AC)snd('rustle',AC.currentTime,.3)||SFX.rustle(AC.currentTime,.2)}
 });
 addEventListener('pointerup',()=>{clearTimeout(holdT);holdStart=0});
@@ -1926,7 +1963,7 @@ $('#restartBtn').addEventListener('click',()=>{AC.resume();const s=G1.si;endSong
 $('#pHelpBtn').addEventListener('click',()=>{helpReturn='pause';$('#tutAgainRow').hidden=true;show('help')});
 $('#quitBtn').addEventListener('click',()=>{AC.resume();endSong();G1=null;go('levels')});
 /* go quiet whenever the game isn't in front: another tab, another app, a minimised window or the phone locked.
-   A song in progress pauses; music, jungle sounds and effects all stop until the player comes back. */
+   A song in progress pauses; music, kitchen sounds and effects all stop until the player comes back. */
 let away=false;
 function setAway(a){if(a===away)return;away=a;if(!AC)return;
  if(a){if(state==='play')pauseGame();AC.suspend();if(silentEl)silentEl.pause()}
@@ -1937,7 +1974,7 @@ addEventListener('blur',()=>setAway(true));addEventListener('focus',()=>setAway(
 addEventListener('pagehide',()=>setAway(true));addEventListener('pageshow',()=>setAway(awayNow()));
 
 /* win / fail */
-function failSong(){if(G1.failed)return;G1.failed=true;state='fail';endSong();chef.fall=.001;snd('snap',AC.currentTime,.7,.78)||SFX.snap(AC.currentTime,.6);SFX.whoosh(AC.currentTime+.1,.5,1);
+function failSong(){if(G1.failed)return;G1.failed=true;state='fail';endSong();chef.fall=.001;SFX.clatter(AC.currentTime,.6);SFX.whoosh(AC.currentTime+.1,.5,1);
  const p=Math.round(songNow()/G1.end*100);$('#failInfo').textContent=TX('You made it {p}% through {song}.',{p:Math.max(0,p),song:songName(G1.S)});setTimeout(()=>{if(state==='fail')show('fail')},1300)}
 function finishSong(){
  if(tosti.stack.length>=2)tostiPress(); // whatever is in the iron still gets toasted
@@ -1950,7 +1987,7 @@ function finishSong(){
  if(fc)unlock('maned');if(G1.si===8&&stars===5)unlock('mega');
  chef.cheer=3;SFX.call(AC.currentTime+.2,.15);SFX.chime(AC.currentTime,[72,76,79,84]);snd('sparkle',AC.currentTime+.05,.4);
  $('#winBadge').hidden=!fc;$('#winBadge').textContent=TX('Full combo!');
- $('#winTitle').textContent=withName(stars>=5?'Legendary munching!':stars>=4?'Song cleared!':'Song cleared');
+ $('#winTitle').textContent=withName(stars>=5?'Legendary cooking!':stars>=4?'Song cleared!':'Song cleared');
  $('#winSong').textContent=`${songName(G1.S)} · ${TX(DIFFN[G1.diff])}`;
  $('#winStars').innerHTML=[0,1,2,3,4].map(i=>`<i class="${i<stars?'on':''}" style="animation-delay:${.25+i*.18}s">★</i>`).join('');
  $('#winStats').innerHTML=[[S.score.toLocaleString(LOC()),newBest?'Score · new best':'Score'],[Math.round(acc*100)+'%','Ingredients caught'],[S.maxStreak,'Best streak'],[tosti.made,'Tostis made']].map(([b,s])=>`<div class="stat"><b>${b}</b><span>${TX(s)}</span></div>`).join('');
@@ -2115,10 +2152,6 @@ function frame(){
   SL.legL.rotation.x=Math.sin(f*12)*.7;SL.legR.rotation.x=Math.sin(f*11+2)*.7;SL.head.rotation.x=Math.sin(f*8)*.3;if(SL.fall>3.5)SL.fall=3.5}
  else{SL.root.position.y=SB.y+beatP*.04+Math.abs(Math.sin(T*6))*SL.cheer*.15;SL.root.rotation.z=0;SL.root.rotation.x=0}
  if(state==='title'&&holdStart&&performance.now()-holdStart>3000){holdStart=0;clearTimeout(holdT);unlock('slow')}
- // moths
- const cen=tmpV.set(SB.x,SB.y-2.6,SB.z);
- moths.forEach((m,i)=>{const u=m.userData,a=T*u.sp+u.ph;m.position.set(cen.x+Math.sin(a)*u.rad,cen.y+Math.cos(a*1.3)*1+.3,cen.z+.8+Math.cos(a)*u.rad*.6);m.rotation.y=a+Math.PI/2;const f=Math.sin(T*30+i)*.9;u.L.rotation.y=f;u.R.rotation.y=-f});
- if(ENV.moths)swarm.forEach((m,i)=>{const u=m.userData,a=T*u.sp*.6+u.ph;m.position.set(Math.sin(a+i)*(6+i%5*2),3+Math.sin(a*1.7)*2+i%4,-10-i*1.6+Math.cos(a)*3);m.rotation.y=a;const f=Math.sin(T*26+i)*.9;u.L.rotation.y=f;u.R.rotation.y=-f});
  // kitchen sounds / ambience
  if(AC&&AC.state==='running'&&ENV.snd&&state!=='intro'){if(AC.currentTime>nextBird){if(nextBird)KIT[ENV.snd[Math.random()*ENV.snd.length|0]](AC.currentTime+.05);nextBird=AC.currentTime+rnd(2,6)}
   if(ambNodes.wind)ambNodes.wind.gain.value=.04+Math.sin(T*.3)*.02+Math.sin(T*1.1)*.01}
@@ -2164,12 +2197,12 @@ const ENV_THUMB={};
 applyEnv('dawn');applySkin();resize();camFov=fovFor('title');frame();
 // ready once the first frame has drawn, the fonts are in and the sound clips have downloaded (or after 6 s, whichever comes first)
 Promise.race([
- Promise.all([document.fonts?document.fonts.ready:0,Promise.all(Object.values(SND_RAW)),new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))]),
+ Promise.all([document.fonts?document.fonts.ready:0,new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))]),
  new Promise(r=>setTimeout(r,6000))
 ]).then(()=>{gameReady=true;$('#loader').classList.add('done');setTimeout(()=>{$('#loader').hidden=true;$('#introTap').hidden=false},300)});
 $$('[data-lang]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();setLang(b.dataset.lang)}));
 ['pointerdown','touchend'].forEach(ev=>$('#langSw').addEventListener(ev,e=>e.stopPropagation())); // tapping the switch on the first screen doesn't start the game
-window.__th={tosti,tostiPress,setLang,get LANG(){return LANG},TX,NAME,THREE,get tut(){return tut},Q,renderer,scene,camera,chef,setQ:g=>{save.set.gfx=g;applyQuality()},buildSong,SONGS,travelFor,lanesFor,get state(){return state},startLevel,get G(){return G1},press,release,unlock,go,introGo,save:()=>save,songNow};
+window.__th={tosti,tostiPress,get AC(){return AC},lead,INST,SFX,snd,catchSnd,get leadBus(){return leadBus},get sfxBus(){return sfxBus},get songBus(){return songBus},setLang,get LANG(){return LANG},TX,NAME,THREE,get tut(){return tut},Q,renderer,scene,camera,chef,setQ:g=>{save.set.gfx=g;applyQuality()},buildSong,SONGS,travelFor,lanesFor,get state(){return state},startLevel,get G(){return G1},press,release,unlock,go,introGo,save:()=>save,songNow};
 }
 </script>
 </body>
