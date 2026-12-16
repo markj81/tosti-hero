@@ -416,6 +416,7 @@ td.r,th.r{text-align:right}
     <ul class="tips">
      <li>Ingredient with a tail? Hold until the tail ends.</li>
      <li>Every 10 in a row boosts your score.</li>
+     <li>Every ingredient you catch goes into the tosti iron. Fill it up and Chef Toni toasts it for bonus points.</li>
      <li>Glowing ingredients fill the Melt meter. When it's ready, tap <b>Melt Power</b> for double points.</li>
      <li>Misses make Chef Toni slip. On Easy, songs 1 to 3, Chef Toni can't fall.</li>
     </ul></div>
@@ -628,7 +629,14 @@ const DUTCH={
 "Score · new best": "Score · nieuw record",
 "Ingredients caught": "Ingrediënten gevangen",
 "Best streak": "Langste reeks",
-"Hit / total": "Raak / totaal",
+"Tostis made": "Tosti's gemaakt",
+"Every ingredient you catch goes into the tosti iron. Fill it up and Chef Toni toasts it for bonus points.": "Elk ingrediënt dat je vangt gaat in het tosti-ijzer. Is het vol, dan roostert Chef Toni een tosti voor extra punten.",
+"Tosti Hawaii!": "Tosti Hawaï!",
+"Ham & cheese tosti!": "Tosti ham-kaas!",
+"Cheese tosti!": "Tosti kaas!",
+"Ham tosti!": "Tosti ham!",
+"Tomato tosti!": "Tosti tomaat!",
+"Toast!": "Toast!",
 "Tosti fact: ": "Tostiweetje: ",
 "Whoops! Chef Toni slipped!": "Oeps! Chef Toni gleed uit!",
 "Even the best chefs slip on a bit of butter now and then. Chef Toni is fine. Try again.": "Zelfs de beste koks glijden weleens uit over een klontje boter. Chef Toni is in orde. Probeer het nog eens.",
@@ -968,6 +976,7 @@ function lead(t,m,tim,v=.5,dur=0,dest=leadBus){
 const SFX={
  rustle(t,v=.3){for(let i=0;i<4;i++){const tt=t+i*.017+Math.random()*.01,g=G(sfxBus);E(g,tt,.002,v*(1-i*.18),.025+Math.random()*.02);Nz(tt,.06,F('bandpass',2500+Math.random()*3500,.9,g))}},
  thock(t,v=.5){const g=G(sfxBus);E(g,t,.002,v*.6,.11);const x=O('sine',290,t,.15,g);x.frequency.exponentialRampToValueAtTime(110,t+.09);const g2=G(sfxBus);E(g2,t,.001,v*.3,.02);Nz(t,.03,F('lowpass',1700,.7,g2));const g3=G(sfxBus);E(g3,t+.015,.01,v*.16,.08);const b=AC.createBiquadFilter();b.type='bandpass';b.Q.value=2.5;b.frequency.setValueAtTime(700,t);b.frequency.exponentialRampToValueAtTime(2400,t+.1);b.connect(g3);Nz(t+.015,.1,b)},
+ sizzle(t,v=.4,d=.9){const g=G(sfxBus,0);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*.32,t+.03);g.gain.setTargetAtTime(0,t+.15,d*.35);Nz(t,d+.3,F('highpass',3200,.5,g));for(let i=0;i<9;i++){const tt=t+Math.random()*d,g2=G(sfxBus);E(g2,tt,.001,v*rnd(.08,.18),.012);Nz(tt,.02,F('bandpass',rnd(2500,6000),2,g2))}},
  pop(t,v=.3){const g=G(sfxBus);E(g,t,.002,v*.35,.06);const x=O('sine',700,t,.08,g);x.frequency.exponentialRampToValueAtTime(1500,t+.05)},
  snap(t,v=.5){[0,.028].forEach((d,i)=>{const g=G(sfxBus);E(g,t+d,.001,v*(i?.32:.6),.025);Nz(t+d,.04,F('highpass',2300,.8,g))});const g=G(sfxBus);E(g,t,.002,v*.4,.1);const x=O('sine',120,t,.12,g);x.frequency.exponentialRampToValueAtTime(60,t+.1)},
  sour(t,m){const g=G(sfxBus);E(g,t,.005,.1,.22);const lp=F('lowpass',700,1,g);O('square',mtof(m-1),t,.28,lp);O('square',mtof(m)*1.03,t,.28,lp)},
@@ -1063,10 +1072,11 @@ const EX=(sh,d=.02)=>{const g=new THREE.ExtrudeGeometry(sh,{depth:d,bevelEnabled
 
 
 /* ================= NOTE MODELS ================= */
-function noteParts(k,i){
+const breadShape=s=>{const h=new THREE.Shape();h.moveTo(-.3*s,-.36*s);h.lineTo(.3*s,-.36*s);h.quadraticCurveTo(.36*s,-.36*s,.36*s,-.29*s);h.lineTo(.36*s,.08*s);h.bezierCurveTo(.52*s,.12*s,.5*s,.42*s,.2*s,.42*s);h.lineTo(-.2*s,.42*s);h.bezierCurveTo(-.5*s,.42*s,-.52*s,.12*s,-.36*s,.08*s);h.lineTo(-.36*s,-.29*s);h.quadraticCurveTo(-.36*s,-.36*s,-.3*s,-.36*s);return h};
+function noteParts(k,i,bare){
  const P=[];
  if(k==='bread'){ // a slice of white bread: golden crust round a soft crumb, with the domed top of a tin loaf
-  const sl=s=>{const h=new THREE.Shape();h.moveTo(-.3*s,-.36*s);h.lineTo(.3*s,-.36*s);h.quadraticCurveTo(.36*s,-.36*s,.36*s,-.29*s);h.lineTo(.36*s,.08*s);h.bezierCurveTo(.52*s,.12*s,.5*s,.42*s,.2*s,.42*s);h.lineTo(-.2*s,.42*s);h.bezierCurveTo(-.5*s,.42*s,-.52*s,.12*s,-.36*s,.08*s);h.lineTo(-.36*s,-.29*s);h.quadraticCurveTo(-.36*s,-.36*s,-.3*s,-.36*s);return h};
+  const sl=breadShape;
   P.push([EX(sl(1),.07),M(),'#c98a3c','#a35c1c',.5]);
   for(const z of [.04,-.04])P.push([EX(sl(.86),.012),M(0,.008,z),'#fff6dc','#f0dbac',.45]);
   for(let j=0;j<8;j++)for(const z of [.048,-.048])P.push([new THREE.SphereGeometry(.016,5,4),M(rnd(-.22,.22),rnd(-.24,.28),z,0,0,0,[1,1.3,.3]),'#dcc38c']); // little air holes
@@ -1091,10 +1101,11 @@ function noteParts(k,i){
   P.push([new THREE.TorusGeometry(.36,.03,6,40),M(),'#e09a1c']);
   for(let j=0;j<14;j++)for(const z of [.034,-.034]){const a=j/14*6.283;P.push([new THREE.BoxGeometry(.18,.012,.008),M(Math.cos(a)*.22,Math.sin(a)*.22,z,0,0,a),'#ffe57a'])}
  }
- P.push([new THREE.TorusGeometry(.47,.035,6,32),M(0,0,-.05),LANE_C[i]]);
+ if(!bare)P.push([new THREE.TorusGeometry(.47,.035,6,32),M(0,0,-.05),LANE_C[i]]);
  return merge(P);
 }
 const NOTE_GEO=ITEMS.map((it,i)=>noteParts(it.k,i));
+const STACK_GEO=ITEMS.map((it,i)=>noteParts(it.k,i,true)); // the same slices without the lane ring, for the tosti stack
 /* note materials: kind 1 has a soft sheen (bread, ham), kind 2 is glossy (cheese, tomato, pineapple). [kind][0 plain, 1 Melt phrase, 2 Melt Power] */
 const NOTE_KIND=[1,2,1,2,2];
 const noteMats=[0,1,2].map(kind=>[0,1,2].map(st=>{const b={vertexColors:true,side:THREE.DoubleSide};let m;
@@ -1229,7 +1240,7 @@ const GATE_X=9.2,ROOM_X=17,ROOM_Z=-86,ROOM_Y=16,DECK_Y=2.5,LAMP_Y=7.5;
   P.push([new THREE.BoxGeometry(4.3,.18,90),M(s*6.55,top-.09,-40),'#d9a86a','#b98448',3,.05]);
   P.push([new THREE.BoxGeometry(4.1,1.45,90),M(s*6.6,FLOOR_Y+.72,-40),'#2f6f73','#28605f',3]);
   for(let z=-84;z<5;z+=2.2){P.push([new THREE.BoxGeometry(.04,1.25,2.0),M(s*4.54,FLOOR_Y+.72,z),'#3a8486']);P.push([new THREE.BoxGeometry(.06,.06,.5),M(s*4.5,-.45,z),'#d0d4d8'])} // cupboard doors and handles
-  for(let z=-82;z<4;z+=rnd(1.6,2.8)){if(Math.abs(z-SB.z)<1.8)continue;const x=s*rnd(5.2,7.9),k=Math.random();
+  for(let z=-82;z<4;z+=rnd(1.6,2.8)){if(Math.abs(z-SB.z)<1.8||(s>0&&z>-16.5&&z<-2.2))continue;const x=s*rnd(5.2,7.9),k=Math.random();
    if(k<.14){P.push([new THREE.SphereGeometry(.5,14,10),M(x,top+.3,z,0,rnd(0,3),0,[1.5,.7,.8]),'#e8a85a','#b8681e',.6]);for(let j=-1;j<=1;j++)P.push([new THREE.BoxGeometry(.06,.04,.5),M(x+j*.3,top+.62,z,0,0,0),'#f4d8a0'])} // loaf
    else if(k<.28){P.push([new THREE.CylinderGeometry(.62,.62,.46,24),M(x,top+.23,z),'#f6c63a','#e8a020',.65]);P.push([new THREE.BoxGeometry(.5,.4,.02),M(x,top+.24,z+.62),'#f9d86a'])} // Gouda wheel
    else if(k<.4){P.push([new THREE.SphereGeometry(.55,14,8,0,Math.PI*2,Math.PI/2,Math.PI/2),M(x,top+.5,z),'#f4f0e8','#d8d0c0',.6]);for(let j=0;j<4;j++){const a=j*1.6;P.push([new THREE.SphereGeometry(.2,10,8),M(x+Math.cos(a)*.22,top+.45+(j>2?.15:0),z+Math.sin(a)*.22),'#ff4a3a','#c81e1e',.2]);P.push([new THREE.ConeGeometry(.07,.08,5),M(x+Math.cos(a)*.22,top+.66+(j>2?.15:0),z+Math.sin(a)*.22),'#3f8a34'])}} // bowl of tomatoes
@@ -1374,6 +1385,113 @@ function makeMoth(sc=1){const g=new THREE.Group();const wm=new THREE.MeshStandar
  const hb=new THREE.Mesh(new THREE.SphereGeometry(.6,6,5),new THREE.MeshBasicMaterial({visible:false}));g.add(hb);g.scale.setScalar(sc);g.userData={L,R,hb,ph:Math.random()*10,sp:rnd(.6,1.1),rad:rnd(1.3,2)};return g}
 for(let i=0;i<3;i++){const m=makeMoth(1.4);world.add(m);moths.push(m)}
 const swarm=[];for(let i=0;i<26;i++){const m=makeMoth(1.6);m.visible=false;world.add(m);swarm.push(m)}
+
+/* ================= TOSTI IRON =================
+   Every ingredient you catch flies from its pan into an open tosti iron on the right-hand counter. When the
+   stack is full the lid comes down, it sizzles and steams, and a finished tosti joins the pile on the plate. */
+const IRON=new THREE.Vector3(4.95,-.08,-7.2),PLATE=new THREE.Vector3(6.3,-.08,-3.9),IRON_SC=1.25;
+const STACK_SC=1.45,STACK_TH={bread:.1,cheese:.075,ham:.065,tomato:.1,pineapple:.09},LID_OPEN=-1.9,PILE_MAX=8;
+const tosti={stack:[],fly:[],queue:[],pile:[],pops:[],made:0,press:-1,cap:6,lidA:LID_OPEN,lidY:0,pool:[[],[],[],[],[]],tpool:[],steam:[],st:0};
+{const g=new THREE.Group();g.position.copy(IRON);g.rotation.y=-.35;g.scale.setScalar(IRON_SC);world.add(g);tosti.g=g;
+ const P=[];
+ P.push([new THREE.BoxGeometry(1.7,.22,1.5),M(0,.11,0),'#e0403a','#a8221c',1.1,.03]); // base
+ P.push([new THREE.BoxGeometry(1.45,.03,1.25),M(0,.235,0),'#3a3a3e']); // hot plate
+ for(let j=-3;j<=3;j++)P.push([new THREE.BoxGeometry(1.36,.02,.05),M(0,.255,j*.16),'#58585e']); // ridges
+ for(const x of [-.72,.72])for(const z of [-.62,.62])P.push([new THREE.CylinderGeometry(.06,.07,.05,8),M(x,.0,z),'#2a2a2e']); // feet
+ P.push([new THREE.CylinderGeometry(.06,.06,1.3,10),M(0,.26,-.76,0,0,Math.PI/2),'#2a2a2e']); // hinge
+ P.push([new THREE.BoxGeometry(.14,.06,.5),M(.55,.1,-1.0),'#2a2a2e']); // cable
+ const base=new THREE.Mesh(merge(P),new THREE.MeshStandardMaterial({vertexColors:true,roughness:.42,metalness:.15}));base.castShadow=base.receiveShadow=true;g.add(base);
+ tosti.light=new THREE.Mesh(new THREE.SphereGeometry(.045,10,8),new THREE.MeshBasicMaterial({color:col('#6aff5a'),toneMapped:false}));tosti.light.position.set(.6,.14,.76);g.add(tosti.light);
+ const L=[];
+ L.push([new THREE.BoxGeometry(1.7,.2,1.5),M(0,.11,.76),'#e8483f','#b0261e',1.1,.03]);
+ L.push([new THREE.BoxGeometry(1.45,.03,1.25),M(0,0,.76),'#3a3a3e']);
+ for(let j=-3;j<=3;j++)L.push([new THREE.BoxGeometry(1.36,.02,.05),M(0,-.02,.76+j*.16),'#58585e']);
+ L.push([new THREE.BoxGeometry(.9,.08,.12),M(0,.14,1.66),'#2a2a2e']); // handle
+ for(const x of [-.38,.38])L.push([new THREE.BoxGeometry(.08,.07,.2),M(x,.14,1.54),'#2a2a2e']);
+ L.push([new THREE.BoxGeometry(.9,.012,.5),M(0,.215,.76),'#f4f0e8']); // a little label
+ tosti.pivot=new THREE.Group();tosti.pivot.position.set(0,.28,-.76);g.add(tosti.pivot);
+ const lid=new THREE.Mesh(merge(L),base.material);lid.castShadow=true;tosti.pivot.add(lid);tosti.pivot.rotation.x=LID_OPEN;
+ tosti.stackG=new THREE.Group();tosti.stackG.position.set(0,.265,0);g.add(tosti.stackG);
+ // the plate the finished tostis pile up on
+ const pl=new THREE.Mesh(merge([[new THREE.CylinderGeometry(.82,.7,.06,32),M(0,.03,0),'#ffffff','#e4e8ec',.8],[new THREE.TorusGeometry(.8,.03,6,32),M(0,.07,0,Math.PI/2),'#4a7ab8']]),new THREE.MeshStandardMaterial({vertexColors:true,roughness:.3}));
+ pl.position.copy(PLATE);pl.receiveShadow=true;world.add(pl);tosti.plate=pl;
+ // steam puffs
+ const stT=ctex(64,64,(x)=>{const gr=x.createRadialGradient(32,32,2,32,32,30);gr.addColorStop(0,'rgba(255,255,255,.9)');gr.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=gr;x.fillRect(0,0,64,64)});
+ for(let i=0;i<14;i++){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:stT,transparent:true,depthWrite:false,opacity:0}));sp.visible=false;world.add(sp);noDepth.push(sp);tosti.steam.push({sp,life:0,v:0})}
+}
+const TOSTI_GEO=(()=>{const P=[];
+ P.push([EX(breadShape(1),.2),M(),'#d88a34','#9a5216',.5]);
+ for(const z of [.106,-.106])P.push([EX(breadShape(.86),.01),M(0,.008,z),'#f2b550','#c87a26',.45]); // toasted faces
+ for(let j=-2;j<=2;j++)for(const z of [.118,-.118])P.push([new THREE.BoxGeometry(.5,.035,.008),M(0,j*.12,z,0,0,.5),'#6a3a14']); // grill marks
+ for(let j=0;j<6;j++){const a=j/6*6.283+.3;P.push([new THREE.SphereGeometry(.07,8,6),M(Math.cos(a)*.37,Math.sin(a)*.38,0,0,0,a,[1,1.6,.7]),'#ffd84a','#f2a820',.08])} // cheese oozing out of the sides
+ return merge(P)})();
+const tostiMat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.6});
+const tostiV=new THREE.Vector3();
+function tostiMesh(lane){const pl=tosti.pool[lane];let m=pl.pop();if(!m){m=new THREE.Mesh(STACK_GEO[lane],noteMats[NOTE_KIND[lane]][0]);m.castShadow=true;m.userData.lane=lane}m.visible=true;return m}
+function tostiFree(m){if(m.parent)m.parent.remove(m);m.visible=false;tosti.pool[m.userData.lane].push(m)}
+function stackH(){let h=0;for(const m of tosti.stack)h+=STACK_TH[ITEMS[m.userData.lane].k]*STACK_SC;return h}
+function tostiReset(cap){
+ for(const m of tosti.stack)tostiFree(m);for(const f of tosti.fly)tostiFree(f.m);for(const m of tosti.queue)tostiFree(m);
+ for(const p of tosti.pops){p.m.visible=false;tosti.tpool.push(p.m)}for(const m of tosti.pile){m.visible=false;tosti.tpool.push(m)}
+ tosti.stack=[];tosti.fly=[];tosti.queue=[];tosti.pops=[];tosti.pile=[];tosti.made=0;tosti.press=-1;tosti.cap=cap||6;tosti.stackG.scale.y=1;tosti.lidY=0;
+ for(const s of tosti.steam){s.sp.visible=false;s.life=0}}
+// a caught ingredient leaves its pan and arcs into the iron
+function tostiAdd(lane){if(tosti.fly.length+tosti.queue.length>10)return;
+ const m=tostiMesh(lane);world.add(m);m.position.set(LX[lane],.4,0);m.scale.setScalar(1);
+ tosti.fly.push({m,lane,u:0,from:m.position.clone(),sp:rnd(-8,8),rz:rnd(0,6.28)})}
+function tostiName(){const k=new Set(tosti.stack.map(m=>ITEMS[m.userData.lane].k));
+ return k.has('pineapple')?'Tosti Hawaii!':k.has('ham')&&k.has('cheese')?'Ham & cheese tosti!':k.has('cheese')?'Cheese tosti!':k.has('ham')?'Ham tosti!':k.has('tomato')?'Tomato tosti!':'Toast!'}
+function tostiPress(){if(tosti.press>=0||tosti.stack.length<1)return;
+ tosti.press=0;tosti.made++;tosti.layers=tosti.stack.length;tosti.st=stackH();
+ let txt=TX(tostiName());
+ if(state==='play'&&G1){const b=tosti.layers*20*curMult();G1.stats.score+=b;txt+=' +'+b;updHud&&updHud()}
+ callout(txt,'#ffb347')}
+function puff(n,sc=1){for(let k=0;k<n;k++){const s=tosti.steam.find(s=>s.life<=0);if(!s)return;s.life=1;s.v=rnd(.9,1.5);s.sp.visible=true;
+ tosti.g.localToWorld(s.sp.position.set(rnd(-.6,.6),.5,rnd(-.4,.6)));s.sp.scale.setScalar(rnd(.5,.8)*sc);s.s0=s.sp.scale.x}}
+// on a tall screen the near counter is out of view, so the iron and plate move further down the counter
+const IRON_SPOTS=[[IRON.clone(),PLATE.clone()],[new THREE.Vector3(4.7,-.08,-14.5),new THREE.Vector3(4.95,-.08,-10.6)]];
+function tostiPlace(){const k=innerWidth<innerHeight?1:0;if(tosti.spot===k)return;tosti.spot=k;const [ir,pl]=IRON_SPOTS[k];
+ const d=pl.clone().sub(PLATE);for(const m of tosti.pile)m.position.add(d);PLATE.copy(pl);tosti.plate.position.copy(pl);tosti.g.position.copy(ir);tosti.g.updateMatrixWorld(true)}
+function updTosti(dt){const T_=tosti,t=AC?AC.currentTime:0;tostiPlace();
+ // ingredients in flight
+ let extra=0;
+ for(let i=0;i<T_.fly.length;i++){const f=T_.fly[i],m=f.m;f.u=Math.min(1,f.u+dt/.45);const th=STACK_TH[ITEMS[f.lane].k]*STACK_SC;
+  if(T_.press>=0||T_.stack.length+extra>=T_.cap)T_.g.localToWorld(tostiV.set(0,1.5+T_.queue.length*.16,0));
+  else{T_.stackG.localToWorld(tostiV.set(0,stackH()+extra+th/2,0));extra+=th}
+  const e=f.u*f.u*(3-2*f.u);m.position.lerpVectors(f.from,tostiV,e);m.position.y+=Math.sin(f.u*Math.PI)*1.7;
+  m.rotation.set(-1.05+(-Math.PI/2+1.05)*e,f.sp*(1-e)*.3,f.rz+f.sp*f.u);m.scale.setScalar(1+(STACK_SC*IRON_SC-1)*e);
+  if(f.u>=1){T_.fly.splice(i--,1);
+   if(T_.press>=0||T_.stack.length>=T_.cap)T_.queue.push(m);
+   else{T_.stackG.attach(m);const h=stackH();m.position.set(rnd(-.04,.04),h+th/2,rnd(-.04,.04));m.rotation.set(-Math.PI/2,0,rnd(0,6.28));m.scale.setScalar(STACK_SC);T_.stack.push(m);
+    if(T_.stack.length>=T_.cap)T_.pressT=.25}}} // a short beat, then the lid comes down
+ if(T_.pressT>0){T_.pressT-=dt;if(T_.pressT<=0)tostiPress()}
+ // ingredients waiting their turn hover over the iron
+ T_.queue.forEach((m,i)=>{T_.g.localToWorld(tostiV.set(0,1.5+i*.16+Math.sin(T*3+i)*.05,0));m.position.lerp(tostiV,1-Math.exp(-dt*10));m.rotation.z+=dt*.8});
+ // the press
+ let lidT=LID_OPEN;
+ if(T_.press>=0){const p=T_.press,pp=p+dt;T_.press=pp;
+  if(p<.18&&pp>=.18){SFX.thock(t,.6);SFX.sizzle(t,.45);puff(6);chef.cheer=Math.max(chef.cheer,.6)}
+  if(p<.42&&pp>=.42)puff(4,1.2);
+  if(p<.7&&pp>=.7){ // out comes a tosti
+   for(const m of T_.stack)tostiFree(m);T_.stack=[];T_.stackG.scale.y=1;
+   const tm=T_.tpool.pop()||new THREE.Mesh(TOSTI_GEO,tostiMat);tm.castShadow=true;tm.visible=true;world.add(tm);T_.g.localToWorld(tm.position.set(0,.4,0));tm.scale.setScalar(STACK_SC*.7);
+   T_.pops.push({m:tm,u:0,from:tm.position.clone(),rz:rnd(0,6.28)});snd('sparkle',t,.25,1.3);puff(3)}
+  lidT=pp<.18?LID_OPEN*(1-pp/.18):pp<.62?0:pp<.8?LID_OPEN*((pp-.62)/.18):LID_OPEN;
+  if(T_.stack.length){const sq=pp<.12?1:pp<.24?1-(pp-.12)/.12*.6:.4;T_.stackG.scale.y=sq}
+  T_.lidY=T_.stack.length?T_.st*T_.stackG.scale.y:T_.lidY*Math.exp(-dt*12);
+  if(pp>=1){T_.press=-1;T_.lidY=0;T_.light.material.color.copy(col('#6aff5a'));
+   for(const m of T_.queue){world.attach(m);T_.fly.push({m,lane:m.userData.lane,u:.35,from:m.position.clone(),sp:rnd(-3,3),rz:rnd(0,6.28)})}T_.queue=[]}
+  else T_.light.material.color.copy(col(pp<.7?'#ff5a3a':'#6aff5a'))}
+ T_.pivot.rotation.x+=(lidT-T_.pivot.rotation.x)*(1-Math.exp(-dt*30));T_.pivot.position.y=.28+T_.lidY;
+ if(T_.press>.18&&T_.press<.62){T_.pivot.position.y+=Math.sin(T*60)*.006;if(Math.random()<dt*8)puff(1)}
+ // finished tostis hop to the plate
+ for(let i=0;i<T_.pops.length;i++){const o=T_.pops[i],m=o.m;o.u=Math.min(1,o.u+dt/.55);const n=Math.min(T_.pile.length,PILE_MAX-1);
+  tostiV.set(PLATE.x+Math.sin(n*2.4)*.08,PLATE.y+.08+n*.2+.1,PLATE.z+Math.cos(n*2.4)*.08);
+  const e=o.u*o.u*(3-2*o.u);m.position.lerpVectors(o.from,tostiV,e);m.position.y+=Math.sin(o.u*Math.PI)*1.3;m.rotation.set(-Math.PI/2+(1-e)*6.28,0,o.rz);
+  if(o.u>=1){T_.pops.splice(i--,1);SFX.thock(t,.25);if(T_.pile.length>=PILE_MAX){const old=T_.pile.pop();old.visible=false;T_.tpool.push(old)}T_.pile.push(m)}}
+ // steam
+ for(const s of T_.steam){if(s.life<=0)continue;s.life-=dt*.8;s.sp.position.y+=s.v*dt;s.sp.scale.setScalar(s.s0*(1+(1-s.life)*1.8));s.sp.material.opacity=Math.max(0,s.life)*.5;if(s.life<=0)s.sp.visible=false}
+}
 
 /* ================= PARTICLES ================= */
 function makePoints(n,mat){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(n*3),3));g.setAttribute('color',new THREE.BufferAttribute(new Float32Array(n*3),3));const p=new THREE.Points(g,mat);p.frustumCulled=false;return p}
@@ -1551,7 +1669,7 @@ function startLevel(si){
  if(G1){activeClear();G1.holds&&G1.holds.forEach(h=>{if(h&&h.leadG)stopLead(h.leadG)})}
  hudCache={};
  G1=buildSong(si,save.set.diff);G1.stats={score:0,streak:0,maxStreak:0,hits:0,miss:0,grip:save.set.diff===0?.7:.5,pow:0,powOn:false,mult:1,perfect:0,acc:0,holdAcc:0};
- G1.spawn=0;G1.active=[];G1.holds=[null,null,null,null,null];G1.failed=false;G1.lastMult=1;
+ G1.spawn=0;G1.active=[];G1.holds=[null,null,null,null,null];G1.failed=false;G1.lastMult=1;tostiReset([5,6,7][G1.diff]||6);
  applyEnv(G1.S.env);applySkin();setLanes(G1.nl);
  camKey='play';show(null);$('#hud').classList.add('on');$('#pads').classList.add('on');padsDirty=true;
  $('#songname').textContent=`${G1.S.personal?'♥':si+1}. ${songName(G1.S)} · ${TX(DIFFN[G1.diff])}`;
@@ -1594,7 +1712,7 @@ const TUT_SPEED=19,TUT_TAIL=7; // units per second the ingredient rides; tail un
 let tut=null;
 function startTutorial(si,thenPlay){
  initAudio();if(G1){endSong();G1=null}
- tut={si,thenPlay,step:-1,n:null,wait:0,done:false};
+ tut={si,thenPlay,step:-1,n:null,wait:0,done:false};tostiReset(99);
  applyEnv(SONGS[si].env);applySkin();setLanes(2);
  camKey='play';state='tut';show(null);$('#pads').classList.add('on');padsDirty=true;
  $('#coach').classList.add('on');$('#coachDots').innerHTML=TUT.map(()=>'<i></i>').join('');
@@ -1603,7 +1721,7 @@ function startTutorial(si,thenPlay){
 function tutCoach(html,yay){const e=$('#coachTxt');e.innerHTML=html;e.classList.toggle('yay',!!yay)}
 function tutNext(){
  tut.step++;const dots=$$('#coachDots i');dots.forEach((d,i)=>{d.className=i<tut.step?'done':i===tut.step?'on':''});
- if(tut.step>=TUT.length){tut.done=true;tutHint(-1);tutCoach(NAME?TX("You've got it, {n}! Let's play.",{n:escN(NAME)}):TX("You've got it! Let's play."),true);snd('sparkle',AC.currentTime,.55);chef.cheer=1.5;setTimeout(()=>tutEnd(true),1700);return}
+ if(tut.step>=TUT.length){tut.done=true;setTimeout(tostiPress,400);tutHint(-1);tutCoach(NAME?TX("You've got it, {n}! Let's play.",{n:escN(NAME)}):TX("You've got it! Let's play."),true);snd('sparkle',AC.currentTime,.55);chef.cheer=1.5;setTimeout(()=>tutEnd(true),1700);return}
  const st=TUT[tut.step];tutCoach((tut.step===0&&NAME?TX('Hi {n}! ',{n:escN(NAME)}):'')+TX(st.text));
  tut.n={lane:st.lane,z:-46,hold:st.hold||0,left:st.hold||0,holding:false,mesh:getMesh(st.lane,false),tail:st.hold?getTail(st.lane):null};
  tutHint(st.lane,st.hint);
@@ -1612,7 +1730,7 @@ function tutHint(lane,label){const h=$('#tapHint');if(lane<0){h.classList.remove
 function tutPlaceHint(){const h=$('#tapHint');if(!h.classList.contains('on'))return;const pad=padsEl.children[+h.dataset.lane];if(!pad)return;const r=pad.getBoundingClientRect();h.style.left=(r.left+r.width/2)+'px';h.style.top=(r.bottom-Math.min(110,r.height*.35))+'px'}
 function tutYum(n){const t=AC.currentTime;munch(t);lead(t,SONGS[tut.si].root+12+[0,4,7,12][tut.step%4],'marimba',.4,0,leadBus);
  {const k=ITEMS[n.lane].k;burst(LX[n.lane],.4,0,[LANE_C[n.lane],'#ffffff',PC[k][0]],14,1);debris(DEBK[k],LX[n.lane],.4,0,PC[k],10)}strikes[n.lane].flash=1;
- chef.chew=.6;const lx=LX[n.lane];chef.turnT=lx*.2;if(lx<0)chef.rL=1;else chef.rR=1}
+ chef.chew=.6;const lx=LX[n.lane];chef.turnT=lx*.2;if(lx<0)chef.rL=1;else chef.rR=1;tostiAdd(n.lane)}
 function tutPress(l){
  const n=tut&&tut.n;if(!n||tut.done)return;
  if(l!==n.lane){snd('tap',AC.currentTime,.25);tutCoach(TX(TUT[tut.step].text)+'<br><span style="opacity:.75;font-size:.85em">'+TX('Try the {c} pad.',{c:TX(n.lane?'red':'green')})+'</span>');return}
@@ -1668,6 +1786,7 @@ function hit(n,dt){
  const pc=PC[k];
  const hx=LX[n.lane];burst(hx,.4,0,pc,S.powOn?16:8,1);
  debris(DEBK[k],hx,.45,0,pc,10); // crumbs, shreds of cheese and ham, juice
+ tostiAdd(n.lane); // into the tosti iron
  if(ad<pw){pv.set(hx,.3,0).project(camera);finalU.shockC.value.set(pv.x*.5+.5,pv.y*.5+.5);finalU.shockR.value=.01;finalU.shock.value=1} // Perfect: screen-space shockwave
  if(n.sp>=0){const p=G1.phr[n.sp];p.hit++;if(p.hit===p.tot&&!p.bad){S.pow=Math.min(1,S.pow+.25);callout(TX('Melt phrase!'),'#ffe36a');snd('sparkle',t,.32,1.12)||SFX.chime(t,[84,88,91,96].map(x=>x-12+(G1.S.root%12)))}}
  if(n.dur>0){n.holding=true;G1.holds[n.lane]=n;n.holdBeats=0}else{releaseMesh(n)}
@@ -1821,6 +1940,7 @@ addEventListener('pagehide',()=>setAway(true));addEventListener('pageshow',()=>s
 function failSong(){if(G1.failed)return;G1.failed=true;state='fail';endSong();chef.fall=.001;snd('snap',AC.currentTime,.7,.78)||SFX.snap(AC.currentTime,.6);SFX.whoosh(AC.currentTime+.1,.5,1);
  const p=Math.round(songNow()/G1.end*100);$('#failInfo').textContent=TX('You made it {p}% through {song}.',{p:Math.max(0,p),song:songName(G1.S)});setTimeout(()=>{if(state==='fail')show('fail')},1300)}
 function finishSong(){
+ if(tosti.stack.length>=2)tostiPress(); // whatever is in the iron still gets toasted
  state='win';endSong();const S=G1.stats,total=G1.notes.length,acc=S.hits/total;
  const fc=S.hits===total;let stars=acc>=.97?5:acc>=.9?4:acc>=.78?3:acc>=.6?2:1;if(save.set.nofail&&S.grip<=.03)stars=Math.min(stars,2);if(G1.gentle)stars=Math.max(2,stars);
  const key=G1.si+'_'+G1.diff,prev=save.best[key]||{s:0,st:0};const newBest=S.score>prev.s;
@@ -1833,7 +1953,7 @@ function finishSong(){
  $('#winTitle').textContent=withName(stars>=5?'Legendary munching!':stars>=4?'Song cleared!':'Song cleared');
  $('#winSong').textContent=`${songName(G1.S)} · ${TX(DIFFN[G1.diff])}`;
  $('#winStars').innerHTML=[0,1,2,3,4].map(i=>`<i class="${i<stars?'on':''}" style="animation-delay:${.25+i*.18}s">★</i>`).join('');
- $('#winStats').innerHTML=[[S.score.toLocaleString(LOC()),newBest?'Score · new best':'Score'],[Math.round(acc*100)+'%','Ingredients caught'],[S.maxStreak,'Best streak'],[`${S.hits}/${total}`,'Hit / total']].map(([b,s])=>`<div class="stat"><b>${b}</b><span>${TX(s)}</span></div>`).join('');
+ $('#winStats').innerHTML=[[S.score.toLocaleString(LOC()),newBest?'Score · new best':'Score'],[Math.round(acc*100)+'%','Ingredients caught'],[S.maxStreak,'Best streak'],[tosti.made,'Tostis made']].map(([b,s])=>`<div class="stat"><b>${b}</b><span>${TX(s)}</span></div>`).join('');
  $('#winFact').innerHTML=TX('Tosti fact: ')+TX(FACTS[Math.floor(Math.random()*FACTS.length)]);
  const list=save.hs[G1.si]||[];const qual=S.score>0&&(list.length<5||S.score>list[list.length-1].s);
  $('#initials').style.display=qual?'flex':'none';$('#iniIn').value=save.set.ini||'';G1.hsPending=qual?{s:S.score,st:stars,d:G1.diff}:null;
@@ -1951,7 +2071,7 @@ function frame(){
   s.g.scale.setScalar(1+k*.08+s.flash*.1);s.ringM.emissiveIntensity=.12+k*.25+s.flash*.45;s.capM.emissiveIntensity=k*.35+s.flash*.6;s.halo.material.opacity=s.flash*.42+k*.12;s.g.position.y=.05-k*.04;
   if(s.sp>0){s.sp=Math.max(0,s.sp-dt*1.6);s.splat.material.opacity=Math.min(1,s.sp*1.6)*.85;s.splat.scale.setScalar(1.25-s.sp*.45)}});
  // debris, motes and rail energy
- updDebris(dt);
+ updDebris(dt);if(state!=='pause')updTosti(dt);
  {const want=playing&&curMult()>=4?1:0,mm=moteP.material;mm.opacity+=(want*.9-mm.opacity)*(1-Math.exp(-dt*3));moteP.visible=mm.opacity>.02;
   if(moteP.visible){const pa=moteP.geometry.attributes.position.array,ph=moteP.userData.ph;for(let j=0;j<110;j++){const t=(ph[j]+T*(.25+ph[(j+7)%110]*.3))%1;pa[j*3]=(j%2?1:-1)*(2.86+Math.sin(T*2+j)*.12);pa[j*3+1]=.15+t*1.9;pa[j*3+2]=4-((j*.53+T*3)%58)}moteP.geometry.attributes.position.needsUpdate=true}
   const pe=playing&&G1.stats.powOn?1:0;energyMat.opacity+=(pe*.75-energyMat.opacity)*(1-Math.exp(-dt*5));energy.forEach(m=>m.visible=energyMat.opacity>.02);energyTex.offset.y=-T*1.6}
@@ -2049,7 +2169,7 @@ Promise.race([
 ]).then(()=>{gameReady=true;$('#loader').classList.add('done');setTimeout(()=>{$('#loader').hidden=true;$('#introTap').hidden=false},300)});
 $$('[data-lang]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();setLang(b.dataset.lang)}));
 ['pointerdown','touchend'].forEach(ev=>$('#langSw').addEventListener(ev,e=>e.stopPropagation())); // tapping the switch on the first screen doesn't start the game
-window.__th={setLang,get LANG(){return LANG},TX,NAME,THREE,get tut(){return tut},Q,renderer,scene,camera,chef,setQ:g=>{save.set.gfx=g;applyQuality()},buildSong,SONGS,travelFor,lanesFor,get state(){return state},startLevel,get G(){return G1},press,release,unlock,go,introGo,save:()=>save,songNow};
+window.__th={tosti,tostiPress,setLang,get LANG(){return LANG},TX,NAME,THREE,get tut(){return tut},Q,renderer,scene,camera,chef,setQ:g=>{save.set.gfx=g;applyQuality()},buildSong,SONGS,travelFor,lanesFor,get state(){return state},startLevel,get G(){return G1},press,release,unlock,go,introGo,save:()=>save,songNow};
 }
 </script>
 </body>
