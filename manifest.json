@@ -1,13 +1,13 @@
 {
-  "name": "Tosti Hero: Sloffi's Slow Jam",
+  "name": "Tosti Hero: Chef Toni's Tosti Jam",
   "short_name": "Tosti Hero",
-  "description": "A rainforest rhythm game with Sloffi the sloth.",
+  "description": "A kitchen rhythm game: help Chef Toni make the perfect tosti.",
   "start_url": "/",
   "scope": "/",
   "display": "fullscreen",
   "orientation": "any",
-  "theme_color": "#0d2418",
-  "background_color": "#0d2418",
+  "theme_color": "#24160e",
+  "background_color": "#24160e",
   "icons": [
     {
       "src": "/icon-192.png",

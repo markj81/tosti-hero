@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Tosti Hero: Sloffi's Slow Jam</title>
-<meta name="description" content="Tap along as Sloffi the sloth munches leaves and shoots in time with the music. A free rhythm game for ages 5 and up, with nothing to install.">
+<title>Tosti Hero: Chef Toni's Tosti Jam</title>
+<meta name="description" content="Tap along as bread, cheese and ham ride down the belt, and help Chef Toni make the perfect tosti in time with the music. A free rhythm game for ages 5 and up, with nothing to install.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Tosti Hero: Sloffi's Slow Jam">
-<meta property="og:description" content="Tap along as Sloffi the sloth munches leaves and shoots in time with the music. Free, for ages 5 and up.">
+<meta property="og:title" content="Tosti Hero: Chef Toni's Tosti Jam">
+<meta property="og:description" content="Help Chef Toni make the perfect tosti in time with the music. Free, for ages 5 and up.">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#0d2418">
+<meta name="theme-color" content="#24160e">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -22,26 +22,26 @@
 @font-face{font-family:Nunito;font-weight:600;font-display:swap;src:url(/fonts/nunito-600.woff2) format('woff2')}
 @font-face{font-family:Nunito;font-weight:800;font-display:swap;src:url(/fonts/nunito-800.woff2) format('woff2')}
 @font-face{font-family:Nunito;font-weight:900;font-display:swap;src:url(/fonts/nunito-900.woff2) format('woff2')}
-/* VOICE: playful rainforest arcade, warm and chunky
-   IDEA: a jungle-carved rhythm cabinet; the vines are the fretboard
-   PICTURE: full-bleed 3D canopy, sloth hanging over a bark highway
-   COLOUR and TYPE: canopy green, lime leaf, young-leaf red; Lilita One + Nunito
+/* VOICE: playful kitchen arcade, warm and chunky
+   IDEA: a toastie-bar rhythm cabinet; the conveyor belt is the fretboard
+   PICTURE: full-bleed 3D kitchen, a chef on a catwalk over the belt
+   COLOUR and TYPE: toast brown, melted-cheese yellow, tomato red; Lilita One + Nunito
    LAYOUT: scene always full screen; menus float as carved panels */
-:root{--leaf:#9bd94a;--leafd:#4f8a22;--deep:#0d2418;--cream:#f6edd6;--hib:#ff5a4e;--gold:#ffcf4a;--moss:#c8ff6a}
+:root{--leaf:#ffc83d;--leafd:#c98a14;--deep:#24160e;--cream:#f6edd6;--hib:#ff5a4e;--gold:#ffcf4a;--moss:#ffa94d}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;background:#0d2418;color:var(--cream);font:16px/1.45 Nunito,system-ui,sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+html,body{margin:0;height:100%;background:#24160e;color:var(--cream);font:16px/1.45 Nunito,system-ui,sans-serif;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #gl{position:fixed;inset:0;width:100%;height:100%;display:block}
 h1,h2,h3,.disp{font-family:'Lilita One',Nunito,sans-serif;font-weight:400;margin:0;line-height:1.05}
 .screen{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:max(16px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));z-index:10}
 .screen.on{display:flex;animation:fade .35s ease both}
 @keyframes fade{from{opacity:0}to{opacity:1}}
-.dim{background:radial-gradient(ellipse at 50% 45%,rgba(10,30,18,.5),rgba(4,14,8,.9))}
-.logo{font-family:'Lilita One';font-size:clamp(50px,13vw,104px);line-height:.9;color:var(--leaf);text-align:center;text-shadow:0 5px 0 #2d5a1c,0 12px 30px rgba(0,0,0,.55);letter-spacing:.01em}
-.logo small{display:block;font-size:.34em;color:var(--cream);text-shadow:0 3px 0 #2d5a1c;margin-top:.25em}
+.dim{background:radial-gradient(ellipse at 50% 45%,rgba(40,22,10,.5),rgba(16,8,4,.9))}
+.logo{font-family:'Lilita One';font-size:clamp(50px,13vw,104px);line-height:.9;color:var(--leaf);text-align:center;text-shadow:0 5px 0 #7a3e10,0 12px 30px rgba(0,0,0,.55);letter-spacing:.01em}
+.logo small{display:block;font-size:.34em;color:var(--cream);text-shadow:0 3px 0 #7a3e10;margin-top:.25em}
 .sub{opacity:.85;text-align:center;max-width:34ch}
-.btn{font-family:'Lilita One';font-size:20px;letter-spacing:.02em;min-height:52px;padding:10px 24px;border-radius:16px;border:0;background:var(--leaf);color:#15330f;box-shadow:0 5px 0 var(--leafd),0 10px 22px rgba(0,0,0,.35);cursor:pointer;width:min(300px,100%);touch-action:manipulation}
+.btn{font-family:'Lilita One';font-size:20px;letter-spacing:.02em;min-height:52px;padding:10px 24px;border-radius:16px;border:0;background:var(--leaf);color:#3a2208;box-shadow:0 5px 0 var(--leafd),0 10px 22px rgba(0,0,0,.35);cursor:pointer;width:min(300px,100%);touch-action:manipulation}
 .btn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--leafd)}
-.btn.alt{background:var(--cream);color:#2a3a22;box-shadow:0 5px 0 #b3a382,0 10px 22px rgba(0,0,0,.3)}
+.btn.alt{background:var(--cream);color:#3a2a1a;box-shadow:0 5px 0 #b3a382,0 10px 22px rgba(0,0,0,.3)}
 .btn.red{background:var(--hib);color:#fff;box-shadow:0 5px 0 #a8302a,0 10px 22px rgba(0,0,0,.3)}
 .btn.ghost{background:rgba(255,255,255,.07);color:var(--cream);box-shadow:inset 0 0 0 2px rgba(246,237,214,.35)}
 .btn.sm{font-size:16px;min-height:44px;padding:8px 16px;width:auto}
@@ -49,24 +49,24 @@ h1,h2,h3,.disp{font-family:'Lilita One',Nunito,sans-serif;font-weight:400;margin
 .btn[disabled]{opacity:.4;pointer-events:none}
 .stack{display:flex;flex-direction:column;gap:12px;align-items:center;width:100%}
 .row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;width:100%}
-.panel{background:rgba(9,26,16,.86);border:2px solid rgba(155,217,74,.28);border-radius:24px;padding:20px;width:min(640px,100%);max-height:100%;overflow:auto;touch-action:pan-y;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 20px 60px rgba(0,0,0,.45)}
-.xbtn{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:rgba(9,26,16,.9);box-shadow:inset 0 0 0 2px rgba(246,237,214,.35);color:var(--cream);font:400 30px/1 'Lilita One',sans-serif;display:flex;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation}
+.panel{background:rgba(38,22,12,.86);border:2px solid rgba(255,200,61,.28);border-radius:24px;padding:20px;width:min(640px,100%);max-height:100%;overflow:auto;touch-action:pan-y;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.xbtn{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:rgba(38,22,12,.9);box-shadow:inset 0 0 0 2px rgba(246,237,214,.35);color:var(--cream);font:400 30px/1 'Lilita One',sans-serif;display:flex;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation}
 .xbtn:active{transform:scale(.92)}
 .xbtn:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .panel h2{font-size:32px;color:var(--leaf);margin-bottom:10px}
-.phead{position:sticky;top:-20px;z-index:3;display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;gap:10px;width:calc(100% + 40px);margin:-20px -20px 10px;padding:16px 14px 10px 20px;background:rgb(10,27,17);border-radius:22px 22px 0 0}
+.phead{position:sticky;top:-20px;z-index:3;display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;gap:10px;width:calc(100% + 40px);margin:-20px -20px 10px;padding:16px 14px 10px 20px;background:rgb(40,24,14);border-radius:22px 22px 0 0}
 .phead.c{grid-template-columns:44px minmax(0,1fr) 44px;padding-left:14px;text-align:center}
 .phead h2,.phead .big{margin:0}
 .panel h3{font-size:20px;color:var(--gold);margin:16px 0 6px}
 .panel p{margin:6px 0}
 /* the main button row stays pinned to the bottom of a panel, so it's never scrolled out of sight */
-.pfoot{position:sticky;bottom:-20px;z-index:2;width:calc(100% + 40px);margin:14px -20px -20px;padding:18px 20px 20px;background:linear-gradient(rgba(9,26,16,0),rgb(10,27,17) 22px);border-radius:0 0 22px 22px}
+.pfoot{position:sticky;bottom:-20px;z-index:2;width:calc(100% + 40px);margin:14px -20px -20px;padding:18px 20px 20px;background:linear-gradient(rgba(38,22,12,0),rgb(40,24,14) 22px);border-radius:0 0 22px 22px}
 .tap{font-family:'Lilita One';font-size:26px;animation:pulse 1.4s ease-in-out infinite;margin-top:18px}
 .tap[hidden]{display:none}
 .loader{margin-top:18px;display:flex;flex-direction:column;align-items:center;gap:10px;transition:opacity .3s}
 .loader.done{opacity:0}
 .loader[hidden]{display:none}
-.lbar{width:min(220px,60vw);height:12px;border-radius:8px;background:rgba(0,0,0,.4);box-shadow:inset 0 0 0 2px rgba(155,217,74,.35);overflow:hidden;position:relative}
+.lbar{width:min(220px,60vw);height:12px;border-radius:8px;background:rgba(0,0,0,.4);box-shadow:inset 0 0 0 2px rgba(255,200,61,.35);overflow:hidden;position:relative}
 .lbar i{position:absolute;top:0;bottom:0;left:0;width:38%;border-radius:8px;background:linear-gradient(90deg,var(--leafd),var(--leaf),var(--moss));box-shadow:0 0 12px var(--leaf);animation:lslide 1.3s ease-in-out infinite;will-change:transform}
 @keyframes lslide{0%{transform:translateX(-100%)}100%{transform:translateX(270%)}}
 .loader p{margin:0;font-weight:800;font-size:14px;opacity:.8}
@@ -81,26 +81,26 @@ h1,h2,h3,.disp{font-family:'Lilita One',Nunito,sans-serif;font-weight:400;margin
 .foot{font-size:13px;opacity:.7;text-align:center}
 /* level select */
 #s-levels{justify-content:flex-end}
-#s-levels h2{font-size:34px;color:var(--leaf);text-shadow:0 3px 0 #2d5a1c}
+#s-levels h2{font-size:34px;color:var(--leaf);text-shadow:0 3px 0 #7a3e10}
 .scroller{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;width:100%;max-width:1100px;padding:6px 4px 14px;touch-action:pan-x;scrollbar-width:none}
 .scroller::-webkit-scrollbar{display:none}
-.card{flex:0 0 min(210px,62vw);scroll-snap-align:center;border-radius:20px;padding:14px;border:3px solid transparent;background:rgba(9,26,16,.88);color:var(--cream);text-align:left;font:inherit;cursor:pointer;position:relative;overflow:hidden;touch-action:pan-x}
+.card{flex:0 0 min(210px,62vw);scroll-snap-align:center;border-radius:20px;padding:14px;border:3px solid transparent;background:rgba(38,22,12,.88);color:var(--cream);text-align:left;font:inherit;cursor:pointer;position:relative;overflow:hidden;touch-action:pan-x}
 .card .sw{height:74px;border-radius:12px;margin-bottom:10px;position:relative}
 .card .num{position:absolute;left:10px;top:6px;font-family:'Lilita One';font-size:34px;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.5)}
 .card .nm{font-family:'Lilita One';font-size:20px;line-height:1.1}
 .card .meta{font-size:13px;opacity:.75;white-space:nowrap}
 .card .st{color:var(--gold);letter-spacing:2px;font-size:16px;margin-top:4px}
-.card.sel{border-color:var(--leaf);box-shadow:0 0 0 3px rgba(155,217,74,.3)}
+.card.sel{border-color:var(--leaf);box-shadow:0 0 0 3px rgba(255,200,61,.3)}
 .card.lock{opacity:.55}
 .card.lock .sw{filter:grayscale(1) brightness(.5)}
-.card .lk{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Lilita One';font-size:17px;text-align:center;padding:16px;background:rgba(6,18,11,.72);color:var(--cream)}
+.card .lk{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Lilita One';font-size:17px;text-align:center;padding:16px;background:rgba(24,14,8,.72);color:var(--cream)}
 .seg{display:flex;background:rgba(0,0,0,.35);border-radius:14px;padding:4px;gap:4px}
 .seg button{font:inherit;font-family:'Lilita One';font-size:clamp(14px,4vw,16px);white-space:nowrap;color:var(--cream);background:transparent;border:0;border-radius:10px;min-height:44px;padding:6px 16px;cursor:pointer}
-.seg button.on{background:var(--cream);color:#203018}
+.seg button.on{background:var(--cream);color:#3a2208}
 .navbtns{display:flex;gap:12px;align-items:center;justify-content:center}
 .navbtns .btn{flex:none;width:min(200px,calc(100vw - 160px))} /* the row must not squeeze Play or the round arrows */
 .lvctl{display:flex;flex-direction:column;align-items:center;gap:var(--ov-gap)}
-.round{flex:none;width:48px;height:48px;aspect-ratio:1;padding:0;display:inline-flex;align-items:center;justify-content:center;line-height:1;border-radius:50%;border:0;background:rgba(9,26,16,.85);color:var(--cream);font-size:22px;cursor:pointer;box-shadow:inset 0 0 0 2px rgba(246,237,214,.3)}
+.round{flex:none;width:48px;height:48px;aspect-ratio:1;padding:0;display:inline-flex;align-items:center;justify-content:center;line-height:1;border-radius:50%;border:0;background:rgba(38,22,12,.85);color:var(--cream);font-size:22px;cursor:pointer;box-shadow:inset 0 0 0 2px rgba(246,237,214,.3)}
 /* help */
 .items{display:flex;flex-direction:column;margin:4px 0 8px}
 .it{display:flex;gap:12px;align-items:center;padding:8px 2px;border-bottom:1px solid rgba(255,255,255,.08)}
@@ -121,10 +121,10 @@ h1,h2,h3,.disp{font-family:'Lilita One',Nunito,sans-serif;font-weight:400;margin
 #scorebox{position:absolute;left:max(14px,env(safe-area-inset-left));top:max(14px,env(safe-area-inset-top))}
 #score{font-family:'Lilita One';font-size:clamp(28px,6vw,42px);text-shadow:0 3px 0 rgba(0,0,0,.5);font-variant-numeric:tabular-nums}
 #songname{font-size:13px;opacity:.85;font-weight:800}
-#pauseBtn{position:absolute;right:max(12px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));pointer-events:auto;width:50px;height:50px;border-radius:50%;border:0;background:rgba(9,26,16,.7);box-shadow:inset 0 0 0 2px rgba(246,237,214,.35);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+#pauseBtn{position:absolute;right:max(12px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));pointer-events:auto;width:50px;height:50px;border-radius:50%;border:0;background:rgba(38,22,12,.7);box-shadow:inset 0 0 0 2px rgba(246,237,214,.35);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
 #pauseBtn i{width:6px;height:18px;background:var(--cream);border-radius:2px;display:block}
 #multbox{position:absolute;left:max(14px,env(safe-area-inset-left));top:34%;text-align:center;width:78px}
-#mult{width:70px;height:70px;border-radius:50%;margin:0 auto;display:flex;align-items:center;justify-content:center;font-family:'Lilita One';font-size:30px;background:rgba(9,26,16,.75);border:4px solid var(--leaf);transition:transform .15s}
+#mult{width:70px;height:70px;border-radius:50%;margin:0 auto;display:flex;align-items:center;justify-content:center;font-family:'Lilita One';font-size:30px;background:rgba(38,22,12,.75);border:4px solid var(--leaf);transition:transform .15s}
 #mult.m2{border-color:#4aa8ff}#mult.m3{border-color:#ffd23f}#mult.m4{border-color:#ff5a4e}#mult.mx{border-color:var(--moss);box-shadow:0 0 24px var(--moss);color:var(--moss)}
 #mult.bump{transform:scale(1.25)}
 #streak{font-family:'Lilita One';font-size:24px;margin-top:4px}
@@ -134,17 +134,17 @@ h1,h2,h3,.disp{font-family:'Lilita One',Nunito,sans-serif;font-weight:400;margin
 .meter span{position:absolute;bottom:-22px;left:50%;transform:translateX(-50%);font-size:11px;font-weight:900}
 #gripbox{right:max(22px,env(safe-area-inset-right));top:22%}
 #powbox{right:max(48px,calc(env(safe-area-inset-right) + 26px))}
-#powbox .mf{background:linear-gradient(0deg,#5fae2a,var(--moss))}
+#powbox .mf{background:linear-gradient(0deg,#e07a1a,var(--moss))}
 #powbox.ready{box-shadow:inset 0 0 0 2px var(--moss),0 0 18px var(--moss)}
 .mlab{position:absolute;right:max(16px,env(safe-area-inset-right));top:calc(22% + 34% + 8px);font-size:11px;font-weight:900;text-align:right;opacity:.85}
-#powBtn{position:absolute;right:max(12px,env(safe-area-inset-right));bottom:calc(var(--padTop,30%) + 10px);pointer-events:auto;display:none;font-family:'Lilita One';font-size:16px;min-height:48px;padding:8px 14px;border-radius:24px;border:0;background:var(--moss);color:#1d3a0c;box-shadow:0 0 22px var(--moss),0 4px 0 #5fae2a;cursor:pointer;animation:pulse 1s infinite}
+#powBtn{position:absolute;right:max(12px,env(safe-area-inset-right));bottom:calc(var(--padTop,30%) + 10px);pointer-events:auto;display:none;font-family:'Lilita One';font-size:16px;min-height:48px;padding:8px 14px;border-radius:24px;border:0;background:var(--moss);color:#4a2400;box-shadow:0 0 22px var(--moss),0 4px 0 #e07a1a;cursor:pointer;animation:pulse 1s infinite}
 #callout{position:absolute;left:50%;top:28%;transform:translate(-50%,-50%);font-family:'Lilita One';font-size:clamp(28px,7vw,52px);text-align:center;color:var(--gold);text-shadow:0 4px 0 #6a3d0a,0 10px 30px rgba(0,0,0,.5);opacity:0;white-space:nowrap}
 #callout.go{animation:call 1.3s ease-out}
 @keyframes call{0%{opacity:0;transform:translate(-50%,-30%) scale(.6)}15%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}70%{opacity:1;transform:translate(-50%,-55%) scale(1)}100%{opacity:0;transform:translate(-50%,-70%) scale(.95)}}
 #judge{position:absolute;left:50%;transform:translateX(-50%);font-family:'Lilita One';font-size:22px;opacity:0;text-shadow:0 2px 0 rgba(0,0,0,.6)}
 #judge.go{animation:jd .45s ease-out}
 @keyframes jd{0%{opacity:1;margin-top:0}100%{opacity:0;margin-top:-28px}}
-#coach{position:fixed;left:50%;top:max(16px,env(safe-area-inset-top));transform:translateX(-50%);width:min(440px,calc(100% - 28px));z-index:9;display:none;flex-direction:column;align-items:center;gap:8px;text-align:center;background:rgba(9,26,16,.9);border:2px solid rgba(155,217,74,.4);border-radius:20px;padding:14px 16px 12px;box-shadow:0 12px 34px rgba(0,0,0,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#coach{position:fixed;left:50%;top:max(16px,env(safe-area-inset-top));transform:translateX(-50%);width:min(440px,calc(100% - 28px));z-index:9;display:none;flex-direction:column;align-items:center;gap:8px;text-align:center;background:rgba(38,22,12,.9);border:2px solid rgba(255,200,61,.4);border-radius:20px;padding:14px 16px 12px;box-shadow:0 12px 34px rgba(0,0,0,.45);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 #coach.on{display:flex;animation:fade .3s ease both}
 #coach p{margin:0;font-weight:800;font-size:clamp(17px,4.6vw,21px);line-height:1.3}
 #coach p.yay{color:var(--moss);font-family:'Lilita One';font-size:clamp(24px,6vw,30px);font-weight:400}
@@ -157,7 +157,7 @@ h1,h2,h3,.disp{font-family:'Lilita One',Nunito,sans-serif;font-weight:400;margin
 #tapHint b{position:absolute;left:50%;top:-34px;transform:translateX(-50%);font-family:'Lilita One';font-weight:400;font-size:22px;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.7);white-space:nowrap}
 @keyframes tapPulse{0%{transform:scale(.55);opacity:1}100%{transform:scale(1.15);opacity:0}}
 @keyframes holdPulse{0%,100%{transform:scale(.8)}50%{transform:scale(1)}}
-#count{position:fixed;inset:0;display:none;align-items:center;justify-content:center;font-family:'Lilita One';font-size:clamp(80px,22vw,180px);color:var(--cream);text-shadow:0 8px 0 #2d5a1c,0 16px 40px rgba(0,0,0,.6);z-index:8;pointer-events:none}
+#count{position:fixed;inset:0;display:none;align-items:center;justify-content:center;font-family:'Lilita One';font-size:clamp(80px,22vw,180px);color:var(--cream);text-shadow:0 8px 0 #7a3e10,0 16px 40px rgba(0,0,0,.6);z-index:8;pointer-events:none}
 #count.on{display:flex}
 #count b{font-weight:400;animation:cnt .7s ease-out both}
 @keyframes cnt{0%{transform:scale(1.8);opacity:0}30%{transform:scale(1);opacity:1}100%{opacity:.0;transform:scale(.8)}}
@@ -176,15 +176,16 @@ h1,h2,h3,.disp{font-family:'Lilita One',Nunito,sans-serif;font-weight:400;margin
 .stat{background:rgba(255,255,255,.06);border-radius:14px;padding:10px;text-align:center}
 .stat b{display:block;font-family:'Lilita One';font-size:24px;font-weight:400}
 .stat span{font-size:12px;opacity:.75}
-.fact{background:rgba(155,217,74,.12);border-left:4px solid var(--leaf);border-radius:10px;padding:10px 12px;font-size:14.5px}
+.fact{background:rgba(255,200,61,.12);border-left:4px solid var(--leaf);border-radius:10px;padding:10px 12px;font-size:14.5px}
 .fact b{color:var(--leaf)}
+.badge[hidden]{display:none}
 .badge{display:inline-block;background:var(--hib);color:#fff;font-family:'Lilita One';padding:4px 12px;border-radius:20px;font-size:16px}
 #initials{display:none;gap:8px;align-items:center;justify-content:center;margin:10px 0}
 #initials input{font-family:'Lilita One';font-size:28px;width:110px;text-align:center;text-transform:uppercase;border-radius:12px;border:2px solid var(--leaf);background:rgba(0,0,0,.4);color:var(--cream);padding:6px;letter-spacing:6px}
 /* scores */
 .tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;touch-action:pan-x;scrollbar-width:none}
 .tabs button{flex:none;font:inherit;font-weight:900;font-size:14px;background:rgba(255,255,255,.08);color:var(--cream);border:0;border-radius:20px;min-height:40px;padding:6px 14px;cursor:pointer}
-.tabs button.on{background:var(--leaf);color:#15330f}
+.tabs button.on{background:var(--leaf);color:#3a2208}
 table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
 td,th{padding:9px 6px;text-align:left;border-bottom:1px solid rgba(255,255,255,.08)}
 th{font-size:12px;opacity:.7}
@@ -206,16 +207,16 @@ td.r,th.r{text-align:right}
 .tog{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:12px 0;font-weight:800}
 .tog input{width:26px;height:26px;accent-color:var(--leaf)}
 /* language switch, bottom left on the menus */
-#langSw{position:fixed;left:max(10px,env(safe-area-inset-left));bottom:max(10px,env(safe-area-inset-bottom));z-index:20;display:none;gap:2px;padding:3px;border-radius:14px;background:rgba(9,26,16,.82);box-shadow:inset 0 0 0 2px rgba(246,237,214,.25);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#langSw{position:fixed;left:max(10px,env(safe-area-inset-left));bottom:max(10px,env(safe-area-inset-bottom));z-index:20;display:none;gap:2px;padding:3px;border-radius:14px;background:rgba(38,22,12,.82);box-shadow:inset 0 0 0 2px rgba(246,237,214,.25);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 #langSw.on{display:flex}
 @media (max-width:600px){#s-title{padding-bottom:calc(max(16px,env(safe-area-inset-bottom)) + 52px)}} /* the footer line sits above the switch */
 @media (max-height:520px) and (orientation:landscape){#langSw{bottom:auto;top:max(8px,env(safe-area-inset-top))}} /* landscape phones have no free bottom corner */
 #langSw button{font:400 15px 'Lilita One',sans-serif;letter-spacing:.04em;min-width:44px;min-height:40px;padding:0 10px;border:0;border-radius:11px;background:transparent;color:var(--cream);cursor:pointer;touch-action:manipulation}
-#langSw button.on{background:var(--cream);color:#203018}
+#langSw button.on{background:var(--cream);color:#3a2208}
 #langSw button:focus-visible{outline:3px solid #fff;outline-offset:2px}
 #toast{position:fixed;left:50%;top:max(18px,env(safe-area-inset-top));transform:translate(-50%,calc(-100% - 60px));background:var(--gold);color:#3a2600;font-family:'Lilita One';font-size:18px;padding:10px 20px;border-radius:30px;z-index:50;transition:transform .35s cubic-bezier(.2,1.4,.4,1);box-shadow:0 10px 30px rgba(0,0,0,.4);text-align:center;max-width:92vw}
 #toast.on{transform:translate(-50%,0)}
-#err{display:none;position:fixed;inset:0;align-items:center;justify-content:center;text-align:center;padding:30px;z-index:99;background:#0d2418}
+#err{display:none;position:fixed;inset:0;align-items:center;justify-content:center;text-align:center;padding:30px;z-index:99;background:#24160e}
 .src{font-size:12.5px;opacity:.75}
 .src a{color:var(--leaf)}
 /* ============ OVERLAY SYSTEM ============
@@ -298,7 +299,7 @@ td.r,th.r{text-align:right}
  .set{margin:6px 0}
  .set input[type=range]{height:26px}
  .tog{margin:8px 0}
- /* the practice coach shrinks and moves to the top left, clear of Sloffi */
+ /* the practice coach shrinks and moves to the top left, clear of Chef Toni */
  #coach{left:max(10px,env(safe-area-inset-left));transform:none;width:min(330px,44vw);padding:10px 12px;gap:6px;top:max(8px,env(safe-area-inset-top))}
  #coach p{font-size:15px}
  #coach p.yay{font-size:22px}
@@ -346,8 +347,8 @@ td.r,th.r{text-align:right}
   <div id="multbox"><div id="mult">1×</div><div id="streak">0</div><div class="lbl">streak</div></div>
   <div id="powbox" class="meter"><div class="mf" style="height:0"></div></div>
   <div id="gripbox" class="meter"><div class="mf"></div></div>
-  <div class="mlab">Moss · Grip</div>
-  <button id="powBtn">Moss Power!</button>
+  <div class="mlab">Melt · Grip</div>
+  <button id="powBtn">Melt Power!</button>
   <div id="callout"></div>
   <div id="judge"></div>
 </div>
@@ -358,11 +359,11 @@ td.r,th.r{text-align:right}
 
 <!-- INTRO -->
 <section class="screen dim on" id="s-intro">
-  <div class="logo">Tosti Hero<small>Sloffi's Slow Jam</small></div>
-  <p class="sub">Munch leaves and shoots in time with the music, high in the rainforest canopy.</p>
+  <div class="logo">Tosti Hero<small>Chef Toni's Tosti Jam</small></div>
+  <p class="sub">Catch bread, cheese and ham in time with the music, and help Chef Toni make the perfect tosti.</p>
   <div class="loader" id="loader" role="progressbar" aria-label="Loading">
     <div class="lbar"><i></i></div>
-    <p id="loadMsg">Growing the rainforest…</p>
+    <p id="loadMsg">Heating up the kitchen…</p>
   </div>
   <div class="tap" id="introTap" hidden>Tap to start</div>
   <p class="foot">Best with sound on</p>
@@ -371,7 +372,7 @@ td.r,th.r{text-align:right}
 
 <!-- TITLE -->
 <section class="screen" id="s-title">
-  <div class="logo" id="logo">Tosti Hero<small>Sloffi's Slow Jam</small></div>
+  <div class="logo" id="logo">Tosti Hero<small>Chef Toni's Tosti Jam</small></div>
   <div class="stack" id="titleMenu">
     <button class="btn" data-go="levels">Play</button>
     <div class="row">
@@ -380,7 +381,7 @@ td.r,th.r{text-align:right}
       <button class="btn alt" data-go="secrets">Secrets</button>
       <button class="btn alt" data-go="settings">Settings</button>
     </div>
-    <p class="foot">Sloffi is a two-toed sloth</p>
+    <p class="foot">Chef Toni makes the best tosti in town</p>
   </div>
 </section>
 
@@ -404,19 +405,19 @@ td.r,th.r{text-align:right}
   <div class="panel wide">
     <div class="phead"><h2>How to play</h2><button class="xbtn" id="helpX" aria-label="Close" data-x="#helpOk">&times;</button></div>
     <div class="hgrid flow2">
-    <p class="hb-intro">Snacks slide down the vines. Tap each one as it reaches its flower.</p>
+    <p class="hb-intro">Ingredients ride down the belt. Tap each one as it lands in its pan.</p>
     <div class="hb-ctrl"><h3>Controls</h3>
     <p class="touchonly">Tap the pads at the bottom of the screen.</p>
     <div class="kbdonly"><div class="keys" id="keyRow"></div>
-    <p><b>Space</b> Moss Power · <b>P</b> pause</p></div></div>
-    <div class="hb-snacks"><h3>Snacks</h3>
+    <p><b>Space</b> Melt Power · <b>P</b> pause</p></div></div>
+    <div class="hb-snacks"><h3>Ingredients</h3>
     <div class="items" id="itemList"></div></div>
     <div class="hb-tips"><h3>Tips</h3>
     <ul class="tips">
-     <li>Snack with a tail? Hold until the tail ends.</li>
+     <li>Ingredient with a tail? Hold until the tail ends.</li>
      <li>Every 10 in a row boosts your score.</li>
-     <li>Glowing snacks fill the Moss meter. When it's ready, tap <b>Moss Power</b> for double points.</li>
-     <li>Misses loosen Sloffi's grip. On Easy, songs 1 to 3, Sloffi can't fall.</li>
+     <li>Glowing ingredients fill the Melt meter. When it's ready, tap <b>Melt Power</b> for double points.</li>
+     <li>Misses make Chef Toni slip. On Easy, songs 1 to 3, Chef Toni can't fall.</li>
     </ul></div>
     <p id="tutAgainRow" class="hb-again" style="text-align:center;margin:12px 0 0"><button class="btn alt sm" id="tutAgain">Practise the controls</button></p>
     </div>
@@ -462,9 +463,9 @@ td.r,th.r{text-align:right}
 <!-- FAIL -->
 <section class="screen dim" id="s-fail">
   <div class="panel" style="text-align:center">
-    <div class="phead c"><span></span><div class="big">Whoops! Sloffi slipped!</div><button class="xbtn" aria-label="Close" data-x="#failList">&times;</button></div>
+    <div class="phead c"><span></span><div class="big">Whoops! Chef Toni slipped!</div><button class="xbtn" aria-label="Close" data-x="#failList">&times;</button></div>
     <p id="failInfo" style="opacity:.85"></p>
-    <div class="fact">Sloths fall from trees about once a week, and can survive falls of up to 100 feet. Sloffi will be fine. Try again.</div>
+    <div class="fact">Even the best chefs slip on a bit of butter now and then. Chef Toni is fine. Try again.</div>
     <div class="row pfoot">
       <button class="btn" id="failRetry">Try again</button>
       <button class="btn ghost sm" id="failList">Song list</button>
@@ -489,7 +490,7 @@ td.r,th.r{text-align:right}
     <div class="flow2">
     <p id="secCount" style="opacity:.8"></p>
     <div id="secList"></div>
-    <h3>Sloffi's look</h3>
+    <h3>Chef Toni's look</h3>
     <div class="chips" id="skinChips"></div>
     <div class="tog" id="slowRow"><span>Slow Jam mode (songs at 80% speed)</span><input type="checkbox" id="slowTog"></div>
     </div>
@@ -504,7 +505,7 @@ td.r,th.r{text-align:right}
     <div class="flow2"><div>
     <div class="set"><label for="vMusic">Music volume</label><output id="oMusic"></output><input type="range" id="vMusic" min="0" max="1" step="0.05"></div>
     <div class="set"><label for="vSfx">Effects and jungle volume</label><output id="oSfx"></output><input type="range" id="vSfx" min="0" max="1" step="0.05"></div>
-    <div class="set"><label for="vSpeed">Snack speed</label><output id="oSpeed"></output><input type="range" id="vSpeed" min="0" max="3" step="1"></div>
+    <div class="set"><label for="vSpeed">Belt speed</label><output id="oSpeed"></output><input type="range" id="vSpeed" min="0" max="3" step="1"></div>
     <div class="set"><label for="vOff">Audio delay fix</label><output id="oOff"></output><input type="range" id="vOff" min="-150" max="150" step="10"></div>
     <p style="font-size:13px;opacity:.75;margin-top:-4px">If your hits feel early, raise the delay fix. Bluetooth headphones usually need +100 ms or more.</p>
     </div><div>
@@ -514,7 +515,7 @@ td.r,th.r{text-align:right}
     <div class="tog"><span>Language</span><div class="seg" id="langSeg"><button data-lang="en">English</button><button data-lang="nl">Nederlands</button></div></div>
     <div class="row" style="margin-top:8px"><button class="btn red sm" id="resetBtn">Erase all progress</button></div>
     <h3>About</h3>
-    <p class="src">Sloth looks, diet and facts are drawn from National Geographic, the Sloth Conservation Foundation, IFAW, WWF and the Smithsonian's National Zoo. All music is composed live in your browser for this game. Sound effects are public-domain recordings from Freesound.</p>
+    <p class="src">All music is composed live in your browser for this game. Sound effects are public-domain recordings from Freesound.</p>
     </div></div>
     <div class="row pfoot dup"><button class="btn ghost sm" data-go="title">Back</button></div>
   </div>
@@ -522,7 +523,7 @@ td.r,th.r{text-align:right}
 
 <div id="langSw" role="group" aria-label="Language / Taal"><button type="button" data-lang="en" aria-label="English">EN</button><button type="button" data-lang="nl" aria-label="Nederlands">NL</button></div>
 <div id="toast"></div>
-<div id="err"><div><h2 class="disp" style="font-size:32px;color:#9bd94a">Sloffi can't climb here</h2><p>This game needs WebGL, which isn't available in this browser view. Try opening it in Chrome or Safari.</p></div></div>
+<div id="err"><div><h2 class="disp" style="font-size:32px;color:#ffc83d">Chef Toni can't cook here</h2><p>This game needs WebGL, which isn't available in this browser view. Try opening it in Chrome or Safari.</p></div></div>
 
 <script src="/lib/three.min.js"></script>
 <script src="/lib/three-post.js"></script>
@@ -558,12 +559,12 @@ const NAME=save.name||'';
    needs no reload. ?lang=nl / ?lang=en in the link, then the saved choice, then the browser's language. */
 const DUTCH={
 "streak": "reeks",
-"Moss · Grip": "Mos · Grip",
-"Moss Power!": "Moskracht!",
+"Melt · Grip": "Smelt · Grip",
+"Melt Power!": "Smeltkracht!",
 "Skip practice": "Oefening overslaan",
-"Sloffi's Slow Jam": "Sloffi's slome jam",
-"Munch leaves and shoots in time with the music, high in the rainforest canopy.": "Smul van blaadjes en scheuten op de maat van de muziek, hoog in het regenwoud.",
-"Growing the rainforest…": "Het regenwoud groeit…",
+"Chef Toni's Tosti Jam": "Chef Toni's tostijam",
+"Catch bread, cheese and ham in time with the music, and help Chef Toni make the perfect tosti.": "Vang brood, kaas en ham op de maat van de muziek en help Chef Toni de perfecte tosti te maken.",
+"Heating up the kitchen…": "De keuken warmt op…",
 "Tap to start": "Tik om te beginnen",
 "Best with sound on": "Het leukst met geluid aan",
 "Sound on?": "Geluid aan?",
@@ -573,7 +574,7 @@ const DUTCH={
 "High scores": "Topscores",
 "Secrets": "Geheimen",
 "Settings": "Instellingen",
-"Sloffi is a two-toed sloth": "Sloffi is een tweevingerige luiaard",
+"Chef Toni makes the best tosti in town": "Chef Toni maakt de lekkerste tosti van de stad",
 "Pick a song": "Kies een liedje",
 "Easy (age 5+)": "Makkelijk (5+)",
 "Easy": "Makkelijk",
@@ -582,33 +583,33 @@ const DUTCH={
 "Back": "Terug",
 "Best {s}": "Record {s}",
 "Clear song {i} to unlock": "Haal liedje {i} om dit te openen",
-"Snacks slide down the vines. Tap each one as it reaches its flower.": "Snacks glijden langs de ranken naar beneden. Tik op elke snack zodra hij bij zijn bloem is.",
+"Ingredients ride down the belt. Tap each one as it lands in its pan.": "De ingrediënten komen over de band aanrijden. Tik op elk ingrediënt zodra het in zijn pannetje landt.",
 "Controls": "Besturing",
 "Tap the pads at the bottom of the screen.": "Tik op de vlakken onderaan het scherm.",
 "Space": "Spatie",
-"Moss Power ·": "Moskracht ·",
+"Melt Power ·": "Smeltkracht ·",
 "pause": "pauze",
 "or 1 to 5": "of 1 tot 5",
-"Snacks": "Snacks",
+"Ingredients": "Ingrediënten",
 "Tips": "Tips",
-"Snack with a tail? Hold until the tail ends.": "Snack met een staart? Houd vast tot de staart op is.",
+"Ingredient with a tail? Hold until the tail ends.": "Ingrediënt met een staart? Houd vast tot de staart op is.",
 "Every 10 in a row boosts your score.": "Elke 10 op rij geeft je meer punten.",
-"Glowing snacks fill the Moss meter. When it's ready, tap": "Glimmende snacks vullen de mosmeter. Is hij vol genoeg, tik dan op",
-"Moss Power": "Moskracht",
+"Glowing ingredients fill the Melt meter. When it's ready, tap": "Glimmende ingrediënten vullen de smeltmeter. Is hij vol genoeg, tik dan op",
+"Melt Power": "Smeltkracht",
 "for double points.": "voor dubbele punten.",
-"Misses loosen Sloffi's grip. On Easy, songs 1 to 3, Sloffi can't fall.": "Mis je er een, dan verliest Sloffi grip. Op Makkelijk kan Sloffi bij liedje 1 tot 3 niet vallen.",
+"Misses make Chef Toni slip. On Easy, songs 1 to 3, Chef Toni can't fall.": "Mis je er een, dan glijdt Chef Toni weg. Op Makkelijk kan Chef Toni bij liedje 1 tot 3 niet vallen.",
 "Practise the controls": "Oefen de besturing",
 "Got it": "Begrepen!",
-"Cecropia leaf": "Cecropiablad",
-"Sloffi's favourite.": "Sloffi's lievelingsblad.",
-"Young red leaves": "Jonge rode blaadjes",
-"Soft new leaves.": "Zachte nieuwe blaadjes.",
-"Tender shoot": "Malse scheut",
-"Fresh from the branch tips.": "Vers van de takpuntjes.",
-"Liana leaf": "Lianenblad",
-"From the vines Sloffi climbs.": "Van de lianen waar Sloffi in klimt.",
-"Fig leaf": "Vijgenblad",
-"From fig trees.": "Van vijgenbomen.",
+"Bread": "Brood",
+"A slice of white bread. Every tosti starts here.": "Een snee wit brood. Elke tosti begint hiermee.",
+"Cheese": "Kaas",
+"Gouda, for the gooey middle.": "Goudse kaas, voor het smeuïge midden.",
+"Ham": "Ham",
+"The classic partner for cheese.": "De vaste maat van kaas.",
+"Tomato": "Tomaat",
+"A juicy slice for a fresh bite.": "Een sappig plakje voor een frisse hap.",
+"Pineapple": "Ananas",
+"For a tosti Hawaii.": "Voor een tosti Hawaï.",
 "Paused": "Gepauzeerd",
 "Resume": "Verder",
 "Restart song": "Liedje opnieuw",
@@ -625,13 +626,13 @@ const DUTCH={
 "Song list": "Liedjeslijst",
 "Score": "Score",
 "Score · new best": "Score · nieuw record",
-"Snacks eaten": "Snacks gegeten",
+"Ingredients caught": "Ingrediënten gevangen",
 "Best streak": "Langste reeks",
 "Hit / total": "Raak / totaal",
-"Sloth fact: ": "Luiaardweetje: ",
-"Whoops! Sloffi slipped!": "Oeps! Sloffi gleed uit!",
-"Sloths fall from trees about once a week, and can survive falls of up to 100 feet. Sloffi will be fine. Try again.": "Luiaards vallen ongeveer één keer per week uit een boom en overleven een val van wel 30 meter. Sloffi komt er wel bovenop. Probeer het nog eens.",
-"Sloths fall from trees about once a week, and can survive falls of up to 100 feet. Sloffi will be fine. Try again, {n}.": "Luiaards vallen ongeveer één keer per week uit een boom en overleven een val van wel 30 meter. Sloffi komt er wel bovenop. Probeer het nog eens, {n}.",
+"Tosti fact: ": "Tostiweetje: ",
+"Whoops! Chef Toni slipped!": "Oeps! Chef Toni gleed uit!",
+"Even the best chefs slip on a bit of butter now and then. Chef Toni is fine. Try again.": "Zelfs de beste koks glijden weleens uit over een klontje boter. Chef Toni is in orde. Probeer het nog eens.",
+"Even the best chefs slip on a bit of butter now and then. Chef Toni is fine. Try again, {n}.": "Zelfs de beste koks glijden weleens uit over een klontje boter. Chef Toni is in orde. Probeer het nog eens, {n}.",
 "Try again": "Nog een keer",
 "You made it {p}% through {song}.": "Je kwam {p}% ver in {song}.",
 "Score saved": "Score bewaard",
@@ -639,31 +640,31 @@ const DUTCH={
 "Level": "Niveau",
 "Stars": "Sterren",
 "No scores yet for {song}. Clear it to get on the board.": "Nog geen scores voor {song}. Haal het liedje om op het bord te komen.",
-"Sloffi's look": "Hoe Sloffi eruitziet",
+"Chef Toni's look": "Hoe Chef Toni eruitziet",
 "Slow Jam mode (songs at 80% speed)": "Slome-jam-stand (liedjes op 80% snelheid)",
 "{got} of {n} found": "{got} van {n} gevonden",
 "Locked secret": "Verborgen geheim",
 "Found!": "Gevonden!",
 "Hint: ": "Tip: ",
-"Sloffi": "Sloffi",
-"Golden fur": "Gouden vacht",
-"Maned": "Manen",
+"Chef whites": "Witte koksbuis",
+"Golden jacket": "Gouden koksbuis",
+"Head chef": "Chef-kok",
 "Locked": "Op slot",
 "Secret found: ": "Geheim gevonden: ",
 "Keep holding…": "Blijf vasthouden…",
-"Golden Fur": "Gouden vacht",
+"Golden Jacket": "Gouden koksbuis",
 "The logo likes attention. Lots of it, very fast.": "Het logo houdt van aandacht. Heel veel, heel snel.",
-"Bonus song: Moth Dance": "Bonusliedje: Mottendans",
-"Something lives in Sloffi's fur. Catch it on the title screen.": "Er woont iets in Sloffi's vacht. Vang het op het titelscherm.",
-"Maned Sloth look": "Manenluiaard-look",
-"Finish any song without dropping a single snack.": "Haal een liedje zonder één snack te missen.",
+"Bonus song: Midnight Snack": "Bonusliedje: Middernachtsnack",
+"A moth is fluttering round the kitchen. Catch it on the title screen.": "Er fladdert een mot door de keuken. Vang hem op het titelscherm.",
+"Head chef look": "Chef-kok-look",
+"Finish any song without dropping a single ingredient.": "Haal een liedje zonder één ingrediënt te missen.",
 "Slow Jam mode": "Slome-jam-stand",
-"Sloths are patient. Press and hold Sloffi on the title screen.": "Luiaards zijn geduldig. Houd Sloffi ingedrukt op het titelscherm.",
-"Bonus song: Megatherium Stomp": "Bonusliedje: Megatherium-stamp",
-"Earn 5 stars on Harpy Eagle Escape.": "Haal 5 sterren bij Vlucht voor de harpij.",
+"Good chefs are patient. Press and hold Chef Toni on the title screen.": "Goede koks hebben geduld. Houd Chef Toni ingedrukt op het titelscherm.",
+"Bonus song: Mega Tosti Stomp": "Bonusliedje: Mega-tostistamp",
+"Earn 5 stars on Lunch Rush.": "Haal 5 sterren bij Lunchspits.",
 "Music volume": "Volume muziek",
 "Effects and jungle volume": "Volume effecten en jungle",
-"Snack speed": "Snelheid snacks",
+"Belt speed": "Snelheid band",
 "Audio delay fix": "Geluidsvertraging",
 "If your hits feel early, raise the delay fix. Bluetooth headphones usually need +100 ms or more.": "Voelen je tikken te vroeg? Zet de vertraging hoger. Bluetooth-koptelefoons hebben meestal +100 ms of meer nodig.",
 "Graphics": "Beeldkwaliteit",
@@ -677,21 +678,21 @@ const DUTCH={
 "About": "Over",
 "Language": "Taal",
 "Auto is using {q} on this device.": "Auto gebruikt {q} op dit apparaat.",
-"High: bloom, soft shadows, thick fur and depth of field.": "Hoog: gloed, zachte schaduwen, dikke vacht en scherptediepte.",
-"Low: fastest. No bloom or real shadows, thinner fur.": "Laag: het snelst. Geen gloed of echte schaduwen, dunnere vacht.",
-"Sloth looks, diet and facts are drawn from National Geographic, the Sloth Conservation Foundation, IFAW, WWF and the Smithsonian's National Zoo. All music is composed live in your browser for this game. Sound effects are public-domain recordings from Freesound.": "Hoe luiaards eruitzien, wat ze eten en de weetjes komen van National Geographic, de Sloth Conservation Foundation, IFAW, WWF en de National Zoo van het Smithsonian. Alle muziek wordt voor dit spel live in je browser gecomponeerd. De geluidseffecten zijn rechtenvrije opnames van Freesound.",
+"High: bloom, soft shadows and depth of field.": "Hoog: gloed, zachte schaduwen en scherptediepte.",
+"Low: fastest. No bloom or real shadows.": "Laag: het snelst. Geen gloed of echte schaduwen.",
+"All music is composed live in your browser for this game. Sound effects are public-domain recordings from Freesound.": "Alle muziek wordt voor dit spel live in je browser gecomponeerd. De geluidseffecten zijn rechtenvrije opnames van Freesound.",
 "Relaxed": "Rustig",
 "Quick": "Snel",
 "Blazing": "Razendsnel",
-"Sloffi can't climb here": "Sloffi kan hier niet klimmen",
+"Chef Toni can't cook here": "Chef Toni kan hier niet koken",
 "This game needs WebGL, which isn't available in this browser view. Try opening it in Chrome or Safari.": "Dit spel heeft WebGL nodig, en dat werkt niet in deze browser. Open het in Chrome of Safari.",
 "Pause": "Pauze",
 "Loading": "Laden",
 "Previous song": "Vorig liedje",
 "Close": "Sluiten",
-"A leaf is coming! Tap the <b style=\"color:#5fd35a\">green</b> pad when it lands on the flower.": "Daar komt een blaadje! Tik op het <b style=\"color:#5fd35a\">groene</b> vlak zodra het op de bloem landt.",
-"Now the <b style=\"color:#ff6b6b\">red</b> pad. Tap it when the leaf lands.": "Nu het <b style=\"color:#ff6b6b\">rode</b> vlak. Tik erop zodra het blaadje landt.",
-"This leaf has a long tail. <b>Press and hold</b> the green pad until the tail is all gone.": "Dit blaadje heeft een lange staart. <b>Houd</b> het groene vlak <b>ingedrukt</b> tot de staart helemaal weg is.",
+"Bread is coming! Tap the <b style=\"color:#5fd35a\">green</b> pad when it lands in the pan.": "Daar komt brood! Tik op het <b style=\"color:#5fd35a\">groene</b> vlak zodra het in het pannetje landt.",
+"Now the <b style=\"color:#ff6b6b\">red</b> pad. Tap it when the cheese lands.": "Nu het <b style=\"color:#ff6b6b\">rode</b> vlak. Tik erop zodra de kaas landt.",
+"This bread has a long tail. <b>Press and hold</b> the green pad until the tail is all gone.": "Dit brood heeft een lange staart. <b>Houd</b> het groene vlak <b>ingedrukt</b> tot de staart helemaal weg is.",
 "One more! Hold the red pad until the tail is gone.": "Nog één! Houd het rode vlak ingedrukt tot de staart weg is.",
 "Tap": "Tik",
 "Hold": "Houd vast",
@@ -701,8 +702,8 @@ const DUTCH={
 "Try the {c} pad.": "Probeer het {c} vlak.",
 "red": "rode",
 "green": "groene",
-"Wait for the leaf to reach the flower, then tap!": "Wacht tot het blaadje bij de bloem is en tik dan!",
-"Wait for the leaf to reach the flower, then hold!": "Wacht tot het blaadje bij de bloem is en houd dan vast!",
+"Wait for it to reach the pan, then tap!": "Wacht tot het bij het pannetje is en tik dan!",
+"Wait for it to reach the pan, then hold!": "Wacht tot het bij het pannetje is en houd dan vast!",
 "Yum!": "Mmm!",
 "Munch!": "Smullen!",
 "Lovely!": "Heerlijk!",
@@ -713,32 +714,32 @@ const DUTCH={
 "Good": "Goed",
 "Miss": "Mis",
 "{m}× multiplier": "{m}× punten!",
-"Moss phrase!": "Mosreeks!",
-"Moss faded": "Moskracht op",
-"25 snack streak!": "25 snacks op rij!",
-"Leaf legend! 50": "Bladlegende! 50",
-"Canopy king! 100": "Koning van het bladerdak! 100",
-"Sloth supreme! 150": "Superluiaard! 150",
+"Melt phrase!": "Smeltreeks!",
+"Melt faded": "Smeltkracht op",
+"25 in a row!": "25 op rij!",
+"Tosti legend! 50": "Tostilegende! 50",
+"Kitchen king! 100": "Keukenkoning! 100",
+"Super chef! 150": "Superkok! 150",
 "200! Unstoppable": "200! Niet te stoppen",
 "300! Mythical munching": "300! Legendarisch gesmikkel",
 "25 in a row, {n}!": "25 op rij, {n}!",
-"Leaf legend {n}! 50": "Bladlegende {n}! 50",
-"100! Canopy champion {n}": "100! Kampioen {n}",
+"Tosti legend {n}! 50": "Tostilegende {n}! 50",
+"100! Kitchen champion {n}": "100! Keukenkampioen {n}",
 "150! Go {n}!": "150! Hup {n}!",
 "200, {n}! Unstoppable": "200, {n}! Niet te stoppen",
 "300! {n} the mythical muncher": "300! {n} de legendarische smikkelaar",
-"Cecropia Sunrise": "Cecropia-zonsopgang",
-"Algae Groove": "Algengroove",
-"Hanging Upside Down": "Ondersteboven hangen",
-"Cacao Pod Shuffle": "Cacaopeul-shuffle",
-"Hibiscus Hop": "Hibiscus-huppel",
-"Liana Swing": "Lianenswing",
-"Rainstorm Riff": "Stortbui-riff",
-"Toucan Tango": "Toekan-tango",
-"Harpy Eagle Escape": "Vlucht voor de harpij",
-"Canopy Legend": "Legende van het bladerdak",
-"Moth Dance": "Mottendans",
-"Megatherium Stomp": "Megatherium-stamp",
+"Breakfast Toast": "Ontbijttoast",
+"Butter Groove": "Botergroove",
+"Flip It Over": "Omdraaien maar",
+"Cheese Shuffle": "Kaasshuffle",
+"Ham Hop": "Hamhuppel",
+"Tomato Swing": "Tomatenswing",
+"Rainy Day Tosti": "Tosti op een regendag",
+"Pineapple Tango": "Ananastango",
+"Lunch Rush": "Lunchspits",
+"Tosti Legend": "Tostilegende",
+"Midnight Snack": "Middernachtsnack",
+"Mega Tosti Stomp": "Mega-tostistamp",
 "calm": "rustig",
 "bounce": "verend",
 "latin": "latin",
@@ -748,21 +749,22 @@ const DUTCH={
 "tribal": "tribal",
 "stomp": "stampend",
 "Tosti Hero for {n}": "Tosti Hero voor {n}",
-"Sloffi's Slow Jam with {n}": "Sloffi's slome jam met {n}",
+"Chef Toni's Tosti Jam with {n}": "Chef Toni's tostijam met {n}",
 "Tap to start, {n}": "Tik om te beginnen, {n}",
-"Tosti Hero: Sloffi's Slow Jam": "Tosti Hero: Sloffi's slome jam",
-"Sloths can take up to <b>30 days</b> to digest a single leaf.": "Een luiaard doet soms wel <b>30 dagen</b> over het verteren van één blaadje.",
-"A three-toed sloth eats only about <b>73.5 g</b> of leaves a day.": "Een drievingerige luiaard eet maar zo'n <b>73,5 gram</b> blaadjes per dag.",
-"Sloth hairs have cracks and grooves where <b>algae</b> grows, turning the fur green for camouflage.": "In de haren van een luiaard zitten groefjes waar <b>algen</b> in groeien. Daardoor wordt de vacht groen, als camouflage.",
-"Hundreds of <b>moths, beetles</b> and other tiny creatures can live in one sloth's fur.": "In de vacht van één luiaard kunnen honderden <b>motten, kevers</b> en andere beestjes wonen.",
-"Sloths can survive falls of up to <b>100 feet</b>.": "Luiaards overleven een val van wel <b>30 meter</b>.",
-"Three-toed sloths call with a high <b>\"ahh-eeee\"</b>, which is why they are sometimes called \"ais\".": "Drievingerige luiaarden roepen met een hoog <b>\"ahh-ieee\"</b>. Daarom worden ze soms \"ai\" genoemd.",
-"Sloths move through the canopy at about <b>40 yards a day</b>.": "Luiaards komen in het bladerdak zo'n <b>37 meter per dag</b> vooruit.",
-"Sloths eat leaves from <b>over 90 tree species</b>, but each one sticks to 6 to 12 favourites.": "Luiaards eten blaadjes van <b>meer dan 90 boomsoorten</b>, maar elke luiaard houdt het bij 6 tot 12 lievelingsbomen.",
-"Sloths have such poor eyesight they are <b>almost blind</b> in some light levels.": "Luiaards zien zo slecht dat ze bij sommig licht <b>bijna blind</b> zijn.",
-"Their ancient relative, the <b>giant ground sloth</b>, stood three and a half metres tall.": "Hun verre voorouder, de <b>reuzenluiaard</b>, was drieënhalve meter hoog.",
-"The <b>pygmy three-toed sloth</b> lives on a single island off the coast of Panama.": "De <b>dwergluiaard</b> leeft op één eilandje voor de kust van Panama.",
-"Two-toed sloths are slightly bigger and hang upside down more; three-toed sloths often sit upright in a branch fork.": "Tweevingerige luiaarden zijn iets groter en hangen vaker ondersteboven. Drievingerige luiaarden zitten vaak rechtop in een vork van takken."
+"Tosti Hero: Chef Toni's Tosti Jam": "Tosti Hero: Chef Toni's tostijam",
+"Cook!": "Koken!",
+"A classic Dutch <b>tosti</b> is ham and cheese between two slices of bread, toasted until the cheese melts.": "Een klassieke Nederlandse <b>tosti</b> is ham en kaas tussen twee sneetjes brood, geroosterd tot de kaas smelt.",
+"<b>Gouda</b> cheese is named after the Dutch town of Gouda, where farmers have sold it for hundreds of years.": "<b>Goudse kaas</b> is genoemd naar de stad Gouda, waar boeren hem al honderden jaren verkopen.",
+"The holes in some cheeses are called <b>eyes</b>. Tiny bubbles of gas make them while the cheese ripens.": "De gaten in sommige kazen heten <b>ogen</b>. Ze ontstaan door gasbelletjes terwijl de kaas rijpt.",
+"Bread rises because <b>yeast</b> fills the dough with tiny bubbles of gas.": "Brood rijst doordat <b>gist</b> het deeg vult met piepkleine gasbelletjes.",
+"A <b>tomato</b> is really a fruit: it grows from a flower and is full of seeds.": "Een <b>tomaat</b> is eigenlijk een vrucht: hij groeit uit een bloem en zit vol zaadjes.",
+"A <b>pineapple</b> plant takes up to two years to grow a single pineapple.": "Een <b>ananasplant</b> doet er tot twee jaar over om één ananas te laten groeien.",
+"The <b>sandwich</b> is named after the Earl of Sandwich, an English lord in the 1700s.": "De <b>sandwich</b> is genoemd naar de graaf van Sandwich, een Engelse edelman uit de 18e eeuw.",
+"A chef's tall white hat is called a <b>toque</b>. Legend says its 100 pleats stand for 100 ways to cook an egg.": "De hoge witte koksmuts heet een <b>toque</b>. Volgens de legende staan de 100 plooien voor 100 manieren om een ei te bereiden.",
+"Cheese melts because heat softens its <b>fat</b> and loosens the proteins that hold it together.": "Kaas smelt doordat warmte het <b>vet</b> zacht maakt en de eiwitten losser maakt die hem bij elkaar houden.",
+"Toast turns golden thanks to the <b>Maillard reaction</b>, the same thing that browns biscuits in the oven.": "Toast wordt goudbruin door de <b>maillardreactie</b>, dezelfde reactie die koekjes in de oven bruin kleurt.",
+"Ham comes from the <b>back leg</b> of a pig.": "Ham komt van de <b>achterpoot</b> van een varken.",
+"The Netherlands sells more <b>cheese</b> to other countries than almost anywhere else in the world.": "Nederland verkoopt meer <b>kaas</b> aan andere landen dan bijna elk ander land ter wereld."
 };
 const NL_REV=Object.fromEntries(Object.entries(DUTCH).map(([e,n])=>[n,e]));
 let LANG=(()=>{const q=new URLSearchParams(location.search).get('lang');if(q==='nl'||q==='en'){save.set.lang=q;persist();return q}
@@ -782,30 +784,33 @@ const LANE_X=[-2.2,-1.1,0,1.1,2.2];
 const LX=LANE_X.slice();let NL=5; // live lane positions: the active lanes are re-centred per level
 const LANE_C=['#5fd35a','#ff4d4d','#ffd23f','#4aa8ff','#ff9a2e'];
 const KEYS=[['a','1'],['s','2'],['d','3'],['f','4'],['g','5']];
+/* what rides down the belt, one ingredient per lane. Easy starts with two lanes (bread, cheese), then adds ham, tomato, pineapple. */
 const ITEMS=[
- {k:'leaf',n:'Cecropia leaf',d:'Sloffi\'s favourite.'},
- {k:'redleaf',n:'Young red leaves',d:'Soft new leaves.'},
- {k:'shoot',n:'Tender shoot',d:'Fresh from the branch tips.'},
- {k:'liana',n:'Liana leaf',d:'From the vines Sloffi climbs.'},
- {k:'fig',n:'Fig leaf',d:'From fig trees.'}
+ {k:'bread',n:'Bread',d:'A slice of white bread. Every tosti starts here.'},
+ {k:'cheese',n:'Cheese',d:'Gouda, for the gooey middle.'},
+ {k:'ham',n:'Ham',d:'The classic partner for cheese.'},
+ {k:'tomato',n:'Tomato',d:'A juicy slice for a fresh bite.'},
+ {k:'pineapple',n:'Pineapple',d:'For a tosti Hawaii.'}
 ];
+const PC={bread:['#e8b060','#fff0c8','#b8742c'],cheese:['#ffd54a','#fff2a0','#f3b62a'],ham:['#f7a8b4','#ffd8dc','#e0707e'],tomato:['#ff4a3a','#ffb04a','#c81e1e'],pineapple:['#ffe070','#fff4b0','#f6b82a']}; // hit colours
+const DEBK={bread:'leaf',cheese:'petal',ham:'petal',tomato:'drop',pineapple:'drop'}; // what flies off: crumbs, shreds, juice
 const SCALES={majp:[0,2,4,7,9],minp:[0,3,5,7,10]};
 const P1=[[0,'M'],[7,'M'],[9,'m'],[5,'M']],P2=[[0,'m'],[10,'M'],[8,'M'],[10,'M']],P3=[[0,'M'],[9,'m'],[5,'M'],[7,'M']],
       P4=[[0,'M'],[10,'M'],[5,'M'],[0,'M']],P5=[[0,'M'],[5,'M'],[9,'m'],[7,'M']],P6=[[0,'m'],[5,'M'],[0,'m'],[7,'m']],
       P7=[[0,'m'],[8,'M'],[3,'M'],[10,'M']],P8=[[0,'m'],[8,'M'],[10,'M'],[0,'m']];
 const SONGS=[
- {name:'Cecropia Sunrise',bpm:82,root:62,sc:'majp',prog:P1,lead:'marimba',gr:'calm',env:'dawn',dens:0},
- {name:'Algae Groove',bpm:92,root:57,sc:'minp',prog:P2,lead:'kalimba',gr:'bounce',env:'morning',dens:0},
- {name:'Hanging Upside Down',bpm:100,root:65,sc:'majp',prog:P3,lead:'steel',gr:'latin',env:'noon',dens:1},
- {name:'Cacao Pod Shuffle',bpm:106,root:60,sc:'majp',prog:P4,lead:'pluck',gr:'shuffle',env:'afternoon',dens:1},
- {name:'Hibiscus Hop',bpm:116,root:67,sc:'majp',prog:P5,lead:'marimba',gr:'bounce',env:'golden',dens:1},
- {name:'Liana Swing',bpm:112,root:62,sc:'minp',prog:P6,lead:'flute',gr:'shuffle',env:'overcast',dens:2},
- {name:'Rainstorm Riff',bpm:124,root:64,sc:'minp',prog:P7,lead:'pluck',gr:'rock',env:'storm',dens:2},
- {name:'Toucan Tango',bpm:128,root:58,sc:'majp',prog:P1,lead:'steel',gr:'latin',env:'sunset',dens:2},
- {name:'Harpy Eagle Escape',bpm:140,root:57,sc:'minp',prog:P8,lead:'pluck',gr:'drive',env:'dusk',dens:3},
- {name:'Canopy Legend',bpm:150,root:62,sc:'minp',prog:P7,lead:'bell',gr:'drive',env:'night',dens:3},
- {name:'Moth Dance',bpm:120,root:66,sc:'minp',prog:P6,lead:'kalimba',gr:'tribal',env:'moth',dens:2,secret:'moth'},
- {name:'Megatherium Stomp',bpm:96,root:52,sc:'minp',prog:P8,lead:'bell',gr:'stomp',env:'ancient',dens:3,secret:'mega'}
+ {name:'Breakfast Toast',bpm:82,root:62,sc:'majp',prog:P1,lead:'marimba',gr:'calm',env:'dawn',dens:0},
+ {name:'Butter Groove',bpm:92,root:57,sc:'minp',prog:P2,lead:'kalimba',gr:'bounce',env:'morning',dens:0},
+ {name:'Flip It Over',bpm:100,root:65,sc:'majp',prog:P3,lead:'steel',gr:'latin',env:'noon',dens:1},
+ {name:'Cheese Shuffle',bpm:106,root:60,sc:'majp',prog:P4,lead:'pluck',gr:'shuffle',env:'afternoon',dens:1},
+ {name:'Ham Hop',bpm:116,root:67,sc:'majp',prog:P5,lead:'marimba',gr:'bounce',env:'golden',dens:1},
+ {name:'Tomato Swing',bpm:112,root:62,sc:'minp',prog:P6,lead:'flute',gr:'shuffle',env:'overcast',dens:2},
+ {name:'Rainy Day Tosti',bpm:124,root:64,sc:'minp',prog:P7,lead:'pluck',gr:'rock',env:'storm',dens:2},
+ {name:'Pineapple Tango',bpm:128,root:58,sc:'majp',prog:P1,lead:'steel',gr:'latin',env:'sunset',dens:2},
+ {name:'Lunch Rush',bpm:140,root:57,sc:'minp',prog:P8,lead:'pluck',gr:'drive',env:'dusk',dens:3},
+ {name:'Tosti Legend',bpm:150,root:62,sc:'minp',prog:P7,lead:'bell',gr:'drive',env:'night',dens:3},
+ {name:'Midnight Snack',bpm:120,root:66,sc:'minp',prog:P6,lead:'kalimba',gr:'tribal',env:'moth',dens:2,secret:'moth'},
+ {name:'Mega Tosti Stomp',bpm:96,root:52,sc:'minp',prog:P8,lead:'bell',gr:'stomp',env:'ancient',dens:3,secret:'mega'}
 ];
 // a song of their own: everything about it comes from the letters of the name, so the same name always gives the same tune
 if(NAME){let h=2166136261;for(const ch of NAME.toLowerCase())h=Math.imul(h^ch.codePointAt(0),16777619)>>>0;
@@ -830,43 +835,43 @@ const RHY=[
  [[1,1,1,1,1,0,1,1,1,1,1,0,1,0,1,1],[1,0,1,1,1,1,1,0,1,1,1,0,1,1,1,1]]
 ];
 const ENVS={
- dawn:{top:'#5b7fb8',mid:'#f2a07b',bot:'#ffd9a0',fog:'#d9a585',sun:[.15,.12,-1],sunC:'#ffd8a8',L:['#ffdcc0','#2c3b22',.95,'#ffc39a',1.25],p:'mote',shafts:1,birds:['whistle','trill','parrot'],sw:'linear-gradient(160deg,#5b7fb8,#f2a07b 60%,#ffd9a0)'},
- morning:{top:'#4f9be0',mid:'#a8d8e8',bot:'#d8f0d0',fog:'#9cc3a4',sun:[.4,.5,-1],sunC:'#fff4d0',L:['#e8f6ff','#2e4a26',1,'#fff1d0',1.35],p:'leaves',shafts:1,birds:['trill','toucan','whistle'],sw:'linear-gradient(160deg,#4f9be0,#a8d8e8 60%,#d8f0d0)'},
- noon:{top:'#2f86e8',mid:'#8fc8f0',bot:'#e0f4ff',fog:'#a9cdb6',sun:[.1,1,-.6],sunC:'#ffffff',L:['#eef8ff','#35502a',1.05,'#ffffff',1.45],p:'mote',shafts:1,cicada:1,birds:['trill','parrot','toucan'],sw:'linear-gradient(160deg,#2f86e8,#8fc8f0 60%,#e0f4ff)'},
- afternoon:{top:'#3d7fc8',mid:'#b9d0a8',bot:'#f0e2b0',fog:'#b3b484',sun:[-.5,.4,-1],sunC:'#fff0c0',L:['#fff4dc','#34482a',1,'#ffe7b0',1.35],p:'leaves',shafts:1,cicada:1,birds:['toucan','trill'],sw:'linear-gradient(160deg,#3d7fc8,#b9d0a8 60%,#f0e2b0)'},
- golden:{top:'#4a6fb0',mid:'#ffb867',bot:'#ffe2a1',fog:'#d8a868',sun:[-.3,.12,-1],sunC:'#ffc56a',L:['#ffe2b8','#3a3a22',.95,'#ffb050',1.4],p:'mote',shafts:1,birds:['whistle','toucan'],sw:'linear-gradient(160deg,#4a6fb0,#ffb867 60%,#ffe2a1)'},
- overcast:{top:'#5d7a80',mid:'#91a9a4',bot:'#b9c7bc',fog:'#839a90',sun:[0,.6,-1],sunC:'#dfe8e6',sunI:.2,L:['#d8e6e4','#2a3a2a',1.05,'#dfe8e6',.75],p:'leaves',birds:['parrot','frog','howler'],sw:'linear-gradient(160deg,#5d7a80,#91a9a4 60%,#b9c7bc)'},
- storm:{top:'#1f2a33',mid:'#3d4c52',bot:'#5c6a68',fog:'#35413f',fogF:75,sun:[0,.6,-1],sunC:'#9aa',sunI:0,L:['#9fb0b8','#1a221c',.8,'#b8c8d0',.45],p:'rain',rain:1,lightning:1,birds:['frog','howler'],sw:'linear-gradient(160deg,#1f2a33,#3d4c52 60%,#5c6a68)'},
- sunset:{top:'#3b2d6b',mid:'#e8607a',bot:'#ffb36b',fog:'#a85e70',sun:[.2,.06,-1],sunC:'#ff9a5a',L:['#ffb8b0','#2e2030',.85,'#ff8a5a',1.25],p:'mote',birds:['toucan','parrot','whistle'],sw:'linear-gradient(160deg,#3b2d6b,#e8607a 60%,#ffb36b)'},
- dusk:{top:'#1d1430',mid:'#7a2e3a',bot:'#c4593e',fog:'#4d2630',sun:[-.2,.03,-1],sunC:'#ff6a3a',L:['#c88a90','#1c1218',.7,'#ff7040',.9],p:'mote',eagle:1,birds:['howler','frog'],sw:'linear-gradient(160deg,#1d1430,#7a2e3a 60%,#c4593e)'},
- night:{top:'#050a1a',mid:'#0f2140',bot:'#1d3a4a',fog:'#0d1e2a',sun:[.3,.5,-1],sunC:'#e8f0ff',moon:1,L:['#7a9ad0','#0a1410',.6,'#a8c0ff',.55],p:'firefly',stars:1,birds:['frog','cricket'],sw:'linear-gradient(160deg,#050a1a,#0f2140 60%,#1d3a4a)'},
- moth:{top:'#0b0620',mid:'#2a1650',bot:'#4a2b6a',fog:'#1e1236',sun:[-.3,.45,-1],sunC:'#f0e0ff',moon:1,L:['#a088d0','#120a1a',.6,'#d0b8ff',.55],p:'firefly',stars:1,moths:1,birds:['cricket','frog'],sw:'linear-gradient(160deg,#0b0620,#2a1650 60%,#4a2b6a)'},
- ancient:{top:'#4a3a2a',mid:'#c48a4a',bot:'#f0c27a',fog:'#9a6e44',sun:[.2,.2,-1],sunC:'#ffd08a',L:['#f0d0a0','#2a2014',.95,'#ffc070',1.2],p:'dust',birds:['howler'],sw:'linear-gradient(160deg,#4a3a2a,#c48a4a 60%,#f0c27a)'}
+ dawn:{top:'#5b7fb8',mid:'#f2a07b',bot:'#ffd9a0',fog:'#d9a585',sun:[.15,.12,-1],sunC:'#ffd8a8',L:['#ffdcc0','#2c3b22',.95,'#ffc39a',1.25],p:'mote',shafts:1,snd:['ding','bubble','clink'],sw:'linear-gradient(160deg,#5b7fb8,#f2a07b 60%,#ffd9a0)'},
+ morning:{top:'#4f9be0',mid:'#a8d8e8',bot:'#d8f0d0',fog:'#9cc3a4',sun:[.4,.5,-1],sunC:'#fff4d0',L:['#e8f6ff','#2e4a26',1,'#fff1d0',1.35],p:'mote',shafts:1,snd:['bubble','chop','ding'],sw:'linear-gradient(160deg,#4f9be0,#a8d8e8 60%,#d8f0d0)'},
+ noon:{top:'#2f86e8',mid:'#8fc8f0',bot:'#e0f4ff',fog:'#a9cdb6',sun:[.1,1,-.6],sunC:'#ffffff',L:['#eef8ff','#35502a',1.05,'#ffffff',1.45],p:'mote',shafts:1,fry:1,snd:['bubble','clink','chop'],sw:'linear-gradient(160deg,#2f86e8,#8fc8f0 60%,#e0f4ff)'},
+ afternoon:{top:'#3d7fc8',mid:'#b9d0a8',bot:'#f0e2b0',fog:'#b3b484',sun:[-.5,.4,-1],sunC:'#fff0c0',L:['#fff4dc','#34482a',1,'#ffe7b0',1.35],p:'mote',shafts:1,fry:1,snd:['chop','bubble'],sw:'linear-gradient(160deg,#3d7fc8,#b9d0a8 60%,#f0e2b0)'},
+ golden:{top:'#4a6fb0',mid:'#ffb867',bot:'#ffe2a1',fog:'#d8a868',sun:[-.3,.12,-1],sunC:'#ffc56a',L:['#ffe2b8','#3a3a22',.95,'#ffb050',1.4],p:'mote',shafts:1,snd:['ding','chop'],sw:'linear-gradient(160deg,#4a6fb0,#ffb867 60%,#ffe2a1)'},
+ overcast:{top:'#5d7a80',mid:'#91a9a4',bot:'#b9c7bc',fog:'#839a90',sun:[0,.6,-1],sunC:'#dfe8e6',sunI:.2,L:['#d8e6e4','#2a3a2a',1.05,'#dfe8e6',.75],p:'mote',snd:['clink','bubble','sizzle'],sw:'linear-gradient(160deg,#5d7a80,#91a9a4 60%,#b9c7bc)'},
+ storm:{top:'#1f2a33',mid:'#3d4c52',bot:'#5c6a68',fog:'#35413f',fogF:75,sun:[0,.6,-1],sunC:'#9aa',sunI:0,L:['#9fb0b8','#1a221c',.8,'#b8c8d0',.45],p:'mote',rain:1,lightning:1,snd:['bubble','sizzle'],sw:'linear-gradient(160deg,#1f2a33,#3d4c52 60%,#5c6a68)'},
+ sunset:{top:'#3b2d6b',mid:'#e8607a',bot:'#ffb36b',fog:'#a85e70',sun:[.2,.06,-1],sunC:'#ff9a5a',L:['#ffb8b0','#2e2030',.85,'#ff8a5a',1.25],p:'mote',snd:['chop','clink','ding'],sw:'linear-gradient(160deg,#3b2d6b,#e8607a 60%,#ffb36b)'},
+ dusk:{top:'#1d1430',mid:'#7a2e3a',bot:'#c4593e',fog:'#4d2630',sun:[-.2,.03,-1],sunC:'#ff6a3a',L:['#c88a90','#1c1218',.7,'#ff7040',.9],p:'mote',snd:['sizzle','bubble'],sw:'linear-gradient(160deg,#1d1430,#7a2e3a 60%,#c4593e)'},
+ night:{top:'#050a1a',mid:'#0f2140',bot:'#1d3a4a',fog:'#0d1e2a',sun:[.3,.5,-1],sunC:'#e8f0ff',moon:1,L:['#7a9ad0','#0a1410',.6,'#a8c0ff',.55],p:'firefly',stars:1,snd:['bubble','tick'],sw:'linear-gradient(160deg,#050a1a,#0f2140 60%,#1d3a4a)'},
+ moth:{top:'#0b0620',mid:'#2a1650',bot:'#4a2b6a',fog:'#1e1236',sun:[-.3,.45,-1],sunC:'#f0e0ff',moon:1,L:['#a088d0','#120a1a',.6,'#d0b8ff',.55],p:'firefly',stars:1,moths:1,snd:['tick','bubble'],sw:'linear-gradient(160deg,#0b0620,#2a1650 60%,#4a2b6a)'},
+ ancient:{top:'#4a3a2a',mid:'#c48a4a',bot:'#f0c27a',fog:'#9a6e44',sun:[.2,.2,-1],sunC:'#ffd08a',L:['#f0d0a0','#2a2014',.95,'#ffc070',1.2],p:'dust',snd:['sizzle'],sw:'linear-gradient(160deg,#4a3a2a,#c48a4a 60%,#f0c27a)'}
 };
 // per-environment look: grade = [highlight tint, shadow tint, amount], cov = cloud cover threshold (lower = more cloud), cb = cloud brightness
 Object.entries({dawn:[['#fff0dc','#bcd8f0',.55],.56,1],morning:[['#fff8e8','#c4e8ec',.4],.57,1],noon:[['#fffdf2','#c8ecf2',.35],.6,1],afternoon:[['#fff2d2','#c2e2e0',.45],.57,1],golden:[['#ffe6c0','#b8d4e8',.6],.55,1],
  overcast:[['#f0f6f2','#c0dcdc',.45],.3,.8],storm:[['#e4f0f4','#a8cfd8',.6],.24,.42],sunset:[['#ffe0cc','#c0c0f0',.6],.46,.9],dusk:[['#ffd8c4','#b4b4e8',.6],.46,.55],night:[['#e6f0ff','#a8c4f0',.55],.5,.28],moth:[['#f0e4ff','#b8a8f0',.55],.5,.3],ancient:[['#ffe8c4','#d8c8a8',.55],.48,.95]})
  .forEach(([k,[g,cov,cb]])=>Object.assign(ENVS[k],{grade:g,cov,cb}));
 const FACTS=[
- 'Sloths can take up to <b>30 days</b> to digest a single leaf.',
- 'A three-toed sloth eats only about <b>73.5 g</b> of leaves a day.',
- 'Sloth hairs have cracks and grooves where <b>algae</b> grows, turning the fur green for camouflage.',
- 'Hundreds of <b>moths, beetles</b> and other tiny creatures can live in one sloth\'s fur.',
- 'Sloths can survive falls of up to <b>100 feet</b>.',
- 'Three-toed sloths call with a high <b>"ahh-eeee"</b>, which is why they are sometimes called "ais".',
- 'Sloths move through the canopy at about <b>40 yards a day</b>.',
- 'Sloths eat leaves from <b>over 90 tree species</b>, but each one sticks to 6 to 12 favourites.',
- 'Sloths have such poor eyesight they are <b>almost blind</b> in some light levels.',
- 'Their ancient relative, the <b>giant ground sloth</b>, stood three and a half metres tall.',
- 'The <b>pygmy three-toed sloth</b> lives on a single island off the coast of Panama.',
- 'Two-toed sloths are slightly bigger and hang upside down more; three-toed sloths often sit upright in a branch fork.'
+ 'A classic Dutch <b>tosti</b> is ham and cheese between two slices of bread, toasted until the cheese melts.',
+ '<b>Gouda</b> cheese is named after the Dutch town of Gouda, where farmers have sold it for hundreds of years.',
+ 'The holes in some cheeses are called <b>eyes</b>. Tiny bubbles of gas make them while the cheese ripens.',
+ 'Bread rises because <b>yeast</b> fills the dough with tiny bubbles of gas.',
+ 'A <b>tomato</b> is really a fruit: it grows from a flower and is full of seeds.',
+ 'A <b>pineapple</b> plant takes up to two years to grow a single pineapple.',
+ 'The <b>sandwich</b> is named after the Earl of Sandwich, an English lord in the 1700s.',
+ 'A chef\'s tall white hat is called a <b>toque</b>. Legend says its 100 pleats stand for 100 ways to cook an egg.',
+ 'Cheese melts because heat softens its <b>fat</b> and loosens the proteins that hold it together.',
+ 'Toast turns golden thanks to the <b>Maillard reaction</b>, the same thing that browns biscuits in the oven.',
+ 'Ham comes from the <b>back leg</b> of a pig.',
+ 'The Netherlands sells more <b>cheese</b> to other countries than almost anywhere else in the world.'
 ];
 const SECRETS=[
- {k:'gold',n:'Golden Fur',h:'The logo likes attention. Lots of it, very fast.'},
- {k:'moth',n:'Bonus song: Moth Dance',h:'Something lives in Sloffi\'s fur. Catch it on the title screen.'},
- {k:'maned',n:'Maned Sloth look',h:'Finish any song without dropping a single snack.'},
- {k:'slow',n:'Slow Jam mode',h:'Sloths are patient. Press and hold Sloffi on the title screen.'},
- {k:'mega',n:'Bonus song: Megatherium Stomp',h:'Earn 5 stars on Harpy Eagle Escape.'}
+ {k:'gold',n:'Golden Jacket',h:'The logo likes attention. Lots of it, very fast.'},
+ {k:'moth',n:'Bonus song: Midnight Snack',h:'A moth is fluttering round the kitchen. Catch it on the title screen.'},
+ {k:'maned',n:'Head chef look',h:'Finish any song without dropping a single ingredient.'},
+ {k:'slow',n:'Slow Jam mode',h:'Good chefs are patient. Press and hold Chef Toni on the title screen.'},
+ {k:'mega',n:'Bonus song: Mega Tosti Stomp',h:'Earn 5 stars on Lunch Rush.'}
 ];
 const SPEEDS=[{n:'Relaxed',t:2.1},{n:'Normal',t:1.7},{n:'Quick',t:1.35},{n:'Blazing',t:1.05}];
 /* difficulty ramp: everything is indexed by level 0..9 (secret songs count as level 9) */
@@ -976,14 +981,14 @@ const SFX={
  click(){if(!AC)return;snd('click',AC.currentTime,.45,rnd(.96,1.06))||INST.clave(AC.currentTime,sfxBus,.25)},
  confirm(){if(!AC)return;snd('confirm',AC.currentTime,.55)||INST.clave(AC.currentTime,sfxBus,.3)}
 };
-const BIRD={
- trill(t){const n=3+Math.random()*4|0,b=2800+Math.random()*1400;for(let i=0;i<n;i++){const tt=t+i*.075,g=G(ambBus);E(g,tt,.005,.045,.05);const x=O('sine',b,tt,.07,g);x.frequency.exponentialRampToValueAtTime(b*1.25,tt+.05)}},
- whistle(t){const g=G(ambBus,0);send(g,.4);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.045,t+.05);g.gain.linearRampToValueAtTime(0,t+.6);const x=O('sine',1500,t,.65,g);x.frequency.linearRampToValueAtTime(2500,t+.25);x.frequency.linearRampToValueAtTime(1700,t+.6)},
- toucan(t){for(let i=0;i<4;i++){const tt=t+i*.11,g=G(ambBus);E(g,tt,.005,.05,.06);O('sawtooth',360,tt,.08,F('bandpass',1000,3,g))}},
- parrot(t){const g=G(ambBus);E(g,t,.01,.035,.22);const x=O('sawtooth',1100,t,.25,F('bandpass',2200,2,g));x.frequency.linearRampToValueAtTime(1400,t+.1);x.frequency.linearRampToValueAtTime(900,t+.22)},
- frog(t){for(let i=0;i<3;i++){const tt=t+i*.09,g=G(ambBus);E(g,tt,.003,.05,.04);O('square',520,tt,.05,F('lowpass',1200,2,g))}},
- cricket(t){for(let k=0;k<2;k++)for(let i=0;i<3;i++){const tt=t+k*.25+i*.045,g=G(ambBus);E(g,tt,.002,.022,.02);O('sine',4600,tt,.03,g)}},
- howler(t){const g=G(ambBus,0);send(g,.8);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.045,t+.4);g.gain.linearRampToValueAtTime(0,t+1.8);const x=O('sawtooth',140,t,1.9,F('lowpass',600,1,g));x.frequency.linearRampToValueAtTime(190,t+.7);x.frequency.linearRampToValueAtTime(120,t+1.8)}
+/* kitchen sounds in the background: a timer, bubbling pans, clinking cups, chopping, sizzling, a ticking clock */
+const KIT={
+ ding(t){const g=G(ambBus);send(g,.5);E(g,t,.002,.05,1.4);[1,2.76,5.4].forEach((r,i)=>O('sine',1568*r,t,1.5,G(g,[1,.3,.1][i])))},
+ bubble(t){for(let i=0;i<5;i++){const tt=t+i*.1+Math.random()*.06,g=G(ambBus);E(g,tt,.003,.035,.05);const x=O('sine',rnd(260,520),tt,.08,g);x.frequency.exponentialRampToValueAtTime(rnd(700,1000),tt+.05)}},
+ clink(t){for(let k=0;k<2;k++){const tt=t+k*rnd(.08,.16),g=G(ambBus);send(g,.3);E(g,tt,.001,.03,.3);[2300,3500,5100].forEach((f,i)=>O('sine',f*rnd(.97,1.03),tt,.35,G(g,[1,.5,.3][i])))}},
+ chop(t){for(let i=0;i<4;i++){const tt=t+i*.17,g=G(ambBus);E(g,tt,.001,.07,.05);Nz(tt,.06,F('bandpass',rnd(700,1000),1.4,g))}},
+ sizzle(t){const g=G(ambBus,0);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.05,t+.08);g.gain.exponentialRampToValueAtTime(.001,t+1.6);Nz(t,1.7,F('highpass',3200,.6,g))},
+ tick(t){for(let i=0;i<4;i++){const tt=t+i*.5,g=G(ambBus);E(g,tt,.001,.025,.02);O('square',2400,tt,.03,F('bandpass',2400,4,g))}}
 };
 function loopNoise(dest){const s=AC.createBufferSource();s.buffer=NB;s.loop=true;s.connect(dest);s.start();ambNodes.push(s);return s}
 function setAmbience(env){
@@ -991,7 +996,7 @@ function setAmbience(env){
  ambNodes.forEach(n=>{try{n.stop()}catch(e){}});ambNodes=[];
  const wg=G(ambBus,.05);ambNodes.wind=wg;loopNoise(F('lowpass',450,.5,wg));
  if(env.rain){const rg=G(ambBus,.2);loopNoise(F('bandpass',2400,.4,rg));const rg2=G(ambBus,.12);loopNoise(F('lowpass',700,.5,rg2))}
- if(env.cicada){const cg=G(ambBus,0);const x=loopNoise(F('bandpass',5400,7,cg));const lf=AC.createOscillator();lf.frequency.value=26;const lg=G(cg.gain,.012);lf.connect(lg);lf.start();ambNodes.push(lf);cg.gain.value=.013}
+ if(env.fry){const cg=G(ambBus,0);loopNoise(F('highpass',3600,.5,cg));const lf=AC.createOscillator();lf.frequency.value=.7;const lg=G(cg.gain,.006);lf.connect(lg);lf.start();ambNodes.push(lf);cg.gain.value=.012}
 }
 
 /* ================= THREE SETUP ================= */
@@ -1001,7 +1006,7 @@ renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.75));
 renderer.outputEncoding=THREE.sRGBEncoding;
 renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.1;
 renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-/* height fog: every built-in material gets extra fog near the forest floor, so the canopy fades into mist */
+/* height fog: every built-in material gets a little extra fog low down, so the far end of the kitchen softens */
 {const C=THREE.ShaderChunk;
  C.fog_pars_vertex='#ifdef USE_FOG\nvarying float fogDepth;varying float vFogH;\n#endif';
  C.fog_vertex='#ifdef USE_FOG\nfogDepth=-mvPosition.z;vFogH=dot(viewMatrix[1].xyz,mvPosition.xyz-viewMatrix[3].xyz);\n#endif';
@@ -1028,44 +1033,23 @@ const rnd=(a,b)=>a+Math.random()*(b-a);
 const glowTex=ctex(128,128,(x,w)=>{const g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.25,'rgba(255,255,255,.7)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,w,w)});
 const discTex=ctex(64,64,(x)=>{x.fillStyle='#fff';x.beginPath();x.arc(32,32,28,0,7);x.fill()});
 const streakTex=ctex(16,64,(x)=>{const g=x.createLinearGradient(0,0,0,64);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(255,255,255,.9)');x.fillStyle=g;x.fillRect(6,0,4,64)});
-const leafPTex=ctex(64,64,(x)=>{x.fillStyle='#fff';x.beginPath();x.ellipse(32,32,12,26,.6,0,7);x.fill();x.strokeStyle='rgba(0,0,0,.25)';x.lineWidth=2;x.beginPath();x.moveTo(18,50);x.lineTo(46,14);x.stroke()});
-const barkTex=ctex(256,1024,(x,w,h)=>{x.fillStyle='#4a3324';x.fillRect(0,0,w,h);
- for(let i=0;i<340;i++){const X=Math.random()*w,l=rnd(.2,.9),c=Math.random()<.5?`rgba(30,18,10,${rnd(.2,.6)})`:`rgba(120,90,60,${rnd(.1,.35)})`;x.strokeStyle=c;x.lineWidth=rnd(1,4);x.beginPath();let y=Math.random()*h;x.moveTo(X,y);for(let k=0;k<10;k++){y+=h*l/10;x.lineTo(X+Math.sin(y*.02+i)*4,y)}x.stroke()}
- for(let i=0;i<10;i++){const X=rnd(20,w-20),Y=rnd(0,h);x.fillStyle='rgba(25,14,8,.55)';x.beginPath();x.ellipse(X,Y,rnd(5,12),rnd(10,22),0,0,7);x.fill();x.strokeStyle='rgba(140,105,70,.4)';x.lineWidth=2;x.stroke()}
- for(let i=0;i<70;i++){const side=Math.random()<.5,X=side?rnd(0,40):rnd(w-40,w),Y=rnd(0,h);x.fillStyle=`rgba(${80+Math.random()*40|0},${120+Math.random()*40|0},40,${rnd(.25,.55)})`;x.beginPath();x.arc(X,Y,rnd(6,18),0,7);x.fill()}
- for(let i=0;i<16;i++){const X=rnd(30,w-30),Y=rnd(0,h),n=3+Math.random()*4|0;for(let k=0;k<n;k++){x.fillStyle=`rgba(${176+Math.random()*30|0},${185+Math.random()*25|0},${156+Math.random()*30|0},${rnd(.18,.36)})`;x.beginPath();x.arc(X+rnd(-10,10),Y+rnd(-10,10),rnd(2,6),0,7);x.fill()}} // pale lichen
- for(let i=0;i<16;i++){const X=rnd(40,w-40),Y=rnd(0,h);for(let k=0;k<7;k++){x.fillStyle=`rgba(${70+Math.random()*40|0},${125+Math.random()*45|0},38,${rnd(.3,.55)})`;x.beginPath();x.arc(X+rnd(-18,18),Y+rnd(-24,24),rnd(5,13),0,7);x.fill()}} // moss cushions
- const g=x.createLinearGradient(0,0,w,0);g.addColorStop(0,'rgba(0,0,0,.5)');g.addColorStop(.12,'rgba(0,0,0,0)');g.addColorStop(.88,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.5)');x.fillStyle=g;x.fillRect(0,0,w,h)},[1,7]);
-// detail maps derived from the bark painting: height -> bump (Low) or normal (High), and roughness (moss rough, lichen smoother)
-const barkMaps=(()=>{const src=barkTex.image,w=src.width,h=src.height,id=src.getContext('2d').getImageData(0,0,w,h).data,H=new Float32Array(w*h);
- for(let i=0;i<w*h;i++)H[i]=(id[i*4]*.3+id[i*4+1]*.59+id[i*4+2]*.11)/255;
- const mk=()=>{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');return [c,x,x.createImageData(w,h)]},[hc,hx,hi]=mk(),[nc,nx,ni]=mk(),[rc,rx,ri]=mk();
- for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=y*w+x,o=i*4,l=H[y*w+(x+w-1)%w],r=H[y*w+(x+1)%w],u=H[((y+h-1)%h)*w+x],d=H[((y+1)%h)*w+x],nxv=(l-r)*3.4,nyv=(d-u)*3.4,il=1/Math.hypot(nxv,nyv,1);
-  hi.data[o]=hi.data[o+1]=hi.data[o+2]=H[i]*255;ni.data[o]=(nxv*il*.5+.5)*255;ni.data[o+1]=(nyv*il*.5+.5)*255;ni.data[o+2]=(il*.5+.5)*255;
-  const moss=id[o+1]>id[o]*1.08,lich=!moss&&H[i]>.55;ri.data[o+1]=moss?255:lich?150:212;hi.data[o+3]=ni.data[o+3]=ri.data[o+3]=255}
- hx.putImageData(hi,0,0);nx.putImageData(ni,0,0);rx.putImageData(ri,0,0);
- const T=c=>{const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1,7);t.anisotropy=barkTex.anisotropy;return t};return {h:T(hc),n:T(nc),r:T(rc)}})();
-function barkMat(o){const m=new THREE.MeshStandardMaterial(Object.assign({map:barkTex,roughnessMap:barkMaps.r,roughness:1,normalScale:new THREE.Vector2(1.1,1.1),bumpScale:.035},o));
- qualityHooks.push(hi=>{m.normalMap=hi?barkMaps.n:null;m.bumpMap=hi?null:barkMaps.h;m.needsUpdate=true});return m}
-// leaf-cluster atlas (2 x 2): broad leaves, drip-tip leaves, rounded leaves, small leaflets
-const leafAtlas=ctex(512,512,(x)=>{const C=256;
- const leaf=(L,W2,hu)=>{const g=x.createLinearGradient(-W2,0,W2,0);g.addColorStop(0,hu[0]);g.addColorStop(.48,hu[1]);g.addColorStop(.52,hu[2]);g.addColorStop(1,hu[3]);
-  x.fillStyle=g;x.beginPath();x.moveTo(0,0);x.bezierCurveTo(W2*1.35,-L*.25,W2*1.1,-L*.75,0,-L);x.bezierCurveTo(-W2*1.1,-L*.75,-W2*1.35,-L*.25,0,0);x.fill();x.strokeStyle='rgba(20,50,15,.6)';x.lineWidth=1.3;x.stroke();
-  x.strokeStyle='rgba(228,246,176,.6)';x.lineWidth=1.5;x.beginPath();x.moveTo(0,0);x.lineTo(0,-L*.94);x.stroke();x.lineWidth=.8;
-  for(let k=1;k<6;k++){const y=-L*k/6.5,ww=W2*.8*Math.sin(k/6.5*Math.PI);x.beginPath();x.moveTo(0,y);x.lineTo(ww,y-L*.09);x.moveTo(0,y);x.lineTo(-ww,y-L*.09);x.stroke()}};
- const H=[['#3f8a34','#66b44a','#4a9a3a','#2f7028'],['#4f9a3a','#84c85a','#5aa842','#35782c'],['#356f2e','#559e42','#3f8636','#285c24']];
- for(let cell=0;cell<4;cell++){x.save();x.beginPath();x.rect((cell%2)*C+2,(cell>>1)*C+2,C-4,C-4);x.clip();x.translate((cell%2)*C+C/2,(cell>>1)*C+C/2);const n=[11,10,14,18][cell];
-  for(let k=0;k<n;k++){const a=k/n*6.283+rnd(-.3,.3),r=rnd(4,cell===3?64:40),L=[rnd(64,94),rnd(84,110),rnd(48,70),rnd(32,50)][cell],W2=[rnd(17,25),rnd(10,15),rnd(16,23),rnd(8,12)][cell];
-   x.save();x.rotate(a);x.strokeStyle='#4a3a22';x.lineWidth=2.5;x.beginPath();x.moveTo(0,0);x.lineTo(0,-r);x.stroke();x.translate(0,-r);leaf(Math.min(L,120-r),W2,H[(k+cell)%3]);x.restore()}
-  x.restore()}});
-const mossTex=ctex(64,256,(x,w,h)=>{for(let i=0;i<46;i++){const X=rnd(6,w-6),L=rnd(.35,1)*h;x.strokeStyle=`rgba(${150+Math.random()*50|0},${175+Math.random()*45|0},${120+Math.random()*40|0},${rnd(.55,.95)})`;x.lineWidth=rnd(1.2,3);x.beginPath();x.moveTo(X,0);let xx=X;for(let y=0;y<L;y+=12){xx+=rnd(-2.5,2.5);x.lineTo(xx,y)}x.stroke()}});
-const mistTex=ctex(256,128,(x,w,h)=>{for(let i=0;i<60;i++){const X=Math.random()*w,Y=rnd(h*.35,h),R=rnd(20,60);for(const dx of [-w,0,w]){const g=x.createRadialGradient(X+dx,Y,0,X+dx,Y,R);g.addColorStop(0,'rgba(255,255,255,.14)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(X+dx-R,Y-R,R*2,R*2)}}
- const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(.5,'rgba(0,0,0,0)');x.globalCompositeOperation='destination-out';x.fillStyle=g;x.fillRect(0,0,w,h);x.globalCompositeOperation='source-over';
- const g2=x.createLinearGradient(0,0,0,h);g2.addColorStop(.3,'rgba(255,255,255,0)');g2.addColorStop(1,'rgba(255,255,255,.5)');x.fillStyle=g2;x.fillRect(0,0,w,h)});
-mistTex.wrapS=THREE.RepeatWrapping;mistTex.repeat.set(3,1);
+// crumbs: flecks of toast that fly when bread is caught
+const leafPTex=ctex(64,64,(x)=>{x.fillStyle='#fff';x.beginPath();for(let i=0;i<9;i++){const a=i/9*6.283,r=rnd(16,27),X=32+Math.cos(a)*r,Y=32+Math.sin(a)*r;i?x.lineTo(X,Y):x.moveTo(X,Y)}x.closePath();x.fill();x.fillStyle='rgba(0,0,0,.18)';for(let i=0;i<5;i++){x.beginPath();x.arc(rnd(20,44),rnd(20,44),rnd(2,4),0,7);x.fill()}});
+// conveyor belt: dark rubber with raised cross slats, darker at the edges. Tiled along its length and scrolled.
+const beltTex=ctex(256,256,(x,w,h)=>{x.fillStyle='#3c3f44';x.fillRect(0,0,w,h);
+ for(let i=0;i<1800;i++){const v=Math.random()<.5?0:255;x.fillStyle=`rgba(${v},${v},${v},${rnd(.02,.07)})`;x.fillRect(Math.random()*w,Math.random()*h,rnd(1,3),rnd(1,3))} // rubber grain
+ for(let k=0;k<2;k++){const y=k*h/2;x.fillStyle='#23252a';x.fillRect(0,y,w,14);x.fillStyle='#5d6168';x.fillRect(0,y+14,w,9);x.fillStyle='rgba(255,255,255,.1)';x.fillRect(0,y+23,w,2)} // cross slats
+ const g=x.createLinearGradient(0,0,w,0);g.addColorStop(0,'rgba(0,0,0,.5)');g.addColorStop(.07,'rgba(0,0,0,0)');g.addColorStop(.93,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,.5)');x.fillStyle=g;x.fillRect(0,0,w,h)},[1,18]);
+// white kitchen wall tiles in a brick bond
+const tileTex=ctex(256,256,(x,w,h)=>{x.fillStyle='#b4aea2';x.fillRect(0,0,w,h);const tw=64,th=32;
+ for(let r=0;r<h/th;r++)for(let c=-1;c<w/tw+1;c++){const X=c*tw+(r%2?tw/2:0),Y=r*th,l=226+Math.random()*18|0,g=x.createLinearGradient(X,Y,X,Y+th);g.addColorStop(0,`rgb(${l+10},${l+10},${l+6})`);g.addColorStop(1,`rgb(${l-12},${l-14},${l-18})`);x.fillStyle=g;x.fillRect(X+2,Y+2,tw-4,th-4)}});
+const tileT=(rx,ry)=>{const t=tileTex.clone();t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx,ry);t.needsUpdate=true;return t};
+// chequered floor
+const floorTex=ctex(256,256,(x,w,h)=>{const n=4,s=w/n;for(let i=0;i<n;i++)for(let j=0;j<n;j++){x.fillStyle=(i+j)%2?'#2f6f73':'#efe6d2';x.fillRect(i*s,j*s,s,s)}
+ x.strokeStyle='rgba(0,0,0,.2)';x.lineWidth=2;for(let i=0;i<=n;i++){x.beginPath();x.moveTo(i*s,0);x.lineTo(i*s,h);x.stroke();x.beginPath();x.moveTo(0,i*s);x.lineTo(w,i*s);x.stroke()}},[6,18]);
+// the chef's chequered trousers
+const checkTex=ctex(64,64,(x,w)=>{const n=8,s=w/n;for(let i=0;i<n;i++)for(let j=0;j<n;j++){x.fillStyle=(i+j)%2?'#26262a':'#d8d8dc';x.fillRect(i*s,j*s,s,s)}},[3,2]);
 const windU={uTime:{value:0}};
-const furTex=ctex(256,256,(x,w,h)=>{x.fillStyle='#d4a462';x.fillRect(0,0,w,h);
- for(let i=0;i<2600;i++){const X=Math.random()*w,Y=Math.random()*h,L=rnd(6,16),r=Math.random();x.strokeStyle=r<.45?'rgba(150,100,45,.45)':r<.9?'rgba(240,206,150,.45)':'rgba(176,140,70,.4)';x.lineWidth=rnd(1,2.2);x.beginPath();x.moveTo(X,Y);x.lineTo(X+rnd(-2,2),Y+L);x.stroke()}},[2,2]);
 
 /* geometry helpers */
 const M=(x=0,y=0,z=0,rx=0,ry=0,rz=0,s=1,o='XYZ')=>{const sv=Array.isArray(s)?s:[s,s,s];return new THREE.Matrix4().compose(new THREE.Vector3(x,y,z),new THREE.Quaternion().setFromEuler(new THREE.Euler(rx,ry,rz,o)),new THREE.Vector3(sv[0],sv[1],sv[2]))};
@@ -1074,50 +1058,45 @@ function merge(parts){
  for(const p of parts){let g=p[0].index?p[0].toNonIndexed():p[0];if(!g.attributes.normal)g.computeVertexNormals();const P=g.attributes.position,N=g.attributes.normal;nm.getNormalMatrix(p[1]);ca.copy(col(p[2]));cb.copy(col(p[3]||p[2]));const R=p[4]||1,jit=p[5]||0;
   for(let i=0;i<P.count;i++){v.fromBufferAttribute(P,i);const d=Math.min(1,v.length()/R);c.copy(ca).lerp(cb,d);if(jit){const j=1+(Math.random()-.5)*jit;c.multiplyScalar(j)}v.applyMatrix4(p[1]);n.fromBufferAttribute(N,i).applyMatrix3(nm).normalize();pos.push(v.x,v.y,v.z);nor.push(n.x,n.y,n.z);cl.push(c.r,c.g,c.b)}}
  const G2=new THREE.BufferGeometry();G2.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));G2.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));G2.setAttribute('color',new THREE.Float32BufferAttribute(cl,3));G2.computeBoundingSphere();return G2}
-function palm(lobes,R,inner){const s=new THREE.Shape(),N=lobes*20;for(let i=0;i<=N;i++){const a=i/N*Math.PI*2+Math.PI/2,k=Math.pow(Math.abs(Math.cos((a-Math.PI/2)*lobes/2)),.55),r=inner+(R-inner)*k,X=Math.cos(a)*r,Y=Math.sin(a)*r;i?s.lineTo(X,Y):s.moveTo(X,Y)}return s}
+
 const EX=(sh,d=.02)=>{const g=new THREE.ExtrudeGeometry(sh,{depth:d,bevelEnabled:true,bevelThickness:.007,bevelSize:.007,bevelSegments:1,curveSegments:5});g.translate(0,0,-d/2);return g};
 
-/* epiphytes: bromeliad rosettes, orchids and ferns, all merged into their host mesh */
-function bromeliad(P,x,y,z,sc=1,red){const bl=new THREE.Shape();bl.moveTo(-.07,0);bl.quadraticCurveTo(-.1,.5,0,.95);bl.quadraticCurveTo(.1,.5,.07,0);const g=EX(bl,.012);
- for(let r=0;r<2;r++)for(let j=0;j<7;j++)P.push([g,M(x,y,z,.55+r*.4,j/7*6.283+r*.45,0,sc*(1-r*.3),'YXZ'),r?(red?'#ff6a40':'#d4e878'):'#4a9a3a',r?(red?'#c8283a':'#7ab648'):'#2f7a30',.95])}
-function orchid(P,x,y,z,sc,c1,c2,rx=0,ry=0){const ps=new THREE.Shape();ps.absellipse(0,.11,.05,.11,0,6.29);const g=EX(ps,.008);for(let j=0;j<5;j++)P.push([g,M(x,y,z,rx,ry,j/5*6.283,sc,'YXZ'),c2,c1,.22]);P.push([new THREE.SphereGeometry(.035,6,5),M(x,y,z,0,0,0,sc),'#ffd23f'])}
-function fern(P,x,y,z,sc=1){const fs=new THREE.Shape();fs.absellipse(0,.42,.1,.42,0,6.29);const g=EX(fs,.01);for(let j=0;j<6;j++)P.push([g,M(x,y,z,rnd(1.5,2.1),j/6*6.283+rnd(-.3,.3),0,sc*rnd(.8,1.2),'YXZ'),'#3f8a34','#63ad44',.84])}
+
 /* ================= NOTE MODELS ================= */
 function noteParts(k,i){
  const P=[];
- if(k==='leaf'){
-  P.push([EX(palm(9,.42,.09)),M(),'#d8f292','#3c9a35',.42]);
-  const vb=new THREE.BoxGeometry(.36,.018,.012);vb.translate(.18,0,0);
-  for(let j=0;j<9;j++)P.push([vb,M(0,0,.017,0,0,j/9*Math.PI*2+Math.PI/2),'#eef9c8','#a8d46c',.36]);
-  const pt=new THREE.CylinderGeometry(.018,.026,.34,6);pt.translate(0,-.17,0);P.push([pt,M(0,0,-.02),'#c8dc7a']);
- }else if(k==='redleaf'){ // a sprig of three soft red new leaves
-  const ls=new THREE.Shape();ls.moveTo(0,0);ls.bezierCurveTo(.1,.06,.11,.2,0,.3);ls.bezierCurveTo(-.11,.2,-.1,.06,0,0);const lg=EX(ls,.012);
-  [[0,.02,0],[-.75,-.02,-.05],[.75,-.02,-.05]].forEach(([a,y,z])=>{P.push([lg,M(Math.sin(a)*.02,y,z,-.15,0,a,1.3),'#8a1a22','#ff6a48',.3]);P.push([new THREE.BoxGeometry(.008,.34,.006),M(-Math.sin(a)*.17,y+Math.cos(a)*.17,z+.016,0,0,a),'#ffb08a'])});
-  const st=new THREE.CylinderGeometry(.016,.022,.3,6);st.translate(0,-.15,0);P.push([st,M(0,.02,-.03),'#7a3a2a']);
- }else if(k==='shoot'){ // a shoot tip: a closed bud between two unfolding leaves
-  const st=new THREE.CylinderGeometry(.022,.03,.48,7);P.push([st,M(0,-.08,0),'#a8c860']);
-  const bud=new THREE.SphereGeometry(.07,10,8);P.push([bud,M(0,.24,0,0,0,0,[1,1.9,1]),'#f4f8b8','#c8e070',.12]);
-  const ls=new THREE.Shape();ls.moveTo(0,0);ls.bezierCurveTo(.08,.05,.09,.17,0,.26);ls.bezierCurveTo(-.09,.17,-.08,.05,0,0);const lg=EX(ls,.01);
-  for(const sd of [-1,1]){P.push([lg,M(sd*.02,.05,0,.25,0,sd*-1.0),'#e8f4a0','#9ccc4a',.26]);P.push([lg,M(sd*.02,-.12,0,.3,0,sd*-1.35,.8),'#d8ec8a','#7ab83a',.26])}
- }else if(k==='liana'){ // heart-shaped vine leaf
-  const hs=new THREE.Shape();hs.moveTo(0,-.34);hs.bezierCurveTo(.2,-.18,.36,.02,.3,.2);hs.bezierCurveTo(.24,.36,.04,.36,0,.22);hs.bezierCurveTo(-.04,.36,-.24,.36,-.3,.2);hs.bezierCurveTo(-.36,.02,-.2,-.18,0,-.34);
-  P.push([EX(hs,.016),M(0,-.02,0),'#bfe07a','#2f8a4a',.36]);
-  const vb=new THREE.BoxGeometry(.01,.5,.008);P.push([vb,M(0,-.04,.016),'#e4f4b0']);
-  for(const sd of [-1,1])for(const y of [-.15,0,.13])P.push([new THREE.BoxGeometry(.008,.18,.006),M(sd*.07,y+.04,.016,0,0,sd*-.9),'#d4ecaa']);
-  const tw=new THREE.TorusGeometry(.08,.012,5,14,Math.PI*1.6);P.push([tw,M(.04,.28,-.02,0,0,.6),'#7aa83a']); // a curly tendril
- }else if(k==='fig'){ // glossy fig leaf with a drip tip and pale veins
-  const fs=new THREE.Shape();fs.moveTo(0,-.36);fs.bezierCurveTo(.18,-.3,.26,-.04,.2,.16);fs.bezierCurveTo(.14,.3,.04,.34,0,.42);fs.bezierCurveTo(-.04,.34,-.14,.3,-.2,.16);fs.bezierCurveTo(-.26,-.04,-.18,-.3,0,-.36);
-  P.push([EX(fs,.016),M(),'#6ab84a','#1f5a22',.4]);
-  P.push([new THREE.BoxGeometry(.014,.72,.01),M(0,.02,.017),'#e0f0b0']);
-  for(const sd of [-1,1])for(const y of [-.22,-.1,.02,.14])P.push([new THREE.BoxGeometry(.008,.2,.006),M(sd*.075,y+.05,.017,0,0,sd*-1.05),'#c8e4a0']);
-  const pt=new THREE.CylinderGeometry(.016,.022,.18,6);pt.translate(0,-.09,0);P.push([pt,M(0,-.34,-.01),'#8aa850']);
+ if(k==='bread'){ // a slice of white bread: golden crust round a soft crumb, with the domed top of a tin loaf
+  const sl=s=>{const h=new THREE.Shape();h.moveTo(-.3*s,-.36*s);h.lineTo(.3*s,-.36*s);h.quadraticCurveTo(.36*s,-.36*s,.36*s,-.29*s);h.lineTo(.36*s,.08*s);h.bezierCurveTo(.52*s,.12*s,.5*s,.42*s,.2*s,.42*s);h.lineTo(-.2*s,.42*s);h.bezierCurveTo(-.5*s,.42*s,-.52*s,.12*s,-.36*s,.08*s);h.lineTo(-.36*s,-.29*s);h.quadraticCurveTo(-.36*s,-.36*s,-.3*s,-.36*s);return h};
+  P.push([EX(sl(1),.07),M(),'#c98a3c','#a35c1c',.5]);
+  for(const z of [.04,-.04])P.push([EX(sl(.86),.012),M(0,.008,z),'#fff6dc','#f0dbac',.45]);
+  for(let j=0;j<8;j++)for(const z of [.048,-.048])P.push([new THREE.SphereGeometry(.016,5,4),M(rnd(-.22,.22),rnd(-.24,.28),z,0,0,0,[1,1.3,.3]),'#dcc38c']); // little air holes
+ }else if(k==='cheese'){ // a slice of Gouda with holes, one corner already melting
+  const h=new THREE.Shape();h.moveTo(-.34,-.34);h.lineTo(.34,-.34);h.lineTo(.34,.34);h.lineTo(-.34,.34);h.closePath();
+  for(const [hx,hy,hr] of [[-.16,.15,.07],[.14,.2,.05],[.17,-.12,.08],[-.13,-.17,.045],[0,0,.035]]){const hp=new THREE.Path();hp.absarc(hx,hy,hr,0,Math.PI*2,true);h.holes.push(hp)}
+  P.push([EX(h,.05),M(0,0,0,0,0,.1),'#ffe27a','#f2b326',.5]);
+  P.push([new THREE.SphereGeometry(.06,8,6),M(.27,-.4,0,0,0,0,[1,1.7,.6]),'#ffd04a']); // the drip
+ }else if(k==='ham'){ // a round slice of ham with a pale fat rim and a little marbling
+  const h=new THREE.Shape();for(let j=0;j<=48;j++){const a=j/48*Math.PI*2,r=.35+Math.sin(a*5)*.015+Math.sin(a*3+1)*.02,X=Math.cos(a)*r,Y=Math.sin(a)*r*.92;j?h.lineTo(X,Y):h.moveTo(X,Y)}
+  P.push([EX(h,.04),M(),'#f9c2c8','#e47a8a',.38]);
+  P.push([new THREE.TorusGeometry(.365,.036,6,40),M(0,0,0,0,0,0,[1,.92,1]),'#fff2ef','#ffd6da']); // fat rim
+  for(let j=0;j<6;j++)for(const z of [.027,-.027])P.push([new THREE.BoxGeometry(rnd(.08,.16),.014,.01),M(rnd(-.2,.2),rnd(-.18,.18),z,0,0,rnd(0,3)),'#ffdde2']);
+ }else if(k==='tomato'){ // a tomato slice: red skin, juicy flesh, four seed chambers
+  P.push([new THREE.CylinderGeometry(.36,.36,.06,36),M(0,0,0,Math.PI/2),'#c81616']);
+  P.push([new THREE.CylinderGeometry(.33,.33,.068,36),M(0,0,0,Math.PI/2),'#ff9474','#e8392a',.33]);
+  for(let j=0;j<4;j++){const a=j/4*6.283+.4;for(const z of [.034,-.034]){P.push([new THREE.SphereGeometry(.095,12,8),M(Math.cos(a)*.17,Math.sin(a)*.17,z,0,0,a,[1.15,.8,.15]),'#ffc24a','#ff8a3a',.1]);
+   for(let s=0;s<3;s++)P.push([new THREE.SphereGeometry(.017,5,4),M(Math.cos(a)*(.13+s*.04)-Math.sin(a)*(s-1)*.02,Math.sin(a)*(.13+s*.04)+Math.cos(a)*(s-1)*.02,z*1.3,0,0,a,[1.4,1,.5]),'#fff4c0'])}}
+ }else if(k==='pineapple'){ // a pineapple ring for a tosti Hawaii
+  const h=new THREE.Shape();h.absarc(0,0,.36,0,Math.PI*2,false);const hp=new THREE.Path();hp.absarc(0,0,.1,0,Math.PI*2,true);h.holes.push(hp);
+  P.push([EX(h,.06),M(),'#fff3a8','#f4be2a',.36]);
+  P.push([new THREE.TorusGeometry(.36,.03,6,40),M(),'#e09a1c']);
+  for(let j=0;j<14;j++)for(const z of [.034,-.034]){const a=j/14*6.283;P.push([new THREE.BoxGeometry(.18,.012,.008),M(Math.cos(a)*.22,Math.sin(a)*.22,z,0,0,a),'#ffe57a'])}
  }
- P.push([new THREE.TorusGeometry(.42,.035,6,32),M(0,0,-.05),LANE_C[i]]);
+ P.push([new THREE.TorusGeometry(.47,.035,6,32),M(0,0,-.05),LANE_C[i]]);
  return merge(P);
 }
 const NOTE_GEO=ITEMS.map((it,i)=>noteParts(it.k,i));
-/* note materials: leaves let light through, petals have a velvet sheen, fruit is glossy. [kind][0 plain, 1 Moss phrase, 2 Moss Power] */
-const NOTE_KIND=[0,2,0,0,2]; // translucent leaves; the young red leaves and fig are glossy
+/* note materials: kind 1 has a soft sheen (bread, ham), kind 2 is glossy (cheese, tomato, pineapple). [kind][0 plain, 1 Melt phrase, 2 Melt Power] */
+const NOTE_KIND=[1,2,1,2,2];
 const noteMats=[0,1,2].map(kind=>[0,1,2].map(st=>{const b={vertexColors:true,side:THREE.DoubleSide};let m;
  if(kind===1)m=new THREE.MeshPhysicalMaterial(Object.assign(b,{roughness:.62,sheen:new THREE.Color(.85,.6,.7)}));
  else if(kind===2)m=new THREE.MeshPhysicalMaterial(Object.assign(b,{roughness:.36,clearcoat:.85,clearcoatRoughness:.18}));
@@ -1126,8 +1105,8 @@ const noteMats=[0,1,2].map(kind=>[0,1,2].map(st=>{const b={vertexColors:true,sid
   #if NUM_DIR_LIGHTS>0
   {vec3 tl=directionalLights[0].direction;float tr=pow(clamp(dot(-tl,normalize(vViewPosition)),0.,1.),2.)*.9+.3*(1.-abs(dot(normal,tl)));totalEmissiveRadiance+=diffuseColor.rgb*directionalLights[0].color*tr*.45;} // sun glowing through the leaf
   #endif`)}}
- if(st===1){m.emissive=col('#d8ff70');m.emissiveIntensity=.26}
- if(st===2){m.emissive=col('#5dff8a');m.emissiveIntensity=.34;m.color=col('#c8ffd8')}
+ if(st===1){m.emissive=col('#ffd870');m.emissiveIntensity=.28}
+ if(st===2){m.emissive=col('#ffa84a');m.emissiveIntensity=.36;m.color=col('#fff0d0')}
  return m}));
 const matN=noteMats[0][0];
 const matMiss=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.9,color:col('#555555'),transparent:true,opacity:.55,side:THREE.DoubleSide});
@@ -1154,368 +1133,239 @@ scene.add(sky);
 const starG=new THREE.BufferGeometry();{const a=[];for(let i=0;i<500;i++){const t=Math.random()*Math.PI*2,p=Math.acos(rnd(.15,1));a.push(Math.cos(t)*Math.sin(p)*380,Math.cos(p)*380,Math.sin(t)*Math.sin(p)*380)}starG.setAttribute('position',new THREE.Float32BufferAttribute(a,3))}
 const stars=new THREE.Points(starG,new THREE.PointsMaterial({toneMapped:false,size:1.6,sizeAttenuation:false,color:0xffffff,fog:false,transparent:true,opacity:.85}));scene.add(stars);
 
-// highway
-const HL=72,HZ=-32;
-const highway=new THREE.Mesh(new THREE.PlaneGeometry(5.7,HL),barkMat({color:col('#c9b8a4')}));
+// the conveyor belt
+const HL=72,HZ=-32,FLOOR_Y=-1.7;
+const highway=new THREE.Mesh(new THREE.PlaneGeometry(5.7,HL),new THREE.MeshStandardMaterial({map:beltTex,roughness:.85,color:col('#e4e6ea')}));
 highway.rotation.x=-Math.PI/2;highway.position.set(0,0,HZ);highway.receiveShadow=true;world.add(highway);
-const railMat=barkMat({color:col('#8a7458'),emissive:col('#9dff5a'),emissiveIntensity:0});
-for(const s of [-1,1]){const r=new THREE.Mesh(new THREE.CylinderGeometry(.27,.27,HL,12,1,true),railMat);r.rotation.x=Math.PI/2;r.position.set(s*3.05,.06,HZ);r.receiveShadow=true;world.add(r)}
-// vines: 3D tubes that wiggle down each lane, with small instanced leaves that sway (one draw call for every leaf)
-const VK=Math.PI/2,VP=80; // wiggle wavelength 4, leaf pattern repeats every 80
-const vineMeshes=[],vineU={uLaneX:{value:LANE_X.slice()},uScrollV:{value:0},uTime:windU.uTime};
-{const pts=[];for(let z=14;z>=-78;z-=.5)pts.push(new THREE.Vector3(Math.sin(z*VK)*.05,.04+Math.cos(z*VK*2)*.012,z));
- const tg=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),184,.032,6);
- for(let i=0;i<5;i++){const v=new THREE.Mesh(tg,new THREE.MeshStandardMaterial({color:col('#2f7a22').lerp(col(LANE_C[i]),.3),roughness:.7}));v.position.x=LANE_X[i];v.receiveShadow=true;world.add(v);vineMeshes.push(v)}
- const ls=new THREE.Shape();ls.moveTo(0,0);ls.bezierCurveTo(.06,.06,.16,.06,.22,0);ls.bezierCurveTo(.16,-.06,.06,-.06,0,0);const lg=new THREE.ShapeGeometry(ls,6);lg.rotateX(-Math.PI/2);
- const n=5*80,aL=new Float32Array(n),aZ=new Float32Array(n),aS=new Float32Array(n);for(let i=0;i<n;i++){aL[i]=i%5;aZ[i]=Math.floor(i/5)+((i%5)*.37)%1;aS[i]=(Math.floor(i/5)+i)%2?1:-1}
- lg.setAttribute('aLane',new THREE.InstancedBufferAttribute(aL,1));lg.setAttribute('aZ',new THREE.InstancedBufferAttribute(aZ,1));lg.setAttribute('aSide',new THREE.InstancedBufferAttribute(aS,1));
- const lm=new THREE.MeshLambertMaterial({color:col('#58a83a'),side:THREE.DoubleSide});
- lm.onBeforeCompile=sh=>{Object.assign(sh.uniforms,vineU);
-  sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nattribute float aLane,aZ,aSide;uniform float uLaneX[5];uniform float uScrollV,uTime;')
-   .replace('#include <project_vertex>',`vec3 lp=transformed;lp.y+=lp.x*(.45+sin(uTime*2.3+aZ*1.7)*.3);lp.x*=aSide;
-   float wz=mod(aZ+uScrollV,80.)-70.;vec4 mvPosition=modelViewMatrix*vec4(lp.x+uLaneX[int(aLane)]+sin((aZ-70.)*${VK.toFixed(5)})*.05,lp.y+.06,lp.z+wz,1.);gl_Position=projectionMatrix*mvPosition;`)};
- const leaves=new THREE.InstancedMesh(lg,lm,n);for(let i=0;i<n;i++)leaves.setMatrixAt(i,new THREE.Matrix4());leaves.frustumCulled=false;world.add(leaves)}
+const railMat=new THREE.MeshStandardMaterial({color:col('#c4cad0'),metalness:.5,roughness:.3,emissive:col('#ff9a3a'),emissiveIntensity:0});
+for(const s of [-1,1]){const r=new THREE.Mesh(new THREE.CylinderGeometry(.27,.27,HL,16,1,true),railMat);r.rotation.x=Math.PI/2;r.position.set(s*3.05,.06,HZ);r.receiveShadow=true;world.add(r)}
+const kitMat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.6});
+const metalMat=new THREE.MeshStandardMaterial({vertexColors:true,metalness:.45,roughness:.35});
+// the belt's frame: steel side skirts, a roller at the near end and legs down to the floor
+{const P=[];for(const s of [-1,1]){P.push([new THREE.BoxGeometry(.12,1.4,HL),M(s*3.12,-.75,HZ),'#a8b0b8','#7e868e',1.5]);for(let z=HZ-HL/2+3;z<4;z+=6)P.push([new THREE.BoxGeometry(.24,1.3,.24),M(s*2.6,FLOOR_Y+.65,z),'#8a9098'])}
+ P.push([new THREE.BoxGeometry(5.8,.4,HL),M(0,-.26,HZ),'#2a2c30']);
+ const rl=new THREE.CylinderGeometry(.24,.24,6,18);P.push([rl,M(0,-.2,HZ+HL/2,0,0,Math.PI/2),'#9aa2aa']);
+ const m=new THREE.Mesh(merge(P),metalMat);m.receiveShadow=true;world.add(m)}
+// a thin painted stripe down the middle of each lane
+const vineMeshes=[];
+for(let i=0;i<5;i++){const v=new THREE.Mesh(new THREE.BoxGeometry(.06,.01,HL),new THREE.MeshBasicMaterial({color:col(LANE_C[i]),transparent:true,opacity:.35,depthWrite:false}));v.position.set(LANE_X[i],.012,HZ);world.add(v);vineMeshes.push(v);noDepth.push(v)}
 let hwScroll=0;
-/* The world stands still: trees, canopy, branch, bark and rails. Only the vines, their leaves, the beat lines and the
-   snacks travel toward you, which is all the eye needs to feel the speed, and nothing else has to be kept in step. */
-const MOVE_BARK=false; // set true to scroll the bark with the vines
-function scrollHighway(){if(MOVE_BARK)barkTex.offset.y=hwScroll/(HL/7);const m=(a,b)=>((a%b)+b)%b;vineMeshes.forEach(v=>v.position.z=m(hwScroll,4));vineU.uScrollV.value=m(hwScroll,VP)}
+/* The kitchen stands still. Only the belt, the beat lines and the ingredients travel toward you. */
+function scrollHighway(){beltTex.offset.y=hwScroll/(HL/18)}
 // beat lines
 const beatMat=new THREE.MeshBasicMaterial({toneMapped:false,color:0xf6edd6,transparent:true,opacity:.22,depthWrite:false});
 const barMat=new THREE.MeshBasicMaterial({toneMapped:false,color:0xf6edd6,transparent:true,opacity:.5,depthWrite:false});
 const beatGeo=new THREE.BoxGeometry(5.5,.01,.05);const beatPool=[];
 for(let i=0;i<40;i++){const b=new THREE.Mesh(beatGeo,beatMat);b.visible=false;b.position.y=.02;world.add(b);beatPool.push(b)}
-// strike rings are flowers: the petals open when the pad is pressed and close on release
+// the strike points are little pans on gas rings: the flames flare when the pad is pressed and settle on release
 const strikes=[];
 const ringTex=ctex(128,128,(x)=>{const g=x.createRadialGradient(64,64,18,64,64,64);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.5,'rgba(255,255,255,.55)');g.addColorStop(.72,'rgba(255,255,255,.2)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,128,128)});
 const splatTex=ctex(128,128,(x)=>{x.fillStyle='#fff';for(let i=0;i<16;i++){const a=i/16*6.283+rnd(-.2,.2),r=rnd(18,50);x.beginPath();x.arc(64+Math.cos(a)*r*.55,64+Math.sin(a)*r*.55,rnd(9,20),0,7);x.fill();if(i%3===0){x.beginPath();x.arc(64+Math.cos(a)*r*1.15,64+Math.sin(a)*r*1.15,rnd(3,6),0,7);x.fill()}}});
-{const ps=new THREE.Shape();ps.moveTo(0,0);ps.bezierCurveTo(.1,.16,.32,.16,.44,0);ps.bezierCurveTo(.32,-.16,.1,-.16,0,0);const pg0=EX(ps,.03);pg0.rotateX(-Math.PI/2);
+{const fs=new THREE.Shape();fs.moveTo(-.075,0);fs.quadraticCurveTo(-.09,.13,0,.32);fs.quadraticCurveTo(.09,.13,.075,0);fs.quadraticCurveTo(0,-.03,-.075,0);const fg0=new THREE.ShapeGeometry(fs,6);
  for(let i=0;i<5;i++){
   const g=new THREE.Group();g.position.set(LANE_X[i],.05,0);const lc=new THREE.Color(LANE_C[i]),hex=c=>'#'+c.getHexString();
   const ringM=new THREE.MeshStandardMaterial({color:col(LANE_C[i]).multiplyScalar(.8),emissive:col(LANE_C[i]),emissiveIntensity:.15,roughness:.4});
   const ring=new THREE.Mesh(new THREE.TorusGeometry(.44,.06,10,36),ringM);ring.rotation.x=-Math.PI/2;g.add(ring);
-  const capM=new THREE.MeshStandardMaterial({color:col('#1d2a17'),emissive:col(LANE_C[i]),emissiveIntensity:0,roughness:.6});
-  const cap=new THREE.Mesh(new THREE.CylinderGeometry(.37,.37,.05,28),capM);g.add(cap);
-  const petM=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.55,emissive:col(LANE_C[i]),emissiveIntensity:.08,side:THREE.DoubleSide});
-  const pg=merge([[pg0,M(),hex(lc.clone().multiplyScalar(.7)),hex(lc.clone().lerp(new THREE.Color('#ffffff'),.3)),.44]]),petals=[];
-  for(let j=0;j<7;j++){const a=j/7*Math.PI*2,pv2=new THREE.Group();pv2.position.set(Math.cos(a)*.42,.01,Math.sin(a)*.42);pv2.rotation.y=-a;const pm=new THREE.Mesh(pg,petM);pv2.add(pm);g.add(pv2);petals.push(pm)}
+  const capM=new THREE.MeshStandardMaterial({color:col('#2c2e33'),emissive:col(LANE_C[i]),emissiveIntensity:0,roughness:.35,metalness:.4});
+  const cap=new THREE.Mesh(new THREE.CylinderGeometry(.4,.34,.08,28),capM);g.add(cap);
+  const petM=new THREE.MeshBasicMaterial({vertexColors:true,toneMapped:false,transparent:true,opacity:.85,side:THREE.DoubleSide,depthWrite:false});
+  const pg=merge([[fg0,M(),'#fff6c0',hex(lc.clone().lerp(new THREE.Color('#ff8a2a'),.35)),.32]]),petals=[];
+  for(let j=0;j<9;j++){const a=j/9*Math.PI*2,pv2=new THREE.Group();pv2.position.set(Math.cos(a)*.47,-.03,Math.sin(a)*.47);pv2.rotation.y=-a;for(const ry of [0,Math.PI/2]){const pm=new THREE.Mesh(pg,petM);pm.rotation.y=ry;pv2.add(pm);petals.push(pm)}g.add(pv2)}
   const halo=new THREE.Sprite(new THREE.SpriteMaterial({toneMapped:false,map:glowTex,color:col(LANE_C[i]),transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false}));halo.scale.set(2.2,2.2,1);halo.position.y=.3;g.add(halo);
   const splat=new THREE.Mesh(new THREE.PlaneGeometry(1.5,1.5),new THREE.MeshBasicMaterial({map:splatTex,transparent:true,opacity:0,depthWrite:false}));splat.rotation.x=-Math.PI/2;splat.rotation.z=i*1.3;splat.position.y=.06;g.add(splat);
-  world.add(g);strikes.push({g,ring,ringM,capM,petM,petals,halo,splat,sp:0,open:0,flash:0,down:false});
+  world.add(g);strikes.push({g,ring,ringM,capM,petM,petals,halo,splat,sp:0,open:0,flash:0,down:false});noDepth.push(...petals);
  }}
-// under each snack: a soft ring of light in the lane colour, and on Low a blob shadow instead of a real one
-const GN=48,dmy=new THREE.Object3D(),LANE_COL=LANE_C.map(c=>col(c)),MOSSC=col('#8dff9a');
+// under each ingredient: a soft ring of light in the lane colour, and on Low a blob shadow instead of a real one
+const GN=48,dmy=new THREE.Object3D(),LANE_COL=LANE_C.map(c=>col(c)),MOSSC=col('#ffc85a');
 const flatQ=new THREE.PlaneGeometry(1,1);flatQ.rotateX(-Math.PI/2);
 const glowRings=new THREE.InstancedMesh(flatQ,new THREE.MeshBasicMaterial({map:ringTex,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,toneMapped:false,opacity:.38}),GN);
 const blobs=new THREE.InstancedMesh(flatQ,new THREE.MeshBasicMaterial({map:glowTex,color:0x000000,transparent:true,depthWrite:false,opacity:.5}),GN);
 for(let i=0;i<GN;i++){glowRings.setMatrixAt(i,dmy.matrix);glowRings.setColorAt(i,MOSSC);blobs.setMatrixAt(i,dmy.matrix)}
 glowRings.count=blobs.count=0;glowRings.frustumCulled=blobs.frustumCulled=false;glowRings.renderOrder=2;blobs.renderOrder=1;world.add(blobs,glowRings);noDepth.push(glowRings,blobs);
 qualityHooks.push(hi=>blobs.visible=!hi);
-// streak escalation: light motes along the edges at 4x, and green energy crawling up the rails during Moss Power
+// streak escalation: sparks along the edges at 4x, and hot orange energy crawling along the rails during Melt Power
 const moteP=new THREE.Points(new THREE.BufferGeometry(),new THREE.PointsMaterial({toneMapped:false,size:.16,map:glowTex,color:col('#ffe9a0'),transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending}));
 {const a=new Float32Array(110*3);moteP.geometry.setAttribute('position',new THREE.BufferAttribute(a,3));moteP.userData.ph=[...Array(110)].map(()=>Math.random());moteP.frustumCulled=false;moteP.visible=false;world.add(moteP);noDepth.push(moteP)}
 const energyTex=ctex(64,256,(x,w,h)=>{for(let i=0;i<5;i++){const y=i*h/5,g=x.createLinearGradient(0,y,0,y+h/5);g.addColorStop(0,'rgba(255,255,255,0)');g.addColorStop(.75,'rgba(255,255,255,.9)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,y,w,h/5)}
  x.globalCompositeOperation='destination-out';for(let i=0;i<90;i++){x.fillStyle=`rgba(0,0,0,${rnd(.3,.9)})`;x.fillRect(rnd(0,w),rnd(0,h),rnd(2,10),rnd(8,40))}},[3,6]);
-const energyMat=new THREE.MeshBasicMaterial({map:energyTex,color:col('#8dff6a'),transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,toneMapped:false,side:THREE.DoubleSide});
+const energyMat=new THREE.MeshBasicMaterial({map:energyTex,color:col('#ffa83a'),transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false,toneMapped:false,side:THREE.DoubleSide});
 const energy=[-1,1].map(sd=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(.31,.31,HL,12,1,true),energyMat);m.rotation.x=Math.PI/2;m.position.set(sd*3.05,.06,HZ);m.visible=false;world.add(m);noDepth.push(m);return m});
 function setLanes(n){NL=n;const gap=n<=3?1.5:n===4?1.3:1.1;
- for(let i=0;i<5;i++){const on=i<n;LX[i]=on?(i-(n-1)/2)*gap:LANE_X[i];strikes[i].g.visible=on;strikes[i].g.position.x=LX[i];vineMeshes[i].visible=on;vineMeshes[i].position.x=LX[i];vineU.uLaneX.value[i]=on?LX[i]:999}
+ for(let i=0;i<5;i++){const on=i<n;LX[i]=on?(i-(n-1)/2)*gap:LANE_X[i];strikes[i].g.visible=on;strikes[i].g.position.x=LX[i];vineMeshes[i].visible=on;vineMeshes[i].position.x=LX[i]}
  padsDirty=true}
-// trees
-const trunkMat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.95,flatShading:true});
-function treeGeo(cec){
+
+/* ---------- the kitchen ----------
+   A long tiled kitchen. The belt runs down the middle between two counters, under a steel catwalk (the pass) where
+   Chef Toni stands. The catwalk sits just above the line of sight to the far end of the belt, so it never hides an ingredient. */
+const SB=new THREE.Vector3(0,6.6,-18); // Chef Toni's anchor point, above the belt
+const GATE_X=9.2,ROOM_X=17,ROOM_Z=-86,ROOM_Y=16,DECK_Y=2.5,LAMP_Y=7.5;
+// floor, walls and ceiling
+{const fl=new THREE.Mesh(new THREE.PlaneGeometry(ROOM_X*2,100),new THREE.MeshStandardMaterial({map:floorTex,roughness:.5}));fl.rotation.x=-Math.PI/2;fl.position.set(0,FLOOR_Y,ROOM_Z+50);fl.receiveShadow=true;world.add(fl);
+ const WH=ROOM_Y-FLOOR_Y,wm=(rx,ry)=>new THREE.MeshStandardMaterial({map:tileT(rx,ry),roughness:.3,color:col('#fffaf0')});
+ for(const s of [-1,1]){const w=new THREE.Mesh(new THREE.PlaneGeometry(100,WH),wm(40,7));w.rotation.y=-s*Math.PI/2;w.position.set(s*ROOM_X,FLOOR_Y+WH/2,ROOM_Z+50);world.add(w)}
+ // back wall, built round a big window
+ const WX=9,WY0=1.5,WY1=12.5;
+ for(const [x0,x1,y0,y1] of [[-ROOM_X,-WX,FLOOR_Y,ROOM_Y],[WX,ROOM_X,FLOOR_Y,ROOM_Y],[-WX,WX,FLOOR_Y,WY0],[-WX,WX,WY1,ROOM_Y]]){const w=x1-x0,h=y1-y0,p=new THREE.Mesh(new THREE.PlaneGeometry(w,h),wm(w/2.4,h/2.4));p.position.set((x0+x1)/2,(y0+y1)/2,ROOM_Z);world.add(p)}
  const P=[];
- if(cec){ // Cecropia: pale ringed trunk, umbrella leaves with silvery undersides
-  for(let s=0;s<10;s++){P.push([new THREE.CylinderGeometry(.32,.34,2.6,9,1,true),M(0,-12+s*2.5,0),s%2?'#d6d0c0':'#a8a090']);P.push([new THREE.TorusGeometry(.34,.035,4,9),M(0,-10.7+s*2.5,0,Math.PI/2),'#8a8272'])}
-  const tops=[[0,13,0],[-1.6,11.5,.5],[1.5,12,-.4]];
-  tops.forEach(([x,y,z],j)=>{if(j)P.push([new THREE.CylinderGeometry(.12,.18,3.2,6),M(x/2,y-2.2,z/2,0,0,-x*.35),'#b8b09e']);
-   for(let l=0;l<7;l++){const a=l/7*Math.PI*2,mm=M(x+Math.cos(a)*1.1,y+.2,z+Math.sin(a)*1.1,-Math.PI/2+.45,a,0,1,'YXZ');P.push([EX(palm(9,1.5,.35),.04),mm,'#a9c58a','#5f8f3e',1.5,.15]);
-    const ug=new THREE.ShapeGeometry(palm(9,1.3,.3));ug.translate(0,0,-.045);P.push([ug,mm,'#eef2e6','#cfd8c4',1.3])}});
- }else{ // big trunk with buttress roots, a dark core for the crown (the leaf cards go on top), and epiphytes
-  P.push([new THREE.CylinderGeometry(.45,.85,26,8),M(0,-1,0),'#5a4532','#3d2d20',14,.2]);
-  for(let j=0;j<5;j++){const a=j/5*6.283+rnd(-.3,.3);P.push([new THREE.ConeGeometry(1.8,11,4),M(Math.cos(a)*1.1,-8.5,Math.sin(a)*1.1,0,-a,0,[1,1,.2]),'#5a4532','#3d2d20',7,.2])}
-  for(let j=0;j<2;j++){const ic=new THREE.IcosahedronGeometry(rnd(1.9,2.5),1);P.push([ic,M(rnd(-1.2,1.2),rnd(11.6,13),rnd(-1,1),0,0,0,[1,.75,1]),'#1c4420','#27562a',3,.2])}
-  for(let j=0;j<3;j++){const a=rnd(0,6.28);P.push([new THREE.CylinderGeometry(.08,.2,4,5),M(Math.cos(a)*1.5,9,Math.sin(a)*1.5,Math.sin(a)*.8,0,-Math.cos(a)*.8),'#4a3828'])}
-  for(let j=0;j<3;j++){const a=rnd(0,6.28),y=rnd(1,9),r=.62-(y+14)*.016;bromeliad(P,Math.cos(a)*r,y,Math.sin(a)*r,rnd(.9,1.4),j===0)}
-  {const a=rnd(0,6.28),y=rnd(2,8);fern(P,Math.cos(a)*.6,y,Math.sin(a)*.6,1.5)}
+ for(const x of [-WX,-WX/3,WX/3,WX])P.push([new THREE.BoxGeometry(.35,WY1-WY0,.35),M(x,(WY0+WY1)/2,ROOM_Z+.1),'#f4efe4']);
+ for(const y of [WY0,(WY0+WY1)/2,WY1])P.push([new THREE.BoxGeometry(WX*2+.35,.35,.35),M(0,y,ROOM_Z+.1),'#f4efe4']);
+ P.push([new THREE.BoxGeometry(WX*2+1.2,.25,1),M(0,WY0-.1,ROOM_Z+.5),'#e8e0d0']); // sill
+ for(let j=0;j<6;j++)P.push([new THREE.CylinderGeometry(.28,.22,.5,10),M(-WX+1.5+j*3.2,WY0+.25,ROOM_Z+.5),'#c8643a']),P.push([new THREE.SphereGeometry(.45,8,6),M(-WX+1.5+j*3.2,WY0+.75,ROOM_Z+.5),'#4f9a3a','#2f7a28',.45]); // herb pots on the sill
+ // ceiling with wooden beams
+ P.push([new THREE.BoxGeometry(ROOM_X*2,.3,100),M(0,ROOM_Y+.15,ROOM_Z+50),'#d8c8b0']);
+ for(let z=ROOM_Z+4;z<12;z+=8)P.push([new THREE.BoxGeometry(ROOM_X*2,.7,.6),M(0,ROOM_Y-.35,z),'#9a7452','#7a5a3e',ROOM_X]);
+ world.add(new THREE.Mesh(merge(P),kitMat))}
+// canal houses outside the window
+{const P=[];let x=-34;while(x<34){const w=rnd(4,6.5),h=rnd(9,15),c=['#7a3b2a','#5c3426','#8a4a30','#4a3a36','#6a2e24'][Math.random()*5|0],z=ROOM_Z-rnd(34,44);
+  P.push([new THREE.BoxGeometry(w,h,4),M(x+w/2,FLOOR_Y-6+h/2,z),c]);
+  const gb=new THREE.Shape();gb.moveTo(-w/2,0);gb.lineTo(-w/2,1);gb.lineTo(-w/4,1);gb.lineTo(-w/4,2);gb.lineTo(w/4,2);gb.lineTo(w/4,1);gb.lineTo(w/2,1);gb.lineTo(w/2,0);gb.closePath(); // stepped gable
+  P.push([new THREE.ExtrudeGeometry(gb,{depth:.6,bevelEnabled:false}),M(x+w/2,FLOOR_Y-6+h,z+1.4),c]);
+  for(let r=0;r<3;r++)for(let k=-1;k<=1;k++)if(Math.random()<.85)P.push([new THREE.BoxGeometry(.7,1.1,.1),M(x+w/2+k*w*.28,FLOOR_Y-6+h-2-r*2.6,z+2.05),Math.random()<.4?'#ffe2a0':'#f0f0e8']);
+  x+=w+.2}
+ const m=new THREE.Mesh(merge(P),new THREE.MeshStandardMaterial({vertexColors:true,roughness:.9}));world.add(m)}
+// the counters either side of the belt, cupboards under them, and a clutter of ingredients and pans on top
+{const P=[],top=-.08,R=(a)=>a[Math.random()*a.length|0];
+ for(const s of [-1,1]){
+  P.push([new THREE.BoxGeometry(4.3,.18,90),M(s*6.55,top-.09,-40),'#d9a86a','#b98448',3,.05]);
+  P.push([new THREE.BoxGeometry(4.1,1.45,90),M(s*6.6,FLOOR_Y+.72,-40),'#2f6f73','#28605f',3]);
+  for(let z=-84;z<5;z+=2.2){P.push([new THREE.BoxGeometry(.04,1.25,2.0),M(s*4.54,FLOOR_Y+.72,z),'#3a8486']);P.push([new THREE.BoxGeometry(.06,.06,.5),M(s*4.5,-.45,z),'#d0d4d8'])} // cupboard doors and handles
+  for(let z=-82;z<4;z+=rnd(1.6,2.8)){if(Math.abs(z-SB.z)<1.8)continue;const x=s*rnd(5.2,7.9),k=Math.random();
+   if(k<.14){P.push([new THREE.SphereGeometry(.5,14,10),M(x,top+.3,z,0,rnd(0,3),0,[1.5,.7,.8]),'#e8a85a','#b8681e',.6]);for(let j=-1;j<=1;j++)P.push([new THREE.BoxGeometry(.06,.04,.5),M(x+j*.3,top+.62,z,0,0,0),'#f4d8a0'])} // loaf
+   else if(k<.28){P.push([new THREE.CylinderGeometry(.62,.62,.46,24),M(x,top+.23,z),'#f6c63a','#e8a020',.65]);P.push([new THREE.BoxGeometry(.5,.4,.02),M(x,top+.24,z+.62),'#f9d86a'])} // Gouda wheel
+   else if(k<.4){P.push([new THREE.SphereGeometry(.55,14,8,0,Math.PI*2,Math.PI/2,Math.PI/2),M(x,top+.5,z),'#f4f0e8','#d8d0c0',.6]);for(let j=0;j<4;j++){const a=j*1.6;P.push([new THREE.SphereGeometry(.2,10,8),M(x+Math.cos(a)*.22,top+.45+(j>2?.15:0),z+Math.sin(a)*.22),'#ff4a3a','#c81e1e',.2]);P.push([new THREE.ConeGeometry(.07,.08,5),M(x+Math.cos(a)*.22,top+.66+(j>2?.15:0),z+Math.sin(a)*.22),'#3f8a34'])}} // bowl of tomatoes
+   else if(k<.55){const r=rnd(.4,.6),h=rnd(.5,.8);P.push([new THREE.CylinderGeometry(r,r*.92,h,20),M(x,top+h/2,z),'#c8ced4','#9aa2aa',r]);P.push([new THREE.CylinderGeometry(r*1.02,r*1.02,.05,20),M(x,top+h+.02,z),'#b0b8c0']);P.push([new THREE.SphereGeometry(.07,8,6),M(x,top+h+.08,z),'#2a2a2e']);for(const d of [-1,1])P.push([new THREE.TorusGeometry(.1,.03,5,10),M(x+d*r,top+h*.8,z,0,Math.PI/2,0),'#9aa2aa'])} // pot
+   else if(k<.68){for(let j=0;j<3;j++){const c=R(['#e8603a','#ffd23f','#5fb05a','#c8304a','#f4e8c8']),h=rnd(.4,.7);P.push([new THREE.CylinderGeometry(.17,.17,h,12),M(x+(j-1)*.4,top+h/2,z+rnd(-.2,.2)),c]);P.push([new THREE.CylinderGeometry(.18,.18,.08,12),M(x+(j-1)*.4,top+h+.04,z),'#b8bec4'])}} // jars
+   else if(k<.78){P.push([new THREE.BoxGeometry(1.3,.08,.85),M(x,top+.04,z,0,rnd(-.3,.3),0),'#c88a4a','#a06a32',.8]);P.push([new THREE.BoxGeometry(.7,.03,.14),M(x+.1,top+.1,z+.1,0,.4,0),'#d8dce0']);P.push([new THREE.BoxGeometry(.32,.07,.09),M(x-.38,top+.12,z+.33,0,.4,0),'#2a2a2e'])} // board and knife
+   else if(k<.88){P.push([new THREE.BoxGeometry(.95,.22,.8),M(x,top+.11,z),'#d8342a']);P.push([new THREE.BoxGeometry(.95,.18,.8),M(x,top+.36,z-.12,-.35,0,0),'#e8443a']);P.push([new THREE.BoxGeometry(.8,.06,.06),M(x,top+.32,z+.45),'#2a2a2e'])} // tosti iron
+   else{P.push([new THREE.SphereGeometry(.34,12,10),M(x,top+.45,z,0,0,0,[1,1.35,1]),'#e0a83a','#a8701a',.45]);for(let j=0;j<6;j++)P.push([new THREE.ConeGeometry(.08,.6,4),M(x+Math.cos(j)*.06,top+1.05,z+Math.sin(j)*.06,Math.cos(j)*.35,0,Math.sin(j)*.35),'#4f9a3a'])} // pineapple
+  }
+  // shelves on the side walls, with jars and pans
+  for(const y of [3.4,6.6]){P.push([new THREE.BoxGeometry(.9,.12,84),M(s*(ROOM_X-.45),y,-42),'#b98448']);
+   for(let z=-82;z<2;z+=rnd(.7,1.6)){const c=R(['#e8603a','#ffd23f','#5fb05a','#c8304a','#f4e8c8','#4aa8ff','#c8ced4']),h=rnd(.4,.9),r=rnd(.18,.32);P.push([new THREE.CylinderGeometry(r,r,h,10),M(s*(ROOM_X-.45),y+.06+h/2,z),c])}}
+  // a rail of copper pans
+  P.push([new THREE.CylinderGeometry(.05,.05,84,6),M(s*(ROOM_X-.5),10,-42,Math.PI/2),'#8a9098']);
+  for(let z=-80;z<2;z+=rnd(2.2,3.4)){const r=rnd(.45,.75);P.push([new THREE.CylinderGeometry(r,r*.85,.12,20),M(s*(ROOM_X-.7),9.2-r,z,0,0,s*Math.PI/2),'#d0844e','#a85a2a',r]);P.push([new THREE.BoxGeometry(.08,.8,.1),M(s*(ROOM_X-.6),9.6,z),'#a85a2a'])}
  }
- return merge(P);
-}
-const TREE_GEOS=[treeGeo(0),treeGeo(0),treeGeo(0),treeGeo(1),treeGeo(1)];
-// Sloffi's branch reaches between two fixed trees at x = +-GATE_X. Scrolling trees (with their crowns and side branches)
-// are placed so their widest point stays outside those trees, so nothing ever passes through the branch.
-const SB=new THREE.Vector3(0,6.6,-18);
-const GATE_X=9.2,BRANCH_HALF=GATE_X-.4,CROWN_R=5.4; // crown radius includes the reach of the outermost leaf cards
-const trees=[];let treeScroll=0;
-for(let i=0;i<34;i++){
- const z0=-i*4.6+8;if(z0>4||z0<-130)continue; // behind the camera, or lost in the fog: never seen now the forest is still
- const cec=i%4===0,m=new THREE.Mesh(TREE_GEOS[cec?3+(i%8?0:1):i%3],trunkMat);
- const s=i%2?1:-1,sc=rnd(.8,1.3),inner=GATE_X+1.6+CROWN_R*sc;m.position.set(s*rnd(inner,inner+11),rnd(-8,-3),-i*4.6+8);m.rotation.y=rnd(0,6.28);m.scale.setScalar(sc);m.userData={z0:m.position.z,cec,sc};
- world.add(m);trees.push(m);
-}
-const treeZ=z0=>((z0+treeScroll+136)%156+156)%156-136;
-/* crowns: every broadleaf tree gets crossed, alpha-tested leaf cards. All cards of all trees are one InstancedMesh;
-   the shader scrolls and wraps them with their tree, sways them, and lights them as if the crown were a ball. */
-const crownU={uScroll:{value:0},uTime:windU.uTime};let crowns=null;
-function crownMat(U){const m=new THREE.MeshLambertMaterial({map:leafAtlas,alphaTest:.42});
- m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,U);
-  sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nattribute vec3 aN;attribute float aCell,aTreeZ;uniform float uScroll,uTime;')
-   .replace('#include <uv_vertex>','#include <uv_vertex>\nvUv=vUv*.5+vec2(mod(aCell,2.),floor(aCell*.5))*.5;')
-   .replace('#include <defaultnormal_vertex>','#include <defaultnormal_vertex>\ntransformedNormal=normalMatrix*aN;')
-   .replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed.xy+=vec2(sin(uTime*1.3+aTreeZ*.7+instanceMatrix[3].y*2.),cos(uTime*1.1+instanceMatrix[3].x*2.))*.05;')
-   .replace('#include <project_vertex>','vec4 mvPosition=instanceMatrix*vec4(transformed,1.);mvPosition.z+=mod(aTreeZ+uScroll+136.,156.)-136.;mvPosition=modelViewMatrix*mvPosition;gl_Position=projectionMatrix*mvPosition;')};
- return m}
-{const q=[];for(const ry of [0,Math.PI/2,Math.PI,Math.PI*1.5]){const g=new THREE.PlaneGeometry(1,1);g.rotateY(ry);q.push(g.toNonIndexed())}
- const cg=new THREE.BufferGeometry();for(const k of ['position','normal','uv']){const a=[];q.forEach(g=>a.push(...g.attributes[k].array));cg.setAttribute(k,new THREE.Float32BufferAttribute(a,k==='uv'?2:3))}
- const bl=trees.filter(t=>!t.userData.cec),PER=46,n=bl.length*PER,aN=new Float32Array(n*3),aC=new Float32Array(n),aT=new Float32Array(n);
- const cm=crownMat(crownU);
- crownMat.geo=cg;
- crowns=new THREE.InstancedMesh(cg,cm,n);crowns.frustumCulled=false;
- const dm=new THREE.Object3D(),c=new THREE.Color(),tints=['#b4dc80','#9acc66','#d2ec98','#86bc5a','#c0e08a','#a8d070','#e0e4a0'];let k=0;
- for(let j=0;j<PER;j++)for(const t of bl){ // card by card across the trees, so the Low tier can simply draw fewer
-  const sc=t.userData.sc,u=rnd(0,6.283),v=Math.acos(rnd(-.75,1)),r=Math.pow(Math.random(),.4),nx=Math.sin(v)*Math.cos(u),ny=Math.cos(v),nz=Math.sin(v)*Math.sin(u);
-  dm.position.set(t.position.x+nx*r*4.4*sc,t.position.y+(12.3+ny*r*2.7)*sc,nz*r*4.4*sc);dm.rotation.set(rnd(-.6,.6),rnd(0,6.283),rnd(-.6,.6));dm.scale.setScalar(rnd(2.3,3.7)*sc);dm.updateMatrix();crowns.setMatrixAt(k,dm.matrix);
-  aN[k*3]=nx;aN[k*3+1]=ny*.8+.35;aN[k*3+2]=nz;aC[k]=Math.random()*4|0;aT[k]=t.userData.z0;
-  c.copy(col(tints[Math.random()*tints.length|0])).multiplyScalar(.7+.45*(ny*.5+.5)*r+rnd(0,.12));crowns.setColorAt(k,c);k++}
- cg.setAttribute('aN',new THREE.InstancedBufferAttribute(aN,3));cg.setAttribute('aCell',new THREE.InstancedBufferAttribute(aC,1));cg.setAttribute('aTreeZ',new THREE.InstancedBufferAttribute(aT,1));
- world.add(crowns);qualityHooks.push(hi=>crowns.count=hi?n:bl.length*18)}
-// the two fixed trees Sloffi's branch reaches between: tall trunks with buttress roots, epiphytes and a crown high above
-{const P=[];for(const sd of [-1,1]){const x=sd*GATE_X;
-  P.push([new THREE.CylinderGeometry(.72,1.05,46,10),M(x,8,0),'#5a4532','#3d2d20',23,.2]);
-  for(let j=0;j<5;j++){const a=j/5*6.283+rnd(-.3,.3);P.push([new THREE.ConeGeometry(1.9,11,4),M(x+Math.cos(a)*1.2,-9,Math.sin(a)*1.2,0,-a,0,[1,1,.2]),'#5a4532','#3d2d20',7,.2])}
-  P.push([new THREE.SphereGeometry(.62,10,8),M(x-sd*.55,SB.y,SB.z,0,0,0,[1,1.2,1.1]),'#5a4532','#3d2d20',1,.2]); // knot where the branch grows out
-  for(const [y,a] of [[15,.5],[20,-.4]]){P.push([new THREE.CylinderGeometry(.1,.26,5,6),M(x-sd*1.8,y,a,0,0,sd*1.05),'#4a3828'])} // side branches lean in over the highway, away from the trees passing outside
-  for(let j=0;j<4;j++){const a=rnd(-1.2,1.2)+(sd>0?Math.PI:0),y=rnd(-4,14);bromeliad(P,x+Math.cos(a)*.8,y,Math.sin(a)*.8,rnd(1,1.4),j===1)} // epiphytes on the inner side
-  fern(P,x-sd*.85,3,.3,1.5);
-  P.push([new THREE.IcosahedronGeometry(2.6,1),M(x,25.5,0,0,0,0,[1,.75,1]),'#1c4420','#27562a',3,.2])}
- const g=new THREE.Mesh(merge(P),trunkMat);g.position.z=SB.z;g.castShadow=true;g.receiveShadow=true;world.add(g);
- const n=2*80,cg=crownMat.geo.clone(),aN=new Float32Array(n*3),aC=new Float32Array(n),aT=new Float32Array(n).fill(SB.z);
- const gc=new THREE.InstancedMesh(cg,crownMat({uScroll:{value:0},uTime:windU.uTime}),n);gc.frustumCulled=false;
- const dm=new THREE.Object3D(),c=new THREE.Color(),tints=['#b4dc80','#9acc66','#d2ec98','#86bc5a','#c0e08a','#a8d070'];
- for(let k=0;k<n;k++){const sd=k%2?1:-1,u=rnd(0,6.283),v=Math.acos(rnd(-.75,1)),r=Math.pow(Math.random(),.4),nx=Math.sin(v)*Math.cos(u),ny=Math.cos(v),nz=Math.sin(v)*Math.sin(u);
-  dm.position.set(sd*GATE_X+nx*r*4.8,25.5+ny*r*3,nz*r*4.8);dm.rotation.set(rnd(-.6,.6),rnd(0,6.283),rnd(-.6,.6));dm.scale.setScalar(rnd(2.6,3.9));dm.updateMatrix();gc.setMatrixAt(k,dm.matrix);
-  aN[k*3]=nx;aN[k*3+1]=ny*.8+.35;aN[k*3+2]=nz;aC[k]=Math.random()*4|0;c.copy(col(tints[Math.random()*tints.length|0])).multiplyScalar(.7+.45*(ny*.5+.5)*r);gc.setColorAt(k,c)}
- cg.setAttribute('aN',new THREE.InstancedBufferAttribute(aN,3));cg.setAttribute('aCell',new THREE.InstancedBufferAttribute(aC,1));cg.setAttribute('aTreeZ',new THREE.InstancedBufferAttribute(aT,1));
- world.add(gc)}
-// the canopy: a carpet of tree tops just below the highway, out to the horizon on both sides. The side trees rise
-// out of it with their trunks hidden, and it scrolls with them (same leaf cards and shader as the crowns).
-const canopyTex=ctex(256,256,(x,w,h)=>{x.fillStyle='#14361a';x.fillRect(0,0,w,h);
- for(let i=0;i<900;i++){const X=Math.random()*w,Y=Math.random()*h,r=rnd(4,13),g=Math.random();
-  for(const dx of [-w,0,w])for(const dy of [-h,0,h]){x.fillStyle=`rgba(${30+g*50|0},${70+g*70|0},${28+g*30|0},${rnd(.5,.9)})`;x.beginPath();x.ellipse(X+dx,Y+dy,r,r*.6,Math.random()*3,0,7);x.fill()}}},[6,24]);
-const CAN_Y=-.75; // top of the canopy, just under the branch
-const canopyUnder=[-1,1].map(sd=>{const g=new THREE.PlaneGeometry(64,140,1,1);g.rotateX(-Math.PI/2);
- const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({map:canopyTex,color:col('#9ac080')}));m.position.set(sd*(3.6+32),CAN_Y-1.1,-60);m.receiveShadow=true;world.add(m);return m});
-let canopy=null;
-{const cards=[];
- for(const sd of [-1,1])for(let z=-124;z<9;z+=rnd(4.2,5.6))for(let x=4.6;x<58;x+=rnd(4.6,6.2)+x*.09){
-  const far=x>24,cx=sd*(x+rnd(-.8,.8)),cz=z+rnd(-1.2,1.2),cy=CAN_Y-rnd(.1,.9)+(far?rnd(-.6,.9):0),R=far?rnd(3.6,4.8):rnd(2.6,3.4),n=far?5:9;
-  for(let k=0;k<n;k++){const u=rnd(0,6.283),v=Math.acos(rnd(-.2,1)),r=Math.pow(Math.random(),.5),nx=Math.sin(v)*Math.cos(u),ny=Math.cos(v),nz=Math.sin(v)*Math.sin(u);
-   let px=cx+nx*r*R;if(Math.abs(px)<4.4)px=sd*4.4; // keep leaves off the highway
-   cards.push({x:px,y:cy+ny*r*R*.45,z:nz*r*R,z0:cz,nx,ny,nz,sc:rnd(2.4,3.6)*(far?1.3:1)})}}
- for(let i=cards.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[cards[i],cards[j]]=[cards[j],cards[i]]} // shuffled, so Low can draw a prefix
- const n=cards.length,cg=crownMat.geo.clone(),aN=new Float32Array(n*3),aC=new Float32Array(n),aT=new Float32Array(n);
- canopy=new THREE.InstancedMesh(cg,crownMat(crownU),n);canopy.frustumCulled=false;
- const dm=new THREE.Object3D(),c=new THREE.Color(),tints=['#7fb45a','#6aa04c','#8cc066','#5e9444','#a0c870','#78aa52','#4f8a3c'];
- cards.forEach((q,k)=>{dm.position.set(q.x,q.y,q.z);dm.rotation.set(rnd(-.5,.5),rnd(0,6.283),rnd(-.5,.5));dm.scale.setScalar(q.sc);dm.updateMatrix();canopy.setMatrixAt(k,dm.matrix);
-  aN[k*3]=q.nx*.6;aN[k*3+1]=q.ny*.6+.55;aN[k*3+2]=q.nz*.6;aC[k]=Math.random()*4|0;aT[k]=q.z0;
-  c.copy(col(tints[Math.random()*tints.length|0])).multiplyScalar(.62+.4*Math.max(0,q.ny)+rnd(0,.1));canopy.setColorAt(k,c)});
- cg.setAttribute('aN',new THREE.InstancedBufferAttribute(aN,3));cg.setAttribute('aCell',new THREE.InstancedBufferAttribute(aC,1));cg.setAttribute('aTreeZ',new THREE.InstancedBufferAttribute(aT,1));
- world.add(canopy);qualityHooks.push(hi=>canopy.count=hi?n:Math.round(n*.4))}
-// layered mist between the tree rows
-const mists=[];for(let i=0;i<4;i++){const m=new THREE.Mesh(new THREE.PlaneGeometry(240,30),new THREE.MeshBasicMaterial({map:mistTex.clone(),transparent:true,depthWrite:false,fog:false,toneMapped:false}));m.material.map.needsUpdate=true;m.position.set(0,-5-i,-20-i*22);scene.add(m);mists.push(m);noDepth.push(m)}
-qualityHooks.push(hi=>mists.forEach((m,i)=>{m.userData.on=hi||i%2===0;m.visible=m.userData.on}));
-// distant canopy wall and forest floor
-{const P=[];for(let i=0;i<70;i++){const a=rnd(-1.3,1.3),r=rnd(120,170);const ic=new THREE.IcosahedronGeometry(rnd(10,22),1);P.push([ic,M(Math.sin(a)*r,rnd(-6,8),-Math.cos(a)*r),'#1f4a2a','#2f5f34',20,.3])}
- const wall=new THREE.Mesh(merge(P),trunkMat);scene.add(wall)}
-const floor=new THREE.Mesh(new THREE.PlaneGeometry(600,600),new THREE.MeshStandardMaterial({color:col('#14301c'),roughness:1}));floor.rotation.x=-Math.PI/2;floor.position.y=-14;scene.add(floor);
-// lianas framing
-const lianaMat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.9});
-const lianas=[];
-for(let i=0;i<14;i++){
- const s=i%2?1:-1,x=s*rnd(4.2,9);let z=rnd(-34,2);if(Math.abs(z-SB.z)<2.6)z+=z<SB.z?-2.6:2.6;const pts=[];const top=rnd(14,18),bot=rnd(-2,4),sag=rnd(-1.5,1.5);
- for(let k=0;k<=8;k++){const t=k/8;pts.push(new THREE.Vector3(x+Math.sin(t*3+i)*.6+sag*t,top-(top-bot)*t,z+Math.cos(t*2+i)*.8))}
- const P=[[new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),40,rnd(.05,.1),5),M(),'#5b4a2e','#3e5a26',8]];
- for(let k=1;k<8;k+=1){const p=pts[k];const ls=new THREE.Shape();ls.absellipse(0,.18,.1,.2,0,6.29);P.push([EX(ls,.01),M(p.x+.08,p.y,p.z,rnd(-1,1),rnd(0,6),rnd(-1,1)),'#4f9a34','#2f7a24',.4])}
- const m=new THREE.Mesh(merge(P),lianaMat);world.add(m);lianas.push(m);
-}
-// sloth branch
-const branchMat=barkMat({color:col('#9a8264')});
-const branch=new THREE.Mesh(new THREE.CylinderGeometry(.34,.42,GATE_X*2,14),branchMat);branch.rotation.z=Math.PI/2;branch.position.copy(SB);branch.receiveShadow=true;branch.castShadow=true;world.add(branch);
-{const P=[];for(let i=0;i<9;i++){const x=(i-4)*1.9+rnd(-.3,.3);if(Math.abs(x)<1.8||Math.abs(x)>BRANCH_HALF-.8)continue;for(let l=0;l<5;l++){const a=l/5*Math.PI*2;P.push([EX(palm(9,1,.25),.03),M(x+Math.cos(a)*.6,.7+rnd(0,.3),Math.sin(a)*.6,-Math.PI/2+.5,a,0,1,'YXZ'),'#b5d090','#5a8f3a',1,.2])}P.push([new THREE.CylinderGeometry(.05,.07,.8,5),M(x,.35,0),'#6a5a3a'])}
- for(let i=0;i<16;i++){const x=rnd(-BRANCH_HALF+.5,BRANCH_HALF-.5);if(Math.abs(x)<1.5)continue;P.push([new THREE.SphereGeometry(rnd(.25,.5),7,5),M(x,.28,rnd(-.2,.2),0,0,0,[1.6,.5,1]),'#5f8a30','#3f6a26',.5,.3])}
- for(let i=0;i<7;i++){const x=rnd(-BRANCH_HALF+.6,BRANCH_HALF-.6);if(Math.abs(x)<1.9)continue;bromeliad(P,x,.3,rnd(-.12,.12),rnd(.7,1.1),i%2===0)}
- for(let i=0;i<9;i++){const x=rnd(-BRANCH_HALF+.6,BRANCH_HALF-.6);if(Math.abs(x)<1.7)continue;const pc=[['#ff8ad0','#ffe0f4'],['#ffffff','#f0d8ff'],['#c070ff','#f0d0ff']][i%3];for(let k=0;k<3;k++)orchid(P,x+rnd(-.2,.2),.42+k*.16,.3+rnd(-.05,.1),rnd(.8,1.2),pc[0],pc[1],rnd(-.4,.2),rnd(-.5,.5))}
- for(let i=0;i<5;i++){const x=rnd(-BRANCH_HALF+.8,BRANCH_HALF-.8);if(Math.abs(x)<2||(NAME&&Math.abs(x+5)<2.3))continue;fern(P,x,-.25,.1,1.3)}
- const deco=new THREE.Mesh(merge(P),trunkMat);deco.position.copy(SB);deco.castShadow=true;world.add(deco)}
-// hanging moss: thin alpha strips that sway
-/* their name on a wooden sign, hanging from Sloffi's branch on two ropes */
+ const m=new THREE.Mesh(merge(P),kitMat);m.receiveShadow=true;world.add(m)}
+// lamps hanging over the counters
+const lampGlows=[];
+{const P=[];for(const s of [-1,1])for(let z=-72;z<4;z+=12){if(Math.abs(z-SB.z)<4)continue;const x=s*6.5;
+  P.push([new THREE.CylinderGeometry(.03,.03,ROOM_Y-10.6,4),M(x,(ROOM_Y+10.6)/2,z),'#2a2a2e']);
+  P.push([new THREE.CylinderGeometry(.18,.9,.8,18,1,true),M(x,10.2,z),'#2f6f73','#245a5c',1]);
+  P.push([new THREE.SphereGeometry(.22,10,8),M(x,9.85,z),'#fff6d8']);
+  const gl=new THREE.Sprite(new THREE.SpriteMaterial({toneMapped:false,map:glowTex,color:col('#ffd890'),transparent:true,opacity:.55,blending:THREE.AdditiveBlending,depthWrite:false}));gl.scale.set(2.4,2.4,1);gl.position.set(x,9.8,z);world.add(gl);lampGlows.push(gl);noDepth.push(gl)}
+ const m=new THREE.Mesh(merge(P),new THREE.MeshStandardMaterial({vertexColors:true,roughness:.5,side:THREE.DoubleSide}));world.add(m)}
+// the pass: a steel catwalk over the belt, between two pillars, with heat lamps on a rod above Chef Toni
+const heatGlows=[];
+{const P=[],z=SB.z;
+ for(const s of [-1,1]){P.push([new THREE.BoxGeometry(1.2,LAMP_Y-FLOOR_Y+.5,1.4),M(s*GATE_X,(LAMP_Y+FLOOR_Y)/2+.25,z),'#d4d9de','#a8afb6',5]);
+  for(const zz of [-.6,.6])P.push([new THREE.BoxGeometry(.06,1.05,.06),M(s*(GATE_X-.7),DECK_Y+.55,z+zz),'#c8ced4'])}
+ P.push([new THREE.BoxGeometry(GATE_X*2,.1,1.3),M(0,DECK_Y-.05,z),'#b8bec4']); // deck
+ for(const zz of [-.64,.64])P.push([new THREE.BoxGeometry(GATE_X*2,.18,.06),M(0,DECK_Y-.1,z+zz),'#9aa2aa']); // stringers
+ P.push([new THREE.CylinderGeometry(.035,.035,GATE_X*2,6),M(0,DECK_Y+1.05,z-.64,0,0,Math.PI/2),'#d8dde2']); // a handrail at the back only, so nothing crosses Chef Toni from the front
+ for(let x=-GATE_X+1.5;x<GATE_X-1;x+=1.6)for(const zz of [-.64])P.push([new THREE.CylinderGeometry(.025,.025,1.05,5),M(x,DECK_Y+.52,z+zz),'#c8ced4']);
+ P.push([new THREE.BoxGeometry(GATE_X*2,.14,.14),M(0,LAMP_Y,z),'#9aa2aa']); // lamp rod
+ for(const x of [-6,-2.6,2.6,6]){P.push([new THREE.CylinderGeometry(.02,.02,.5,4),M(x,LAMP_Y-.25,z),'#2a2a2e']);P.push([new THREE.CylinderGeometry(.1,.42,.45,16,1,true),M(x,LAMP_Y-.65,z),'#c8342a']);P.push([new THREE.SphereGeometry(.16,10,8),M(x,LAMP_Y-.85,z),'#ffcf80']);
+  const gl=new THREE.Sprite(new THREE.SpriteMaterial({toneMapped:false,map:glowTex,color:col('#ff9a4a'),transparent:true,opacity:.6,blending:THREE.AdditiveBlending,depthWrite:false}));gl.scale.set(1.8,1.8,1);gl.position.set(x,LAMP_Y-.9,z);world.add(gl);heatGlows.push(gl);noDepth.push(gl)}
+ const g=new THREE.Mesh(merge(P),new THREE.MeshStandardMaterial({vertexColors:true,metalness:.4,roughness:.35,side:THREE.DoubleSide}));g.castShadow=true;g.receiveShadow=true;world.add(g)}
+/* their name on a wooden sign, hanging from the lamp rod on two ropes */
 const SIGN_X=-5;let nameSign=null,nameSignDraw=null;
 if(NAME){const W=512,H=176,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
  const draw=()=>{x.clearRect(0,0,W,H);x.textAlign='left';const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#a87a4a');g.addColorStop(1,'#7a5230');x.fillStyle=g;x.beginPath();x.roundRect(4,4,W-8,H-8,26);x.fill();
   for(let i=0;i<40;i++){x.strokeStyle=`rgba(${60+Math.random()*30|0},${36+Math.random()*20|0},18,${rnd(.15,.35)})`;x.lineWidth=rnd(1,3);x.beginPath();const y=rnd(10,H-10);x.moveTo(10,y);x.bezierCurveTo(W*.3,y+rnd(-6,6),W*.7,y+rnd(-6,6),W-10,y+rnd(-4,4));x.stroke()}
   x.strokeStyle='#4a2f18';x.lineWidth=8;x.beginPath();x.roundRect(8,8,W-16,H-16,22);x.stroke();
   for(const px of [40,W-40]){x.fillStyle='#3a2414';x.beginPath();x.arc(px,34,9,0,7);x.fill()}
-  const nl=LANG==='nl',txt=nl?'Het bladerdak van '+NAME:NAME+(/s$/i.test(NAME)?"' Canopy":"'s Canopy");const setF=f=>x.font=`400 ${f}px "Lilita One", system-ui, "PingFang SC", "Hiragino Sans", "Noto Sans CJK SC", "Noto Sans", "Segoe UI", sans-serif`;const fitF=(t,f,min)=>{setF(f);while(x.measureText(t).width>W-70&&f>min){f-=2;setF(f)}return f};x.textAlign='center';x.textBaseline='middle';const ink=(t,y)=>{x.fillStyle='rgba(40,24,10,.55)';x.fillText(t,W/2+2,y+4);x.fillStyle='#f6edd6';x.fillText(t,W/2,y)};let fs=fitF(txt,78,46);if(x.measureText(txt).width<=W-70){ink(txt,H/2+8)}else{const l1=nl?'Het bladerdak':NAME+(/s$/i.test(NAME)?"'":"'s"),l2=nl?'van '+NAME:'Canopy';fs=Math.min(fitF(l1,62,24),fitF(l2,62,24));setF(fs);ink(l1,H/2-fs*.42+6);ink(l2,H/2+fs*.58+6)} /* long names: two lines */tex.needsUpdate=true};
+  const nl=LANG==='nl',txt=nl?'De keuken van '+NAME:NAME+(/s$/i.test(NAME)?"' Kitchen":"'s Kitchen");const setF=f=>x.font=`400 ${f}px "Lilita One", system-ui, "PingFang SC", "Hiragino Sans", "Noto Sans CJK SC", "Noto Sans", "Segoe UI", sans-serif`;const fitF=(t,f,min)=>{setF(f);while(x.measureText(t).width>W-70&&f>min){f-=2;setF(f)}return f};x.textAlign='center';x.textBaseline='middle';const ink=(t,y)=>{x.fillStyle='rgba(40,24,10,.55)';x.fillText(t,W/2+2,y+4);x.fillStyle='#f6edd6';x.fillText(t,W/2,y)};let fs=fitF(txt,78,46);if(x.measureText(txt).width<=W-70){ink(txt,H/2+8)}else{const l1=nl?'De keuken':NAME+(/s$/i.test(NAME)?"'":"'s"),l2=nl?'van '+NAME:'Kitchen';fs=Math.min(fitF(l1,62,24),fitF(l2,62,24));setF(fs);ink(l1,H/2-fs*.42+6);ink(l2,H/2+fs*.58+6)} /* long names: two lines */tex.needsUpdate=true};
  const tex=new THREE.CanvasTexture(c);tex.encoding=THREE.sRGBEncoding;tex.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
- const g=new THREE.Group();g.position.set(SIGN_X,SB.y-.15,SB.z+.05);g.scale.setScalar(1.35);world.add(g);
+ const g=new THREE.Group();g.position.set(SIGN_X,LAMP_Y-.05,SB.z+.05);g.scale.setScalar(1.35);world.add(g);
  const board=new THREE.Mesh(new THREE.BoxGeometry(2.7,.93,.08),[0,1,2,3].map(()=>new THREE.MeshStandardMaterial({color:col('#6a4628'),roughness:.9})).concat([new THREE.MeshStandardMaterial({map:tex,roughness:.85,transparent:true}),new THREE.MeshStandardMaterial({color:col('#6a4628'),roughness:.9})]));
  board.position.y=-1.15;board.castShadow=true;g.add(board);
  for(const sx of [-1.08,1.08]){const rope=new THREE.Mesh(new THREE.CylinderGeometry(.02,.02,.82,5),new THREE.MeshStandardMaterial({color:col('#c8b08a'),roughness:1}));rope.position.set(sx,-.4,0);g.add(rope)}
  draw();if(document.fonts)document.fonts.ready.then(draw); // redraw once the game's font has loaded
  nameSign=g;nameSignDraw=draw}
-const mossMat=new THREE.MeshLambertMaterial({map:mossTex,alphaTest:.3,side:THREE.DoubleSide,color:col('#b8c8a0')});
-mossMat.onBeforeCompile=sh=>{Object.assign(sh.uniforms,windU);sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nuniform float uTime;').replace('#include <begin_vertex>','#include <begin_vertex>\ntransformed.x+=sin(uTime*1.4+position.x*1.7+position.z)*.1*(1.-uv.y);transformed.z+=cos(uTime*1.1+position.x*2.3)*.07*(1.-uv.y);')};
-function mossStrips(list){const pos=[],uv=[],nor=[];for(const [x,y,z,w,l,ry] of list){const g=new THREE.PlaneGeometry(w,l,1,4);g.translate(0,-l/2,0);g.rotateY(ry);g.translate(x,y,z);const n=g.toNonIndexed();pos.push(...n.attributes.position.array);uv.push(...n.attributes.uv.array);nor.push(...n.attributes.normal.array)}
- const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));return new THREE.Mesh(g,mossMat)}
-{const L=[];for(let i=0;i<30;i++){const x=rnd(-BRANCH_HALF+.3,BRANCH_HALF-.3);if(Math.abs(x)<1.7||(NAME&&Math.abs(x-SIGN_X)<2.2))continue;L.push([x,-.2,rnd(-.2,.2),rnd(.35,.7),rnd(1,2.8),rnd(-.5,.5)])}const m=mossStrips(L);m.position.copy(SB);world.add(m)}
-// rail dressing that scrolls with the bark: orchids, bromeliads, moss cushions and moss beards (two copies leapfrog)
-const railDeco=[];{const P=[],L=[];for(let z=-78;z<0;z+=rnd(2.2,4.4))for(const s of [-1,1]){if(Math.random()<.35)continue;const x=s*3.05,k=Math.random();
-  if(k<.3){const pc=[['#ff8ad0','#ffe0f4'],['#ffffff','#ffe9a8'],['#ffb03a','#fff0c0']][Math.random()*3|0];for(let j=0;j<3;j++)orchid(P,x+rnd(-.1,.1),.36+j*.13,z+rnd(-.2,.2),rnd(.7,1),pc[0],pc[1],-1.1,rnd(-.6,.6))}
-  else if(k<.55)bromeliad(P,x,.3,z,rnd(.45,.7),Math.random()<.5);
-  else if(k<.8)P.push([new THREE.SphereGeometry(rnd(.2,.36),7,5),M(x,.26,z,0,0,0,[1,.45,1.5]),'#6a9a34','#3f6a26',.4,.3]);
-  else L.push([x+s*.2,.1,z,rnd(.3,.5),rnd(.6,1.4),Math.PI/2+rnd(-.3,.3)])}
- const g=merge(P);for(let i=0;i<1;i++){const grp=new THREE.Group();grp.add(new THREE.Mesh(g,trunkMat));const ms=mossStrips(L);grp.add(ms);world.add(grp);railDeco.push(grp)}}
-// light shafts
+// light shafts through the window
 const shafts=[];for(let i=0;i<6;i++){const m=new THREE.Mesh(new THREE.PlaneGeometry(rnd(2.5,5),36),new THREE.ShaderMaterial({transparent:true,blending:THREE.AdditiveBlending,depthWrite:false,fog:false,side:THREE.DoubleSide,
-  uniforms:{colr:{value:new THREE.Color()},time:windU.uTime,seed:{value:i*7.3},op:{value:.06}},vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  uniforms:{colr:{value:new THREE.Color()},time:windU.uTime,seed:{value:i*7.3},op:{value:.05}},vertexShader:'varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
   fragmentShader:`uniform vec3 colr;uniform float time,seed,op;varying vec2 vUv;float h1(float p){return fract(sin(p*127.1)*43758.5453);}float n1(float p){float i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(h1(i),h1(i+1.),f);}
 void main(){float x=vUv.x,streak=n1(x*7.+seed+time*.07)*.6+n1(x*19.-seed-time*.11)*.4,dust=n1(vUv.y*9.-time*.25+x*5.+seed);
  float a=smoothstep(1.,.62,vUv.y)*smoothstep(0.,.6,vUv.y)*pow(1.-abs(x*2.-1.),1.6)*(.35+streak*1.1)*(.8+dust*.35);gl_FragColor=vec4(colr,a*op);}`}));
- const s=i%2?1:-1;m.position.set(s*rnd(3,12),9,-8-i*7);m.rotation.z=s*-.32;world.add(m);shafts.push(m);noDepth.push(m)}
-// eagle
-const eagle=new THREE.Group();{const s=new THREE.Shape();s.moveTo(0,.6);s.lineTo(.25,.2);s.lineTo(2.6,.5);s.lineTo(2.2,.15);s.lineTo(2.5,0);s.lineTo(1.9,-.05);s.lineTo(.4,-.2);s.lineTo(.3,-.9);s.lineTo(0,-.7);s.lineTo(-.3,-.9);s.lineTo(-.4,-.2);s.lineTo(-1.9,-.05);s.lineTo(-2.5,0);s.lineTo(-2.2,.15);s.lineTo(-2.6,.5);s.lineTo(-.25,.2);s.lineTo(0,.6);
- const m=new THREE.Mesh(new THREE.ShapeGeometry(s),new THREE.MeshBasicMaterial({color:0x140c10,side:THREE.DoubleSide,fog:false}));m.rotation.x=-Math.PI/2;eagle.add(m);eagle.scale.setScalar(2.2);scene.add(eagle);eagle.visible=false}
+ m.position.set(rnd(-7,7),7,ROOM_Z+8+i*4);m.rotation.set(-.9,0,rnd(-.3,.3));world.add(m);shafts.push(m);noDepth.push(m)}
 
-/* ================= SLOTH ================= */
-const sloth={shells:[],eyes:[],rL:0,rR:0,dip:0,turn:0,turnT:0,blink:0,blinkT:3};
-/* Shell fur. Each furry part is drawn up to 24 times (10 on Low). Every copy is pushed a little further out, and the
-   hair is combed downward along the body (Sloffi hangs, so gravity pulls the coat down) instead of standing straight out.
-   A strand map decides which fragments survive on each shell: strands come in clumps and thin toward the tip. */
-const SHELLS=24;
-const furU={uShN:{value:SHELLS},uFurL:{value:.34},uTime:{value:0},uMoss:{value:0},uStrand:{value:null},uAlgae:{value:col('#b89a4a')}};
-// strand map: r = strand height, g = algae strand (a few), b = shade. Strands grow in clumps, like coarse sloth hair.
-furU.uStrand.value=(()=>{const W=256,c=document.createElement('canvas');c.width=c.height=W;const x=c.getContext('2d'),im=x.createImageData(W,W),d=im.data;
- const dot=(cx,cy,r,h,alg,sh)=>{for(let yy=-4;yy<=4;yy++)for(let xx=-4;xx<=4;xx++){const px=Math.floor(cx+xx),py=Math.floor(cy+yy),dd=Math.hypot(px+.5-cx,py+.5-cy);if(dd>r)continue;const v=h*(1-.8*dd/r)*255,i=((((py%W)+W)%W)*W+((px%W)+W)%W)*4;if(v>d[i]){d[i]=v;d[i+1]=alg;d[i+2]=sh}}};
- for(let k=0;k<900;k++){const cx=Math.random()*W,cy=Math.random()*W,ch=rnd(.55,1),alg=Math.random()<.08?255:0,sh=Math.random()*255|0;
-  for(let j=0;j<5;j++){const a=Math.random()*6.283,r=Math.random()*3.2;dot(cx+Math.cos(a)*r,cy+Math.sin(a)*r,rnd(1.1,2.1),ch*rnd(.75,1),alg,(sh+rnd(-30,30))|0)}}
- for(let k=0;k<1400;k++)dot(Math.random()*W,Math.random()*W,rnd(1,1.7),rnd(.2,.55),0,Math.random()*255|0); // short underfur
- for(let i=3;i<d.length;i+=4)d[i]=255;x.putImageData(im,0,0);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;return t})();
-// parts: [geometry, matrix, u repeat, v repeat, length (number or fn(normal,pos)), optional uv fn(local pos)]
-function furGeo(parts){const pos=[],nor=[],uv=[],len=[],v=new THREE.Vector3(),lv=new THREE.Vector3(),n=new THREE.Vector3(),nm=new THREE.Matrix3();
- for(const [g0,m,us,vs,lf,uvf] of parts){const g=g0.index?g0.toNonIndexed():g0,P=g.attributes.position,N=g.attributes.normal,U=g.attributes.uv;nm.getNormalMatrix(m);
-  for(let i=0;i<P.count;i++){lv.fromBufferAttribute(P,i);v.copy(lv).applyMatrix4(m);n.fromBufferAttribute(N,i).applyMatrix3(nm).normalize();pos.push(v.x,v.y,v.z);nor.push(n.x,n.y,n.z);
-   if(uvf){const q=uvf(lv);uv.push(q[0],q[1])}else uv.push(U.getX(i)*us,U.getY(i)*vs);len.push(typeof lf==='function'?lf(n,v):lf)}}
- const G2=new THREE.BufferGeometry();G2.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));G2.setAttribute('normal',new THREE.Float32BufferAttribute(nor,3));G2.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));G2.setAttribute('aLen',new THREE.Float32BufferAttribute(len,1));
- G2.setAttribute('aShell',new THREE.InstancedBufferAttribute(new Float32Array([...Array(SHELLS).keys()]),1));return G2}
-// a tube whose radius changes along its length (limbs), with uvs running along the tube
+/* ================= CHEF ================= */
+/* Chef Toni stands on the catwalk above the belt: a round, cheerful cook in a double-breasted jacket, a tall toque and
+   chequered trousers, with a big moustache and a spatula. Built from simple shapes so it costs almost nothing to draw. */
+// a tube whose radius changes along its length (arms, moustache), with uvs running along the tube
 function taperTube(pts,segs,radial,rf){const cv=new THREE.CatmullRomCurve3(pts),fr=cv.computeFrenetFrames(segs,false),P=[],N=[],U=[],I=[],p=new THREE.Vector3(),nn=new THREE.Vector3();
  for(let i=0;i<=segs;i++){const t=i/segs,c=cv.getPointAt(t),r=rf(t);for(let j=0;j<=radial;j++){const a=j/radial*Math.PI*2;nn.copy(fr.normals[i]).multiplyScalar(Math.cos(a)).addScaledVector(fr.binormals[i],Math.sin(a)).normalize();p.copy(c).addScaledVector(nn,r);P.push(p.x,p.y,p.z);N.push(nn.x,nn.y,nn.z);U.push(j/radial,t)}}
  for(let i=0;i<segs;i++)for(let j=0;j<radial;j++){const a=i*(radial+1)+j,b=a+radial+1;I.push(a,a+1,b,b,a+1,b+1)}
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));g.setIndex(I);return g}
-// a long hooked claw: a tapering arc, dark at the base and pale at the tip
-// a short, stubby claw like the plush's: a thick cream arc with a rounded tip
-function clawGeo(R,a0,a1,r0){const pts=[];for(let k=0;k<=8;k++){const a=a0+(a1-a0)*k/8;pts.push(new THREE.Vector3(0,Math.sin(a)*R,Math.cos(a)*R))}
- const tube=taperTube(pts,10,10,t=>r0*(1-.35*t)),e=pts[8];
- return merge([[tube,M(),'#e9dcc2'],[new THREE.SphereGeometry(r0*.65,10,8),M(e.x,e.y,e.z),'#f4ecdc']])}
-// the face: cream, with soft grey masks swept back from the eyes and a grey muzzle (from the plush), and a faint smile line
-const faceTex=ctex(512,512,(x,w,h)=>{
- const g=x.createRadialGradient(256,262,120,256,262,262);g.addColorStop(0,'#f0e4cc');g.addColorStop(.72,'#e8d6b6');g.addColorStop(1,'#cf9f5e');x.fillStyle=g;x.fillRect(0,0,w,h);
- for(let i=0;i<2600;i++){const X=Math.random()*w,Y=Math.random()*h,L=rnd(4,10);x.strokeStyle=Math.random()<.5?'rgba(160,130,90,.18)':'rgba(255,248,232,.25)';x.lineWidth=rnd(.8,1.6);x.beginPath();x.moveTo(X,Y);x.lineTo(X+rnd(-1.5,1.5),Y+L);x.stroke()}
- x.filter='blur(9px)';
- for(const s of [-1,1]){x.save();x.translate(256+s*94,230);x.rotate(s*.32);x.fillStyle='rgba(98,90,88,1)';x.beginPath();x.ellipse(s*14,4,80,40,0,0,7);x.fill();x.fillStyle='rgba(84,76,74,.8)';x.beginPath();x.ellipse(s*6,2,50,26,0,0,7);x.fill();x.restore();
-  x.save();x.translate(256+s*168,252);x.rotate(s*.55);x.fillStyle='rgba(110,98,92,.55)';x.beginPath();x.ellipse(0,0,52,20,0,0,7);x.fill();x.restore()}
- x.fillStyle='rgba(118,108,104,.95)';x.beginPath();x.ellipse(256,316,66,50,0,0,7);x.fill();
- x.filter='blur(5px)';x.fillStyle='rgba(92,84,82,.7)';x.beginPath();x.ellipse(256,300,36,24,0,0,7);x.fill();
- x.filter='blur(1.4px)';x.strokeStyle='rgba(52,44,42,.85)';x.lineWidth=5;x.lineCap='round';x.beginPath();x.moveTo(214,346);x.quadraticCurveTo(256,372,298,346);x.stroke();
- x.lineWidth=3.5;for(const s of [-1,1]){x.beginPath();x.moveTo(256+s*42,346);x.quadraticCurveTo(256+s*58,340,256+s*66,326);x.stroke()}
- x.filter='none'});
-function makeFurMat(map,lie,ss,ao,kk){const m=new THREE.MeshStandardMaterial({map,color:col('#fff4e6'),roughness:.95});
- m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,furU);sh.uniforms.uLie={value:lie};sh.uniforms.uSS={value:ss};sh.uniforms.uAO={value:ao};sh.uniforms.uKK={value:kk};
-  sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nattribute float aShell;attribute float aLen;uniform float uShN,uFurL,uTime,uLie;varying float vSh;varying vec3 vFurP;varying vec3 vComb;')
-   .replace('#include <begin_vertex>',`#include <begin_vertex>
-   float sh=aShell/max(uShN-1.,1.);vSh=sh;vFurP=position;float fl=uFurL*aLen;vec3 on=normalize(objectNormal);
-   vec3 gdir=vec3(sin(uTime*1.3+position.y*3.)*.12,-1.,cos(uTime*1.1+position.x*3.)*.08);
-   vec3 comb=gdir-dot(gdir,on)*on;comb=length(comb)>.05?normalize(comb):vec3(0.,-1.,0.);vComb=normalize(normalMatrix*comb);
-   transformed+=on*sh*fl*(1.-uLie*.62)+comb*sh*fl*uLie+vec3(0.,-1.,0.)*sh*sh*fl*.35; // out, then combed down along the body, then drooping`);
-  sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nuniform sampler2D uStrand;uniform float uMoss,uTime,uSS,uAO,uKK;uniform vec3 uAlgae;varying float vSh;varying vec3 vFurP;varying vec3 vComb;')
-   .replace('#include <map_fragment>',`#include <map_fragment>
-   vec4 st=texture2D(uStrand,vUv*uSS);
-   if(vSh>.01&&st.r<vSh*.92+.05)discard;
-   float fao=mix(uAO,1.1,pow(vSh,.6)); // dark roots, light tips: the coat shadows itself
-   diffuseColor.rgb*=fao*(.82+.36*st.b);
-   diffuseColor.rgb=mix(diffuseColor.rgb,uAlgae*fao,step(.5,st.g)*smoothstep(.15,.7,vSh)*.3);`)
-   .replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
-   #if NUM_DIR_LIGHTS>0
-   { // Kajiya-Kay hair highlight along the combed strand, plus light glowing through the tips at the silhouette
-    vec3 L=directionalLights[0].direction,Vv=normalize(vViewPosition),H=normalize(L+Vv),Tn=normalize(vComb);float th=dot(Tn,H);
-    float kk=pow(sqrt(max(0.,1.-th*th)),70.)*.16+pow(sqrt(max(0.,1.-th*th)),12.)*.05;
-    float rimT=pow(1.-clamp(dot(normal,Vv),0.,1.),3.)*vSh*max(0.,dot(-L,Vv)*.5+.5);
-    totalEmissiveRadiance+=directionalLights[0].color*(kk*fao*vSh*uKK+rimT*.28*diffuseColor.rgb);}
-   #endif
-   float mw=.5+.5*sin(vFurP.y*5.-uTime*7.);totalEmissiveRadiance+=vec3(.25,1.,.3)*uMoss*(.12+mw*mw*.95)*(.2+vSh); // Moss Power glow running along the fur`)};
- return m}
-(function buildSloth(){
- const root=new THREE.Group();root.position.copy(SB);root.scale.setScalar(1.3);world.add(root);sloth.root=root;
- const body=new THREE.Group();root.add(body);sloth.body=body;
- const furMat=makeFurMat(furTex,.62,1,.32,1),faceFur=makeFurMat(faceTex,.5,18,.68,.15);
- const eyeMat=new THREE.MeshPhysicalMaterial({color:col('#1a100a'),roughness:.05,metalness:0,clearcoat:1,clearcoatRoughness:.03,reflectivity:.9});
- const clawMat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.7});
- const noseMat=new THREE.MeshPhysicalMaterial({color:col('#231b19'),roughness:.55,clearcoat:.25,clearcoatRoughness:.45});
- const mouthMat=new THREE.MeshStandardMaterial({color:col('#3a3230'),roughness:.6});
- sloth.mats={furMat,faceFur,throatMat:faceFur};sloth.tuftMat=new THREE.MeshStandardMaterial();
- const V=(x,y,z)=>new THREE.Vector3(x,y,z),ss=THREE.MathUtils.smoothstep,idm=new THREE.Matrix4();
- const fur=(parts,parent,mat=furMat)=>{const m=new THREE.InstancedMesh(furGeo(parts),mat,SHELLS);for(let i=0;i<SHELLS;i++)m.setMatrixAt(i,idm);m.frustumCulled=false;m.castShadow=true;parent.add(m);sloth.shells.push(m);return m};
- // torso: pear-shaped, heavier low down, flatter across the back, with a shoulder hump the arms grow out of
+const chef={eyes:[],rL:0,rR:0,dip:0,turn:0,turnT:0,blink:0,blinkT:3};
+(function buildChef(){
+ const root=new THREE.Group();root.position.copy(SB);root.scale.setScalar(1.3);world.add(root);chef.root=root;
+ const body=new THREE.Group();root.add(body);chef.body=body;
+ const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+ const S=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:col(c),roughness:.7},o));
+ const jacketMat=S('#f7f5ef',{roughness:.8,emissive:col('#ff9a3a'),emissiveIntensity:0}),hatMat=S('#ffffff',{roughness:.9}),skinMat=S('#f3c3a1',{roughness:.6}),noseMat=S('#eda68a',{roughness:.55});
+ const cheekMat=S('#f2877a',{transparent:true,opacity:.55}),scarfMat=S('#e3412f'),btnMat=S('#2c2c30',{roughness:.35}),hairMat=S('#5a3a24',{roughness:.85}),shoeMat=S('#2a2a2e',{roughness:.45});
+ const trouserMat=new THREE.MeshStandardMaterial({map:checkTex,roughness:.85}),steel=S('#d0d6dc',{metalness:.6,roughness:.28}),handleMat=S('#3a2a1e');
+ const eyeMat=new THREE.MeshPhysicalMaterial({color:col('#1a100a'),roughness:.05,clearcoat:1,clearcoatRoughness:.03});
+ chef.mats={jacketMat,hatMat,btnMat,scarfMat};
+ const add=(g,mat,p,parent,sc,rot)=>{const m=new THREE.Mesh(g,mat);m.position.copy(p);if(sc)m.scale.set(...sc);if(rot)m.rotation.set(...rot);parent.add(m);return m};
+ // torso: round and well fed, widest at the belly
+ const TY=-1.72,ty=.78,shape=uy=>1+.14*Math.max(0,-uy)-.2*Math.max(0,uy-.35);
  {const g=new THREE.SphereGeometry(1,40,28),P=g.attributes.position;
-  for(let i=0;i<P.count;i++){let x=P.getX(i),y=P.getY(i),z=P.getZ(i);const w=1+.17*(-y);x*=.8*w*(1+.3*ss(y,.1,.75));z*=.72*w*(z<0?.9:1);y*=y>0?1.05:1.2;P.setXYZ(i,x,y,z)}
-  g.computeVertexNormals();fur([[g,M(0,-2.36,-.04),5,3.6,(n,p)=>.95+.25*ss(-p.y,2.6,3.3)]],body)}
+  for(let i=0;i<P.count;i++){const x=P.getX(i),y=P.getY(i),z=P.getZ(i),w=shape(y);P.setXYZ(i,x*.74*w,y*ty,z*.6*w*(z>0?1.08:.9))}
+  g.computeVertexNormals();add(g,jacketMat,V(0,TY,0),body)}
+ // two rows of buttons, sitting on the jacket's surface
+ const fz=(x,y)=>{const uy=(y-TY)/ty,w=shape(uy),q=1-(x/(.74*w))**2-uy*uy;return .6*w*1.08*Math.sqrt(Math.max(0,q))};
+ for(const bx of [-.17,.17])for(const by of [-1.28,-1.6,-1.92])add(new THREE.SphereGeometry(.045,10,8),btnMat,V(bx,by,fz(bx,by)),body,[1,1,.5]);
+ // red neckerchief with a knot in front
+ add(new THREE.TorusGeometry(.25,.09,10,24),scarfMat,V(0,-.95,0),body,null,[Math.PI/2,0,0]);
+ add(new THREE.ConeGeometry(.11,.26,8),scarfMat,V(0,-1.1,.27),body,[1,1,.5],[Math.PI,0,0]);
+ // head
+ const head=new THREE.Group();head.position.set(0,-.55,.02);body.add(head);chef.head=head;
+ add(new THREE.SphereGeometry(.42,32,24),skinMat,V(0,0,0),head,[1,.96,.95]);
  for(const s of [-1,1]){
-  // long arms (much longer than the legs, as in a real sloth) that pivot at the shoulder so Sloffi can reach for a snack
-  const sh=V(s*.56,-1.66,0),arm=new THREE.Group();arm.position.copy(sh);body.add(arm);sloth[s<0?'armL':'armR']=arm;
-  const hand=V(s*.8,-.32,.3).sub(sh),el=V(s*1.0,-.98,.24).sub(sh);
-  const ag=taperTube([V(0,-.12,0),el,hand],34,14,t=>t<.45?.27-.08*t/.45:.19-.07*(t-.45)/.55);
-  const paw=new THREE.SphereGeometry(.15,14,10);
-  fur([[ag,idm,2,4,t=>.85],[paw,M(hand.x,hand.y+.04,hand.z,0,0,0,[1,1.25,.85]),1.4,1,.45]],arm);
-  // two long hooked claws over the branch (three on the feet): Sloffi is a two-toed sloth
-  for(const o of [-.065,.065]){const c=new THREE.Mesh(clawGeo(.37,-.88,-.12,.046),clawMat);c.position.set(s*.8+o-sh.x,-sh.y,-sh.z);arm.add(c)}
-  // short legs hanging below, with three curled toe claws
-  const leg=new THREE.Group();leg.position.set(s*.44,-3.25,.12);body.add(leg);
-  const ft=V(s*.16,-.6,.38);const lg=taperTube([V(0,.12,-.05),V(s*.1,-.3,.2),ft],20,12,t=>.27-.1*t);
-  fur([[lg,idm,2,2.5,.8],[new THREE.SphereGeometry(.15,12,10),M(ft.x,ft.y,ft.z+.03,0,0,0,[1,.85,1.2]),1.4,1,.4]],leg);
-  for(const o of [-.07,0,.07]){const R=.1,c=new THREE.Mesh(clawGeo(R,1.5708,.25,.036),clawMat);c.position.set(ft.x+o,ft.y-R+.03,ft.z+.13);c.rotation.y=o*2.2;leg.add(c)} // three short toe claws poking out of the fur
-  sloth[s<0?'legL':'legR']=leg;
+  add(new THREE.SphereGeometry(.09,10,8),skinMat,V(s*.41,-.02,0),head,[.6,1,.8]); // ears
+  add(new THREE.SphereGeometry(.16,10,8),hairMat,V(s*.35,.07,-.14),head,[.7,1,1.1]); // hair peeking out under the toque
+  add(new THREE.SphereGeometry(.1,10,8),cheekMat,V(s*.24,-.1,.33),head,[1,.7,.4]); // rosy cheeks
+  const e=add(new THREE.SphereGeometry(.055,18,14),eyeMat,V(s*.145,.1,.37),head,[1,1.15,.7]);
+  const hl=add(new THREE.SphereGeometry(.014,8,6),new THREE.MeshBasicMaterial({color:0xffffff,toneMapped:false}),V(s*.145+.016,.12,.405),head);chef.eyes.push(e,hl);
+  add(new THREE.BoxGeometry(.15,.035,.04),hairMat,V(s*.15,.21,.37),head,null,[0,0,-s*.18]); // eyebrows
+  // a big curly moustache
+  add(taperTube([V(s*.02,-.1,.45),V(s*.13,-.14,.44),V(s*.25,-.09,.38),V(s*.3,.0,.32)],14,8,t=>.055*(1-t*.65)),hairMat,V(0,0,0),head);
  }
- // head: a round skull sunk between the shoulders, and a flat furred face disc in front of it
- const head=new THREE.Group();head.position.set(0,-1.7,.14);body.add(head);sloth.head=head;
- fur([[new THREE.SphereGeometry(.57,32,22),M(0,.47,-.06,0,0,0,[1,.93,.95]),4,2.4,(n)=>.42-.22*ss(n.z,.2,.7)]],head);
- const FX=.47,FY=.42;
- fur([[new THREE.SphereGeometry(.5,36,24),M(0,.44,.34,0,0,0,[.94,.84,.4]),1,1,(n)=>.09+.12*(1-ss(n.z,.55,.9)),p=>[p.x/.5*.5+.5,p.y/.5*.5+.5]]],head,faceFur);
- // small wet eyes set in the mask, a leathery nose and a mouth that chews
- for(const s of [-1,1]){const e=new THREE.Mesh(new THREE.SphereGeometry(.052,18,14),eyeMat);e.position.set(s*.19,.49,.535);e.scale.set(1,.9,.8);head.add(e);
-  const hl=new THREE.Mesh(new THREE.SphereGeometry(.011,8,6),new THREE.MeshBasicMaterial({color:0xffffff,toneMapped:false}));hl.position.set(s*.19+.015,.505,.573);hl.scale.setScalar(.8);head.add(hl);sloth.eyes.push(e,hl)}
- const nose=new THREE.Mesh(new THREE.SphereGeometry(.06,16,12),noseMat);nose.scale.set(1.35,.85,.75);nose.position.set(0,.385,.575);head.add(nose);
- for(const s of [-1,1]){const ns=new THREE.Mesh(new THREE.SphereGeometry(.011,8,6),new THREE.MeshBasicMaterial({color:0x050303}));ns.scale.set(1.4,.6,.5);ns.position.set(s*.028,.372,.615);head.add(ns)}
- const mouth=new THREE.Object3D();mouth.position.set(0,.305,.56);head.add(mouth);sloth.mouth=mouth;
- sloth.masks=[];
- // mane (maned sloth skin)
- const dm=new THREE.Object3D(),up=V(0,1,0);
- const mg=new THREE.ConeGeometry(.09,.55,5);mg.translate(0,.27,0);const mane=new THREE.InstancedMesh(mg,new THREE.MeshStandardMaterial({color:col('#2a1c12'),roughness:1}),120);
- for(let i=0;i<120;i++){const a=rnd(-Math.PI*.95,Math.PI*.95),r=rnd(.55,.75);const p=V(Math.sin(a)*r,-1.62+rnd(-.15,.25),Math.cos(a)*r*.75-.05);const dir=V(Math.sin(a)*.5,-1,Math.cos(a)*.3).normalize();dm.position.copy(p);dm.quaternion.setFromUnitVectors(up,dir);dm.scale.setScalar(rnd(.8,1.3));dm.updateMatrix();mane.setMatrixAt(i,dm.matrix)}
- mane.visible=false;body.add(mane);sloth.mane=mane;
+ add(new THREE.SphereGeometry(.1,14,10),noseMat,V(0,-.01,.42),head,[1.05,.9,1]);
+ chef.mouth=add(new THREE.SphereGeometry(.07,12,8),S('#6a2222'),V(0,-.22,.37),head,[1.3,.4,.5]);
+ // the toque: a pleated band and a puffed-up top
+ {const band=new THREE.CylinderGeometry(.4,.4,.24,24,1,true);add(band,hatMat,V(0,.3,-.02),head);
+  const pl=new THREE.CylinderGeometry(.43,.38,.46,24);add(pl,hatMat,V(0,.62,-.02),head);
+  for(let j=0;j<7;j++){const a=j/7*6.283;add(new THREE.SphereGeometry(.24,14,10),hatMat,V(Math.cos(a)*.24,.88,Math.sin(a)*.24-.02),head)}
+  add(new THREE.SphereGeometry(.3,16,12),hatMat,V(0,.95,-.02),head,[1,.8,1])}
+ // arms pivot at the shoulder so Chef Toni can reach toward the lane that was hit; the right hand holds a spatula
+ for(const s of [-1,1]){
+  const sh=V(s*.64,-1.12,0),arm=new THREE.Group();arm.position.copy(sh);body.add(arm);chef[s<0?'armL':'armR']=arm;
+  const wr=V(s*.12,-.86,.2);
+  add(taperTube([V(0,.02,0),V(s*.14,-.44,.06),wr],22,12,t=>.18-.05*t),jacketMat,V(0,0,0),arm);
+  add(new THREE.TorusGeometry(.12,.04,8,16),jacketMat,wr,arm,null,[Math.PI/2+.3,0,0]); // turned-back cuff
+  add(new THREE.SphereGeometry(.12,14,10),skinMat,V(wr.x,wr.y-.08,wr.z+.02),arm,[1,1.1,.9]);
+  if(s>0){add(new THREE.CylinderGeometry(.025,.03,.42,8),handleMat,V(wr.x,wr.y-.1,wr.z+.24),arm,null,[Math.PI/2+.25,0,0]);
+   add(new THREE.BoxGeometry(.22,.016,.26),steel,V(wr.x,wr.y-.18,wr.z+.56),arm,null,[.25,0,0])}
+ }
+ // legs in chequered trousers, standing on the catwalk
+ for(const s of [-1,1]){const leg=new THREE.Group();leg.position.set(s*.24,-2.35,0);body.add(leg);
+  add(new THREE.CylinderGeometry(.19,.16,.66,14),trouserMat,V(0,-.3,0),leg);
+  add(new THREE.SphereGeometry(.17,14,10),shoeMat,V(0,-.66,.09),leg,[1,.55,1.6]);
+  chef[s<0?'legL':'legR']=leg}
  root.traverse(o=>{if(o.isMesh)o.castShadow=true});
  // hitbox
- sloth.hit=new THREE.Mesh(new THREE.SphereGeometry(1.4,8,6),new THREE.MeshBasicMaterial({visible:false}));sloth.hit.position.set(0,-2,0);body.add(sloth.hit);
+ chef.hit=new THREE.Mesh(new THREE.SphereGeometry(1.2,8,6),new THREE.MeshBasicMaterial({visible:false}));chef.hit.position.set(0,-1.5,0);body.add(chef.hit);
 })();
-// full coat for menu close-ups; Sloffi is small on screen while playing, so fewer layers are enough there
-function setShells(){const n=camKey==='play'?(Q.hi?14:7):(Q.hi?SHELLS:10);if(furU.uShN.value!==n){furU.uShN.value=n;sloth.shells.forEach(m=>m.count=n)}}
-qualityHooks.push(()=>setShells());
 function applySkin(){
- const s=save.skin,m=sloth.mats;
- const furC={brown:'#fff4e6',gold:'#ffe070',maned:'#d8c0a0'}[s]||'#fff4e6';
- m.furMat.color.copy(col(furC));m.furMat.metalness=s==='gold'?.35:0;m.furMat.roughness=s==='gold'?.55:1;
- sloth.tuftMat.color.copy(col(s==='gold'?'#ffd870':'#ffffff'));sloth.tuftMat.metalness=s==='gold'?.3:0;
- m.faceFur.color.copy(col(s==='gold'?'#ffeaa8':s==='maned'?'#f0e2cc':'#fff8f0'));
- sloth.mane.visible=s==='maned';
+ const s=save.skin,m=chef.mats;
+ m.jacketMat.color.copy(col({gold:'#ffd35a',maned:'#2a2a30'}[s]||'#f7f5ef'));m.jacketMat.metalness=s==='gold'?.45:0;m.jacketMat.roughness=s==='gold'?.4:.8;
+ m.btnMat.color.copy(col(s==='maned'?'#f2d27a':s==='gold'?'#7a4a10':'#2c2c30'));
+ m.hatMat.color.copy(col(s==='gold'?'#fff1b8':'#ffffff'));m.scarfMat.color.copy(col(s==='maned'?'#ffd23f':'#e3412f'));
 }
 // moths
 const moths=[];
@@ -1533,7 +1383,7 @@ for(let i=0;i<BN;i++)burstP.geometry.attributes.position.array[i*3+1]=-999;
 function burst(x,y,z,colors,count=22,spd=1){const pa=burstP.geometry.attributes.position.array,ca=burstP.geometry.attributes.color.array,c=new THREE.Color();
  for(let k=0;k<count;k++){const i=bI++%BN;pa[i*3]=x;pa[i*3+1]=y;pa[i*3+2]=z;bVel[i*3]=rnd(-2.6,2.6)*spd;bVel[i*3+1]=rnd(1.5,4.5)*spd;bVel[i*3+2]=rnd(-1.8,1)*spd;bLife[i]=rnd(.6,1);c.copy(col(colors[k%colors.length]));ca[i*3]=c.r;ca[i*3+1]=c.g;ca[i*3+2]=c.b}
  burstP.geometry.attributes.color.needsUpdate=true}
-/* debris: leaf scraps, fluttering petals and juice drops, as small spinning instanced quads */
+/* debris: toast crumbs, fluttering shreds of cheese and ham, and juice drops, as small spinning instanced quads */
 const petalTex=ctex(64,64,(x)=>{const g=x.createLinearGradient(0,6,0,58);g.addColorStop(0,'#fff');g.addColorStop(1,'#cfcfcf');x.fillStyle=g;x.beginPath();x.moveTo(32,60);x.bezierCurveTo(4,40,10,6,32,5);x.bezierCurveTo(54,6,60,40,32,60);x.fill()});
 const dropTex=ctex(64,64,(x)=>{const g=x.createRadialGradient(26,24,2,32,32,28);g.addColorStop(0,'#fff');g.addColorStop(.35,'#e4e4e4');g.addColorStop(1,'#9a9a9a');x.fillStyle=g;x.beginPath();x.arc(32,32,27,0,7);x.fill()});
 const DEB={};
@@ -1553,7 +1403,7 @@ function updDebris(dt){for(const k in DEB){const D=DEB[k];if(D.live<=0)continue;
     dmy.position.set(D.p[j],D.p[j+1],D.p[j+2]);dmy.rotation.set(D.r[j],D.r[j+1],D.r[j+2]);dmy.scale.setScalar(c.sz*Math.min(1,D.life[i]*4))}
    dmy.updateMatrix();D.m.setMatrixAt(i,dmy.matrix)}
   dmy.rotation.set(0,0,0);D.m.instanceMatrix.needsUpdate=true;if(!any)D.live--}}
-// rain splashes on the bark (storm level)
+// rain splashes (unused indoors)
 const splashP=makePoints(60,new THREE.PointsMaterial({toneMapped:false,size:.3,map:ringTex,vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));splashP.visible=false;world.add(splashP);noDepth.push(splashP);
 const splashL=new Float32Array(60);
 const AN=1000,ambP=makePoints(AN,new THREE.PointsMaterial({toneMapped:false,size:.15,map:glowTex,vertexColors:true,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));scene.add(ambP);
@@ -1570,7 +1420,7 @@ function setAmbParticles(type){ambType=type;const m=ambP.material,pa=ambP.geomet
 /* ================= ENVIRONMENT APPLY ================= */
 let ENV=ENVS.dawn,envName='';
 const LK=1.05; // ACES tone mapping eats mid-tones, so every environment's lights are lifted by this
-// fit the sun's shadow camera tightly round the highway (x +-4, z +3..-30) and the sloth branch above it
+// fit the sun's shadow camera tightly round the belt (x +-4, z +3..-30) and Chef Toni on the catwalk above it
 const shCam=new THREE.OrthographicCamera(),shInv=new THREE.Matrix4();
 function fitShadow(){const d=sun.position.clone().normalize();sun.target.position.set(0,0,-13.5);sun.position.copy(sun.target.position).addScaledVector(d,46);sun.target.updateMatrixWorld();
  shCam.position.copy(sun.position);shCam.lookAt(sun.target.position);shCam.updateMatrixWorld();shInv.copy(shCam.matrixWorld).invert();
@@ -1580,13 +1430,13 @@ function fitShadow(){const d=sun.position.clone().normalize();sun.target.positio
 function applyEnv(name){
  ENV=ENVS[name];envName=name;const e=ENV;
  skyU.top.value.set(e.top);skyU.mid.value.set(e.mid);skyU.bot.value.set(e.bot);skyU.sunDir.value.set(...e.sun).normalize();skyU.sunC.value.set(e.sunC);skyU.sunI.value=e.sunI??1;skyU.moon.value=e.moon?1:0;skyU.cov.value=e.cov;skyU.cb.value=e.cb;
- scene.fog.color.copy(col(e.fog));scene.fog.near=e.fogF?10:20;scene.fog.far=e.fogF||115;
- hemi.color.copy(col(e.L[0]));hemi.groundColor.copy(col(e.L[1]));hemi.intensity=e.L[2]*LK;sun.color.copy(col(e.L[3]));sun.intensity=e.L[4]*LK;
+ scene.fog.color.copy(col(e.fog));scene.fog.near=e.fogF?30:45;scene.fog.far=e.fogF?150:200;
+ hemi.color.copy(col(e.L[0]));hemi.groundColor.copy(col(e.L[1])).lerp(col('#8a6a4e'),.6);hemi.intensity=e.L[2]*LK;sun.color.copy(col(e.L[3]));sun.intensity=e.L[4]*LK;
  sun.position.set(e.sun[0]*20+4,Math.max(4,e.sun[1]*20+6),8);fitShadow();setGrade(e);
  rim.intensity=e.moon?1.1:.35;rim.color.set(e.moon?0xa8c4ff:0x99ccff);
  stars.visible=!!e.stars;shafts.forEach(s=>{s.visible=!!e.shafts;s.material.uniforms.colr.value.set(e.sunC)});
- mists.forEach((m,i)=>{m.visible=m.userData.on!==false;m.material.color.copy(col(e.fog)).lerp(new THREE.Color(1,1,1),e.moon||e.rain?.05:.12);m.material.opacity=e.rain?.6:e.moon?.4:.36});highway.material.roughness=railMat.roughness=e.rain?.42:1;eagle.visible=!!e.eagle;swarm.forEach(m=>m.visible=!!e.moths);
- setAmbParticles(e.p);setAmbience(e);nextBird=0;splashP.visible=!!e.rain;
+ swarm.forEach(m=>m.visible=!!e.moths);lampGlows.forEach(g=>g.material.opacity=e.moon?.8:e.rain?.7:.45);
+ setAmbParticles(e.p);setAmbience(e);nextBird=0;splashP.visible=false;
 }
 
 /* ================= CAMERA ================= */
@@ -1608,7 +1458,7 @@ function buildComposer(){
  const sz=renderer.getDrawingBufferSize(new THREE.Vector2()),ms=renderer.capabilities.isWebGL2;
  const rt=new (ms?THREE.WebGLMultisampleRenderTarget:THREE.WebGLRenderTarget)(sz.x,sz.y,{minFilter:THREE.LinearFilter,magFilter:THREE.LinearFilter,format:THREE.RGBAFormat,encoding:THREE.sRGBEncoding});
  composer=new THREE.EffectComposer(renderer,rt);composer.addPass(new THREE.RenderPass(scene,camera));
- // depth of field for the menus: focus follows Sloffi
+ // depth of field for the menus: focus follows Chef Toni
  bokehPass=new THREE.BokehPass(scene,camera,{focus:9,aperture:.0006,maxblur:.0065,width:sz.x>>1,height:sz.y>>1});
  const br=bokehPass.render.bind(bokehPass);bokehPass.render=function(...a){const vis=noDepth.map(o=>o.visible);noDepth.forEach(o=>o.visible=false);br(...a);noDepth.forEach((o,i)=>o.visible=vis[i])};
  composer.addPass(bokehPass);
@@ -1707,9 +1557,9 @@ function startLevel(si){
  $('#songname').textContent=`${G1.S.personal?'♥':si+1}. ${songName(G1.S)} · ${TX(DIFFN[G1.diff])}`;
  newSongBus();evI=0;
  const now=AC.currentTime;startAt=now+2.6;
- state='play';sloth.fall=0;sloth.cheer=0;
+ state='play';chef.fall=0;chef.cheer=0;
  const cnt=$('#count');cnt.classList.add('on');
- ['3','2','1','Munch!'].forEach((s,i)=>{setTimeout(()=>{if(state!=='play'||G1.si!==si)return;cnt.innerHTML=`<b>${TX(s)}</b>`;},i*650);INST.clave(now+i*.65,sfxBus,i===3?.6:.4)});
+ ['3','2','1','Cook!'].forEach((s,i)=>{setTimeout(()=>{if(state!=='play'||G1.si!==si)return;cnt.innerHTML=`<b>${TX(s)}</b>`;},i*650);INST.clave(now+i*.65,sfxBus,i===3?.6:.4)});
  setTimeout(()=>cnt.classList.remove('on'),2900);
  clearInterval(schedTimer);schedTimer=setInterval(sched,25);
  updHud(true);
@@ -1723,7 +1573,7 @@ function stopLead(g){try{g.gain.cancelScheduledValues(AC.currentTime);g.gain.set
 /* mesh pools */
 const pools={};
 function getMesh(lane,sp){const k=lane+(sp?'p':'');const pl=pools[k]||(pools[k]=[]);let m=pl.pop();
- if(!m){m=new THREE.Mesh(NOTE_GEO[lane],noteMats[NOTE_KIND[lane]][sp?1:0]);m.castShadow=true;if(sp){const h=new THREE.Sprite(new THREE.SpriteMaterial({toneMapped:false,map:glowTex,color:col('#e0ff80'),transparent:true,opacity:.75,blending:THREE.AdditiveBlending,depthWrite:false}));h.scale.set(1.5,1.5,1);h.position.z=-.08;h.material.opacity=.4;m.add(h)}world.add(m)}
+ if(!m){m=new THREE.Mesh(NOTE_GEO[lane],noteMats[NOTE_KIND[lane]][sp?1:0]);m.castShadow=true;if(sp){const h=new THREE.Sprite(new THREE.SpriteMaterial({toneMapped:false,map:glowTex,color:col('#ffe080'),transparent:true,opacity:.75,blending:THREE.AdditiveBlending,depthWrite:false}));h.scale.set(1.5,1.5,1);h.position.z=-.08;h.material.opacity=.4;m.add(h)}world.add(m)}
  m.visible=true;m.userData.k=k;return m}
 const tailGeo=new THREE.BoxGeometry(.16,.05,1);tailGeo.translate(0,0,-.5);
 const tailMats=LANE_C.map(c=>new THREE.MeshStandardMaterial({color:col(c),emissive:col(c),emissiveIntensity:.15,roughness:.5}));
@@ -1732,15 +1582,15 @@ function getTail(lane){let m=tailPool.pop();if(!m){m=new THREE.Mesh(tailGeo,tail
 function releaseMesh(n){if(n.mesh){n.mesh.visible=false;pools[n.mesh.userData.k].push(n.mesh);n.mesh=null}if(n.tail){n.tail.visible=false;tailPool.push(n.tail);n.tail=null}}
 
 /* ================= PRACTICE LEVEL =================
-   Shown once, before the first song. One leaf at a time slides down and waits on its flower until the
+   Shown once, before the first song. One ingredient at a time rides down and waits in its pan until the
    player taps (or holds) the right pad, so nobody can fail it. Then the song they picked starts. */
 const TUT=[
- {lane:0,text:'A leaf is coming! Tap the <b style="color:#5fd35a">green</b> pad when it lands on the flower.',hint:'Tap'},
- {lane:1,text:'Now the <b style="color:#ff6b6b">red</b> pad. Tap it when the leaf lands.',hint:'Tap'},
- {lane:0,hold:2,text:'This leaf has a long tail. <b>Press and hold</b> the green pad until the tail is all gone.',hint:'Hold'},
+ {lane:0,text:'Bread is coming! Tap the <b style="color:#5fd35a">green</b> pad when it lands in the pan.',hint:'Tap'},
+ {lane:1,text:'Now the <b style="color:#ff6b6b">red</b> pad. Tap it when the cheese lands.',hint:'Tap'},
+ {lane:0,hold:2,text:'This bread has a long tail. <b>Press and hold</b> the green pad until the tail is all gone.',hint:'Hold'},
  {lane:1,hold:2,text:'One more! Hold the red pad until the tail is gone.',hint:'Hold'}
 ];
-const TUT_SPEED=19,TUT_TAIL=7; // units per second the leaf slides; tail units per second of holding
+const TUT_SPEED=19,TUT_TAIL=7; // units per second the ingredient rides; tail units per second of holding
 let tut=null;
 function startTutorial(si,thenPlay){
  initAudio();if(G1){endSong();G1=null}
@@ -1753,7 +1603,7 @@ function startTutorial(si,thenPlay){
 function tutCoach(html,yay){const e=$('#coachTxt');e.innerHTML=html;e.classList.toggle('yay',!!yay)}
 function tutNext(){
  tut.step++;const dots=$$('#coachDots i');dots.forEach((d,i)=>{d.className=i<tut.step?'done':i===tut.step?'on':''});
- if(tut.step>=TUT.length){tut.done=true;tutHint(-1);tutCoach(NAME?TX("You've got it, {n}! Let's play.",{n:escN(NAME)}):TX("You've got it! Let's play."),true);snd('sparkle',AC.currentTime,.55);sloth.cheer=1.5;setTimeout(()=>tutEnd(true),1700);return}
+ if(tut.step>=TUT.length){tut.done=true;tutHint(-1);tutCoach(NAME?TX("You've got it, {n}! Let's play.",{n:escN(NAME)}):TX("You've got it! Let's play."),true);snd('sparkle',AC.currentTime,.55);chef.cheer=1.5;setTimeout(()=>tutEnd(true),1700);return}
  const st=TUT[tut.step];tutCoach((tut.step===0&&NAME?TX('Hi {n}! ',{n:escN(NAME)}):'')+TX(st.text));
  tut.n={lane:st.lane,z:-46,hold:st.hold||0,left:st.hold||0,holding:false,mesh:getMesh(st.lane,false),tail:st.hold?getTail(st.lane):null};
  tutHint(st.lane,st.hint);
@@ -1761,12 +1611,12 @@ function tutNext(){
 function tutHint(lane,label){const h=$('#tapHint');if(lane<0){h.classList.remove('on');return}h.dataset.lane=lane;h.querySelector('b').textContent=TX(label);h.classList.toggle('hold',label==='Hold');h.classList.add('on');tutPlaceHint()}
 function tutPlaceHint(){const h=$('#tapHint');if(!h.classList.contains('on'))return;const pad=padsEl.children[+h.dataset.lane];if(!pad)return;const r=pad.getBoundingClientRect();h.style.left=(r.left+r.width/2)+'px';h.style.top=(r.bottom-Math.min(110,r.height*.35))+'px'}
 function tutYum(n){const t=AC.currentTime;munch(t);lead(t,SONGS[tut.si].root+12+[0,4,7,12][tut.step%4],'marimba',.4,0,leadBus);
- burst(LX[n.lane],.4,0,[LANE_C[n.lane],'#ffffff','#c8f070'],14,1);debris('leaf',LX[n.lane],.4,0,['#7ad84a','#c8f070','#4f9a34'],10);strikes[n.lane].flash=1;
- sloth.chew=.6;const lx=LX[n.lane];sloth.turnT=lx*.2;if(lx<0)sloth.rL=1;else sloth.rR=1}
+ {const k=ITEMS[n.lane].k;burst(LX[n.lane],.4,0,[LANE_C[n.lane],'#ffffff',PC[k][0]],14,1);debris(DEBK[k],LX[n.lane],.4,0,PC[k],10)}strikes[n.lane].flash=1;
+ chef.chew=.6;const lx=LX[n.lane];chef.turnT=lx*.2;if(lx<0)chef.rL=1;else chef.rR=1}
 function tutPress(l){
  const n=tut&&tut.n;if(!n||tut.done)return;
  if(l!==n.lane){snd('tap',AC.currentTime,.25);tutCoach(TX(TUT[tut.step].text)+'<br><span style="opacity:.75;font-size:.85em">'+TX('Try the {c} pad.',{c:TX(n.lane?'red':'green')})+'</span>');return}
- if(n.z<-5){snd('tap',AC.currentTime,.25);tutCoach(TX(n.hold?'Wait for the leaf to reach the flower, then hold!':'Wait for the leaf to reach the flower, then tap!'));return}
+ if(n.z<-5){snd('tap',AC.currentTime,.25);tutCoach(TX(n.hold?'Wait for it to reach the pan, then hold!':'Wait for it to reach the pan, then tap!'));return}
  if(!n.hold){tutYum(n);releaseMesh(n);tut.n=null;tutHint(-1);tutCoach(TX(['Yum!','Munch!','Lovely!'][tut.step%3]),true);setTimeout(()=>{if(tut&&!tut.done)tutNext()},900);return}
  n.holding=true;n.lastT=performance.now();n.z=0;tutHint(n.lane,'Hold');tutCoach(TX('Keep holding…'));if(n.left===n.hold)tutYum(n);
  n.leadG=lead(AC.currentTime,SONGS[tut.si].root+12+[0,4,7,12][tut.step%4],'marimba',.35,n.left+.2,leadBus);
@@ -1810,20 +1660,20 @@ function hit(n,dt){
  const S=G1.stats;n.judged=true;n.hit=true;S.hits++;S.streak++;S.maxStreak=Math.max(S.maxStreak,S.streak);
  const mult=curMult();S.score+=50*mult;
  S.grip=Math.min(1,S.grip+(G1.diff===0?(S.powOn?.055:.04):(S.powOn?.045:.025)));
- const ad=Math.abs(dt),pw=PERFWIN[G1.diff];const j=ad<pw?['Perfect','#c8ff6a']:ad<GREATWIN[G1.diff]?['Great','#ffd23f']:['Good','#f6edd6'];j[0]=TX(j[0]);if(ad<pw)S.perfect++;showJudge(j[0],j[1]);
+ const ad=Math.abs(dt),pw=PERFWIN[G1.diff];const j=ad<pw?['Perfect','#ffe36a']:ad<GREATWIN[G1.diff]?['Great','#ffd23f']:['Good','#f6edd6'];j[0]=TX(j[0]);if(ad<pw)S.perfect++;showJudge(j[0],j[1]);
  const t=AC.currentTime;
  n.leadG=lead(t,n.pitch,G1.timbre,.42,n.dur,leadBus);
- const k=ITEMS[n.lane].k;if(!munch(t,k==='fig'))SFX.pop(t,.25);if(k==='leaf'||k==='liana')snd('rustle',t,.2,rnd(.95,1.12))||SFX.rustle(t,.28);
+ const k=ITEMS[n.lane].k;if(!munch(t,k==='pineapple'))SFX.pop(t,.25);if(k==='bread')snd('rustle',t,.2,rnd(.95,1.12))||SFX.rustle(t,.28);
  const st=strikes[n.lane];st.flash=1;
- const pc={leaf:['#7ad84a','#c8f070','#4f9a34'],redleaf:['#ff5a48','#ff9a7a','#c8303a'],shoot:['#e8f4a0','#ffe066','#a8d050'],liana:['#5ac8a0','#bfe07a','#3a9a6a'],fig:['#4f9a34','#8ac860','#ffb04a']}[k];
+ const pc=PC[k];
  const hx=LX[n.lane];burst(hx,.4,0,pc,S.powOn?16:8,1);
- if(k==='redleaf'||k==='liana')debris('petal',hx,.5,0,pc,9);else debris('leaf',hx,.4,0,pc,10); // scraps of leaf; soft new leaves flutter
+ debris(DEBK[k],hx,.45,0,pc,10); // crumbs, shreds of cheese and ham, juice
  if(ad<pw){pv.set(hx,.3,0).project(camera);finalU.shockC.value.set(pv.x*.5+.5,pv.y*.5+.5);finalU.shockR.value=.01;finalU.shock.value=1} // Perfect: screen-space shockwave
- if(n.sp>=0){const p=G1.phr[n.sp];p.hit++;if(p.hit===p.tot&&!p.bad){S.pow=Math.min(1,S.pow+.25);callout(TX('Moss phrase!'),'#c8ff6a');snd('sparkle',t,.32,1.12)||SFX.chime(t,[84,88,91,96].map(x=>x-12+(G1.S.root%12)))}}
+ if(n.sp>=0){const p=G1.phr[n.sp];p.hit++;if(p.hit===p.tot&&!p.bad){S.pow=Math.min(1,S.pow+.25);callout(TX('Melt phrase!'),'#ffe36a');snd('sparkle',t,.32,1.12)||SFX.chime(t,[84,88,91,96].map(x=>x-12+(G1.S.root%12)))}}
  if(n.dur>0){n.holding=true;G1.holds[n.lane]=n;n.holdBeats=0}else{releaseMesh(n)}
- sloth.chew=.45;{const lx=LX[n.lane];sloth.turnT=lx*.2;if(lx<-.3){if(sloth.rR<.25)sloth.rL=1}else if(lx>.3){if(sloth.rL<.25)sloth.rR=1}else sloth.dip=1}
+ chef.chew=.45;{const lx=LX[n.lane];chef.turnT=lx*.2;if(lx<-.3){if(chef.rR<.25)chef.rL=1}else if(lx>.3){if(chef.rL<.25)chef.rR=1}else chef.dip=1}
  const m=curMult();if(m>G1.lastMult){bumpMult();if(m>1&&m<=4&&!S.powOn)callout(TX('{m}× multiplier',{m}),'#ffd23f')}G1.lastMult=m;
- const msk=(NAME?{25:'25 in a row, {n}!',50:'Leaf legend {n}! 50',100:'100! Canopy champion {n}',150:'150! Go {n}!',200:'200, {n}! Unstoppable',300:'300! {n} the mythical muncher'}:{25:'25 snack streak!',50:'Leaf legend! 50',100:'Canopy king! 100',150:'Sloth supreme! 150',200:'200! Unstoppable',300:'300! Mythical munching'})[S.streak],ms=msk&&TX(msk,{n:NAME});if(ms){callout(ms,'#ffcf4a');sloth.cheer=1.2}
+ const msk=(NAME?{25:'25 in a row, {n}!',50:'Tosti legend {n}! 50',100:'100! Kitchen champion {n}',150:'150! Go {n}!',200:'200, {n}! Unstoppable',300:'300! {n} the mythical muncher'}:{25:'25 in a row!',50:'Tosti legend! 50',100:'Kitchen king! 100',150:'Super chef! 150',200:'200! Unstoppable',300:'300! Mythical munching'})[S.streak],ms=msk&&TX(msk,{n:NAME});if(ms){callout(ms,'#ffcf4a');chef.cheer=1.2}
 }
 function finishHold(n,done){n.holding=false;G1.holds[n.lane]=null;if(!done&&n.leadG)stopLead(n.leadG);if(done){callout2('+'+Math.round(n.holdPts||0))}releaseMesh(n)}
 function miss(n){
@@ -1835,13 +1685,13 @@ function miss(n){
 function overstrum(l){const S=G1.stats;if(songNow()<0)return;snd('tap',AC.currentTime,.28,rnd(.95,1.08))||SFX.snap(AC.currentTime,.18);if(G1.diff===0)return;if(songNow()>0){S.streak=0;G1.lastMult=1}S.grip-=.02;checkFail()}
 function checkFail(){const S=G1.stats;if(G1.gentle){S.grip=Math.max(.15,S.grip);return}if(S.grip<=0){if(save.set.nofail){S.grip=.02;return}S.grip=0;failSong()}}
 function curMult(){const S=G1.stats;return Math.min(4,1+Math.floor(S.streak/10))*(S.powOn?2:1)}
-function activatePower(){if(state!=='play'||!G1)return;const S=G1.stats;if(S.powOn||S.pow<.5)return;S.powOn=true;const t=AC.currentTime;SFX.call(t,.16);snd('sparkle',t,.6)||SFX.whoosh(t,.5,.8);callout(withName('Moss Power!'),'#c8ff6a');shake=.2;camFov+=8;sloth.cheer=1.5;bumpMult()}
+function activatePower(){if(state!=='play'||!G1)return;const S=G1.stats;if(S.powOn||S.pow<.5)return;S.powOn=true;const t=AC.currentTime;SFX.call(t,.16);snd('sparkle',t,.6)||SFX.whoosh(t,.5,.8);callout(withName('Melt Power!'),'#ffe36a');shake=.2;camFov+=8;chef.cheer=1.5;bumpMult()}
 
 /* UI helpers in game */
 let jT=0;
 function showJudge(txt,c){const j=$('#judge');j.textContent=txt;j.style.color=c;j.classList.remove('go');void j.offsetWidth;j.classList.add('go')}
 function callout(txt,c){const e=$('#callout');e.textContent=txt;e.style.color=c||'#ffcf4a';e.classList.remove('go');void e.offsetWidth;e.classList.add('go')}
-function callout2(txt){showJudge(txt,'#c8ff6a')}
+function callout2(txt){showJudge(txt,'#ffe36a')}
 function bumpMult(){const m=$('#mult');m.classList.add('bump');setTimeout(()=>m.classList.remove('bump'),150)}
 let hudCache={};
 function updHud(force){if(!G1)return;const S=G1.stats,m=curMult();
@@ -1911,12 +1761,12 @@ if(IOS)$('#iosTip').hidden=false;
 // logo secret
 let logoTaps=[];$('#logo').addEventListener('pointerdown',()=>{const t=performance.now();logoTaps.push(t);logoTaps=logoTaps.filter(x=>t-x<1800);if(logoTaps.length>=6){logoTaps=[];unlock('gold')}else if(AC)snd('click',AC.currentTime,.35,1.1+logoTaps.length*.08)||SFX.pop(AC.currentTime,.15)});
 
-// title raycasts (moth, long-press sloth)
+// title raycasts (moth, long-press chef)
 const ray=new THREE.Raycaster(),pm=new THREE.Vector2();let holdT=null,holdStart=0;
 $('#gl').addEventListener('pointerdown',e=>{
  if(state!=='title')return;pm.set(e.clientX/innerWidth*2-1,-(e.clientY/innerHeight)*2+1);ray.setFromCamera(pm,camera);
  if(ray.intersectObjects(moths.map(m=>m.userData.hb)).length){unlock('moth');return}
- if(ray.intersectObject(sloth.hit).length){holdStart=performance.now();clearTimeout(holdT);holdT=setTimeout(()=>{if(!save.secrets.slow)toast(TX('Keep holding…'))},1000);sloth.poke=1;if(AC)snd('rustle',AC.currentTime,.3)||SFX.rustle(AC.currentTime,.2)}
+ if(ray.intersectObject(chef.hit).length){holdStart=performance.now();clearTimeout(holdT);holdT=setTimeout(()=>{if(!save.secrets.slow)toast(TX('Keep holding…'))},1000);chef.poke=1;if(AC)snd('rustle',AC.currentTime,.3)||SFX.rustle(AC.currentTime,.2)}
 });
 addEventListener('pointerup',()=>{clearTimeout(holdT);holdStart=0});
 let toastT;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),2600)}
@@ -1968,7 +1818,7 @@ addEventListener('blur',()=>setAway(true));addEventListener('focus',()=>setAway(
 addEventListener('pagehide',()=>setAway(true));addEventListener('pageshow',()=>setAway(awayNow()));
 
 /* win / fail */
-function failSong(){if(G1.failed)return;G1.failed=true;state='fail';endSong();sloth.fall=.001;snd('snap',AC.currentTime,.7,.78)||SFX.snap(AC.currentTime,.6);SFX.whoosh(AC.currentTime+.1,.5,1);
+function failSong(){if(G1.failed)return;G1.failed=true;state='fail';endSong();chef.fall=.001;snd('snap',AC.currentTime,.7,.78)||SFX.snap(AC.currentTime,.6);SFX.whoosh(AC.currentTime+.1,.5,1);
  const p=Math.round(songNow()/G1.end*100);$('#failInfo').textContent=TX('You made it {p}% through {song}.',{p:Math.max(0,p),song:songName(G1.S)});setTimeout(()=>{if(state==='fail')show('fail')},1300)}
 function finishSong(){
  state='win';endSong();const S=G1.stats,total=G1.notes.length,acc=S.hits/total;
@@ -1978,13 +1828,13 @@ function finishSong(){
  if(!SONGS[G1.si].secret&&G1.si+2>save.unlocked&&G1.si<9){save.unlocked=G1.si+2}
  persist();
  if(fc)unlock('maned');if(G1.si===8&&stars===5)unlock('mega');
- sloth.cheer=3;SFX.call(AC.currentTime+.2,.15);SFX.chime(AC.currentTime,[72,76,79,84]);snd('sparkle',AC.currentTime+.05,.4);
+ chef.cheer=3;SFX.call(AC.currentTime+.2,.15);SFX.chime(AC.currentTime,[72,76,79,84]);snd('sparkle',AC.currentTime+.05,.4);
  $('#winBadge').hidden=!fc;$('#winBadge').textContent=TX('Full combo!');
  $('#winTitle').textContent=withName(stars>=5?'Legendary munching!':stars>=4?'Song cleared!':'Song cleared');
  $('#winSong').textContent=`${songName(G1.S)} · ${TX(DIFFN[G1.diff])}`;
  $('#winStars').innerHTML=[0,1,2,3,4].map(i=>`<i class="${i<stars?'on':''}" style="animation-delay:${.25+i*.18}s">★</i>`).join('');
- $('#winStats').innerHTML=[[S.score.toLocaleString(LOC()),newBest?'Score · new best':'Score'],[Math.round(acc*100)+'%','Snacks eaten'],[S.maxStreak,'Best streak'],[`${S.hits}/${total}`,'Hit / total']].map(([b,s])=>`<div class="stat"><b>${b}</b><span>${TX(s)}</span></div>`).join('');
- $('#winFact').innerHTML=TX('Sloth fact: ')+TX(FACTS[Math.floor(Math.random()*FACTS.length)]);
+ $('#winStats').innerHTML=[[S.score.toLocaleString(LOC()),newBest?'Score · new best':'Score'],[Math.round(acc*100)+'%','Ingredients caught'],[S.maxStreak,'Best streak'],[`${S.hits}/${total}`,'Hit / total']].map(([b,s])=>`<div class="stat"><b>${b}</b><span>${TX(s)}</span></div>`).join('');
+ $('#winFact').innerHTML=TX('Tosti fact: ')+TX(FACTS[Math.floor(Math.random()*FACTS.length)]);
  const list=save.hs[G1.si]||[];const qual=S.score>0&&(list.length<5||S.score>list[list.length-1].s);
  $('#initials').style.display=qual?'flex':'none';$('#iniIn').value=save.set.ini||'';G1.hsPending=qual?{s:S.score,st:stars,d:G1.diff}:null;
  const nxt=G1.si+1;$('#nextBtn').style.display=(nxt<10&&songUnlocked(nxt))?'':'none';
@@ -2012,7 +1862,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 /* secrets */
 function renderSecrets(){const got=SECRETS.filter(s=>save.secrets[s.k]).length;$('#secCount').textContent=TX('{got} of {n} found',{got,n:SECRETS.length});
  $('#secList').innerHTML=SECRETS.map(s=>{const g=save.secrets[s.k];return `<div class="sec${g?' got':''}"><div class="ic">${g?'★':'?'}</div><div><b>${TX(g?s.n:'Locked secret')}</b><span>${g?TX('Found!'):TX('Hint: ')+TX(s.h)}</span></div></div>`}).join('');
- const skins=[['brown','Sloffi',true],['gold','Golden fur',save.secrets.gold],['maned','Maned',save.secrets.maned]];
+ const skins=[['brown','Chef whites',true],['gold','Golden jacket',save.secrets.gold],['maned','Head chef',save.secrets.maned]];
  $('#skinChips').innerHTML=skins.map(([k,n,u])=>`<button class="chip${save.skin===k?' on':''}" data-k="${k}" ${u?'':'disabled'}>${TX(u?n:'Locked')}</button>`).join('');
  $$('#skinChips .chip').forEach(c=>c.addEventListener('click',()=>{save.skin=c.dataset.k;persist();applySkin();renderSecrets();}));
  $('#slowRow').style.display=save.secrets.slow?'flex':'none';$('#slowTog').checked=!!save.set.slow;
@@ -2066,10 +1916,10 @@ function updateGame(dt){
  for(let b=b0;bi<beatPool.length;b++){const t=b*G1.beat;if(t-now>tr)break;const z=-(t-now)*spd,m=beatPool[bi++];m.visible=t>=0;m.position.z=z;m.material=(b%barLen===0)?barMat:beatMat}
  for(;bi<beatPool.length;bi++)beatPool[bi].visible=false;
  // power drain
- if(S.powOn){S.pow-=dt*(.5/(16*G1.beat));if(S.pow<=0){S.pow=0;S.powOn=false;callout(TX('Moss faded'),'#9bd94a')}}
+ if(S.powOn){S.pow-=dt*(.5/(16*G1.beat));if(S.pow<=0){S.pow=0;S.powOn=false;callout(TX('Melt faded'),'#ffc83d')}}
  // scroll textures
  hwScroll=now*spd;scrollHighway();
- railMat.emissiveIntensity=S.powOn?.14+Math.sin(T*12)*.08:0;
+ railMat.emissiveIntensity=S.powOn?.3+Math.sin(T*12)*.12:0;
  if(now>G1.end&&state==='play')finishSong();
  updHud();
 }
@@ -2091,15 +1941,14 @@ function frame(){
  if(state==='tut')updateTut(dt);
  frameN++;{const ls=state==='intro'||state==='title'||(state==='levels'&&!(innerHeight<330&&innerWidth>innerHeight)); /* the tiniest landscape phones have no room for it on song select */const any=$('.screen.on.dim:not(#s-intro)');$('#langSw').classList.toggle('on',ls&&!any)}if(camKey==='play'&&(padsDirty||frameN%15===0)){layoutPads();padsDirty=false}
  // environment motion
- const es=state==='pause'?0:.6; // only drifts the floating motes and leaves now; the forest itself is still
- windU.uTime.value=T;mists.forEach((m,i)=>{m.material.map.offset.x=T*(.004+i*.002)+i*.37});
+ const es=state==='pause'?0:.6; // only drifts the floating motes now; the kitchen itself is still
+ windU.uTime.value=T;
  if(!playing&&state!=='pause'){hwScroll+=dt*.5;scrollHighway();beatPool.forEach(b=>b.visible=false)}
- lianas.forEach((l,i)=>{l.rotation.z=Math.sin(T*.5+i)*.012});
  if(nameSign){nameSign.rotation.z=Math.sin(T*.7)*.025;nameSign.rotation.x=Math.sin(T*.53)*.03}
  // strikes
  strikes.forEach((s,i)=>{s.flash=Math.max(0,s.flash-dt*4);const k=s.down?1:0;s.open+=(Math.max(k,s.flash>.5?1:0)-s.open)*(1-Math.exp(-dt*(k?26:9)));
-  const ang=.82-s.open*.74+Math.sin(T*1.7+i)*.03;s.petals.forEach(p=>p.rotation.z=ang);
-  s.g.scale.setScalar(1+k*.08+s.flash*.1);s.ringM.emissiveIntensity=.12+k*.25+s.flash*.45;s.petM.emissiveIntensity=.05+k*.12+s.flash*.28;s.capM.emissiveIntensity=k*.35+s.flash*.6;s.halo.material.opacity=s.flash*.42+k*.12;s.g.position.y=.05-k*.04;
+  s.petals.forEach((p,j)=>p.scale.set(1,.3+s.open*1.2+Math.sin(T*23+j*1.7+i)*.07*(.4+s.open),1));s.petM.opacity=.45+s.open*.5;
+  s.g.scale.setScalar(1+k*.08+s.flash*.1);s.ringM.emissiveIntensity=.12+k*.25+s.flash*.45;s.capM.emissiveIntensity=k*.35+s.flash*.6;s.halo.material.opacity=s.flash*.42+k*.12;s.g.position.y=.05-k*.04;
   if(s.sp>0){s.sp=Math.max(0,s.sp-dt*1.6);s.splat.material.opacity=Math.min(1,s.sp*1.6)*.85;s.splat.scale.setScalar(1.25-s.sp*.45)}});
  // debris, motes and rail energy
  updDebris(dt);
@@ -2123,37 +1972,35 @@ function frame(){
  // lightning
  if(ENV.lightning){nextLight-=dt;if(nextLight<=0){nextLight=rnd(5,12);flashT=.35;if(AC&&state!=='pause')SFX.thunder(AC.currentTime+rnd(.3,1.2))}}
  if(flashT>0){flashT-=dt;const f=flashT>.25||(flashT<.15&&flashT>.1)?1:0;skyU.flash.value=f*.6;hemi.intensity=ENV.L[2]+f*1.6}else if(skyU.flash.value){skyU.flash.value=0;hemi.intensity=ENV.L[2]}
- // eagle
- if(eagle.visible){const a=T*.25;eagle.position.set(Math.cos(a)*30,26+Math.sin(T*.5)*2,-45+Math.sin(a)*18);eagle.rotation.y=-a;eagle.rotation.z=Math.sin(T)*.15}
- // sloth anim
- const SL=sloth,won=state==='win';const beatP=playing?Math.exp(-((((songNow()%G1.beat)+G1.beat)%G1.beat)/G1.beat)*5):0;
- furU.uTime.value=T;setShells();
- SL.body.rotation.z=Math.sin(T*(won?1.4:.8))*(won?.2:.05);SL.body.rotation.x=Math.sin(T*.55)*.03; // a win is a slow, happy sway
+ // chef anim
+ const SL=chef,won=state==='win';const beatP=playing?Math.exp(-((((songNow()%G1.beat)+G1.beat)%G1.beat)/G1.beat)*5):0;
+ SL.body.rotation.z=Math.sin(T*(won?2.4:.9))*(won?.1:.03);SL.body.rotation.x=Math.sin(T*.55)*.02;
  SL.turn+=(SL.turnT-SL.turn)*(1-Math.exp(-dt*5));SL.turnT*=Math.exp(-dt*1.1);SL.dip=Math.max(0,SL.dip-dt*2.8);
  SL.chew=Math.max(0,(SL.chew||0)-dt);
- SL.head.rotation.x=beatP*.12+Math.sin(T*.4)*.04+Math.sin(SL.dip*Math.PI)*.28+(SL.chew>0?Math.sin(T*24)*.035:0);
- SL.head.rotation.y=SL.turn;SL.head.rotation.z=Math.sin(T*.6)*.1+(SL.poke||0)*.2+(won?Math.sin(T*1.4+.6)*.12:0);
+ SL.head.rotation.x=beatP*.1+Math.sin(T*.4)*.04+Math.sin(SL.dip*Math.PI)*.25+(SL.chew>0?Math.sin(T*24)*.03:0);
+ SL.head.rotation.y=SL.turn;SL.head.rotation.z=Math.sin(T*.6)*.06+(SL.poke||0)*.2+(won?Math.sin(T*2.4+.6)*.1:0);
  if(SL.poke){SL.poke=Math.max(0,SL.poke-dt*2)}
- SL.blinkT-=dt;if(SL.blinkT<0){SL.blinkT=rnd(3,6);SL.blink=.14}SL.blink=Math.max(0,SL.blink-dt);{const ey=SL.blink>0?.1:1;SL.eyes.forEach(e=>e.scale.y=ey)}
- SL.mouth.scale.set(1,1+Math.max(0,Math.sin(T*28))*(SL.chew>0?2.2:0),1);
- SL.legL.rotation.x=Math.sin(T*1.1)*.18+beatP*.15;SL.legR.rotation.x=Math.sin(T*1.1+1.6)*.18+beatP*.15;
+ SL.blinkT-=dt;if(SL.blinkT<0){SL.blinkT=rnd(3,6);SL.blink=.14}SL.blink=Math.max(0,SL.blink-dt);{const ey=SL.blink>0?.1:1;SL.eyes.forEach(e=>e.scale.y=ey*(e.geometry.parameters.radius>.03?1.15:1))}
+ SL.mouth.scale.set(1.3,.4+Math.max(0,Math.sin(T*28))*(SL.chew>0?.9:0),.5);
+ SL.legL.rotation.x=beatP*.08;SL.legR.rotation.x=-beatP*.08;
  SL.cheer=Math.max(0,(SL.cheer||0)-dt);
- // reach and munch: the arm nearest the snack lets go, swings down and comes back
+ // reach: the arm nearest the ingredient swings out and forward, then back. Cheering throws both arms up.
  SL.rL=Math.max(0,SL.rL-dt*2.7);SL.rR=Math.max(0,SL.rR-dt*2.7);
- {const a=Math.pow(Math.sin(SL.rL*Math.PI),.8),b=Math.pow(Math.sin(SL.rR*Math.PI),.8);SL.armL.rotation.set(a*1.15,0,a*.3);SL.armR.rotation.set(b*1.15,0,-b*.3)}
- const pw=playing&&G1.stats.powOn;furU.uMoss.value+=((pw?1:0)-furU.uMoss.value)*(1-Math.exp(-dt*4));SL.tuftMat.emissiveIntensity=pw?.3+Math.sin(T*8)*.1:0;
- if(SL.fall){SL.fall+=dt;const f=SL.fall,w=Math.min(1,f*2); // loose, ragdoll-ish tumble
+ {const a=Math.pow(Math.sin(SL.rL*Math.PI),.8),b=Math.pow(Math.sin(SL.rR*Math.PI),.8),up=Math.min(1,SL.cheer*2)*(.8+Math.sin(T*9)*.2);
+  SL.armL.rotation.set(-a*1.2,0,-.12-a*.4-up*2.3);SL.armR.rotation.set(-b*1.2,0,.12+b*.4+up*2.3)}
+ const pw=playing&&G1.stats.powOn;SL.mats.jacketMat.emissiveIntensity+=((pw?.28+Math.sin(T*8)*.1:0)-SL.mats.jacketMat.emissiveIntensity)*(1-Math.exp(-dt*6));
+ if(SL.fall){SL.fall+=dt;const f=SL.fall,w=Math.min(1,f*2); // slips off the catwalk in a loose tumble
   SL.root.position.y=SB.y-Math.pow(f,2)*6;SL.root.rotation.z=f*1.8+Math.sin(f*7)*.25;SL.root.rotation.x=Math.sin(f*5)*.35*w;
-  SL.armL.rotation.set(.5+Math.sin(f*11)*.8*w,0,.5*w+Math.sin(f*9)*.5*w);SL.armR.rotation.set(.5+Math.sin(f*10+2)*.8*w,0,-.5*w+Math.sin(f*8+1)*.5*w);
+  SL.armL.rotation.set(.5+Math.sin(f*11)*.8*w,0,-.5*w-Math.sin(f*9)*.5*w);SL.armR.rotation.set(.5+Math.sin(f*10+2)*.8*w,0,.5*w+Math.sin(f*8+1)*.5*w);
   SL.legL.rotation.x=Math.sin(f*12)*.7;SL.legR.rotation.x=Math.sin(f*11+2)*.7;SL.head.rotation.x=Math.sin(f*8)*.3;if(SL.fall>3.5)SL.fall=3.5}
- else{SL.root.position.y=SB.y+Math.abs(Math.sin(T*6))*SL.cheer*.15;SL.root.rotation.z=0;SL.root.rotation.x=0}
+ else{SL.root.position.y=SB.y+beatP*.04+Math.abs(Math.sin(T*6))*SL.cheer*.15;SL.root.rotation.z=0;SL.root.rotation.x=0}
  if(state==='title'&&holdStart&&performance.now()-holdStart>3000){holdStart=0;clearTimeout(holdT);unlock('slow')}
  // moths
  const cen=tmpV.set(SB.x,SB.y-2.6,SB.z);
  moths.forEach((m,i)=>{const u=m.userData,a=T*u.sp+u.ph;m.position.set(cen.x+Math.sin(a)*u.rad,cen.y+Math.cos(a*1.3)*1+.3,cen.z+.8+Math.cos(a)*u.rad*.6);m.rotation.y=a+Math.PI/2;const f=Math.sin(T*30+i)*.9;u.L.rotation.y=f;u.R.rotation.y=-f});
  if(ENV.moths)swarm.forEach((m,i)=>{const u=m.userData,a=T*u.sp*.6+u.ph;m.position.set(Math.sin(a+i)*(6+i%5*2),3+Math.sin(a*1.7)*2+i%4,-10-i*1.6+Math.cos(a)*3);m.rotation.y=a;const f=Math.sin(T*26+i)*.9;u.L.rotation.y=f;u.R.rotation.y=-f});
- // birds / ambience
- if(AC&&AC.state==='running'&&ENV.birds&&state!=='intro'){if(AC.currentTime>nextBird){if(nextBird)BIRD[ENV.birds[Math.random()*ENV.birds.length|0]](AC.currentTime+.05);nextBird=AC.currentTime+rnd(2,6)}
+ // kitchen sounds / ambience
+ if(AC&&AC.state==='running'&&ENV.snd&&state!=='intro'){if(AC.currentTime>nextBird){if(nextBird)KIT[ENV.snd[Math.random()*ENV.snd.length|0]](AC.currentTime+.05);nextBird=AC.currentTime+rnd(2,6)}
   if(ambNodes.wind)ambNodes.wind.gain.value=.04+Math.sin(T*.3)*.02+Math.sin(T*1.1)*.01}
  // render
  skyU.time.value=T;finalU.time.value=T;
@@ -2170,13 +2017,13 @@ function applyQuality(){
  qualityHooks.forEach(f=>f(hi));resize();
  gfxInfo();
 }
-function gfxInfo(){const gi=$('#gfxInfo'),hi=Q.hi;if(gi)gi.textContent=save.set.gfx===0?TX('Auto is using {q} on this device.',{q:TX(hi?'High':'Low')}):TX(hi?'High: bloom, soft shadows, thick fur and depth of field.':'Low: fastest. No bloom or real shadows, thinner fur.');
+function gfxInfo(){const gi=$('#gfxInfo'),hi=Q.hi;if(gi)gi.textContent=save.set.gfx===0?TX('Auto is using {q} on this device.',{q:TX(hi?'High':'Low')}):TX(hi?'High: bloom, soft shadows and depth of field.':'Low: fastest. No bloom or real shadows.');
 }
 applyQuality();
-function nameTexts(){document.title=NAME?TX('Tosti Hero for {n}',{n:NAME}):TX("Tosti Hero: Sloffi's Slow Jam");document.documentElement.lang=LANG;
- $$('.logo small').forEach(e=>e.textContent=NAME?TX("Sloffi's Slow Jam with {n}",{n:NAME}):TX("Sloffi's Slow Jam"));
+function nameTexts(){document.title=NAME?TX('Tosti Hero for {n}',{n:NAME}):TX("Tosti Hero: Chef Toni's Tosti Jam");document.documentElement.lang=LANG;
+ $$('.logo small').forEach(e=>e.textContent=NAME?TX("Chef Toni's Tosti Jam with {n}",{n:NAME}):TX("Chef Toni's Tosti Jam"));
  $('#introTap').textContent=NAME?TX('Tap to start, {n}',{n:NAME}):TX('Tap to start');
- $('#s-fail .fact').textContent=NAME?TX('Sloths fall from trees about once a week, and can survive falls of up to 100 feet. Sloffi will be fine. Try again, {n}.',{n:NAME}):TX('Sloths fall from trees about once a week, and can survive falls of up to 100 feet. Sloffi will be fine. Try again.')}
+ $('#s-fail .fact').textContent=NAME?TX('Even the best chefs slip on a bit of butter now and then. Chef Toni is fine. Try again, {n}.',{n:NAME}):TX('Even the best chefs slip on a bit of butter now and then. Chef Toni is fine. Try again.')}
 /* switch language: swap the page text, then redraw whatever is built from code */
 function applyLang(){translatePage();nameTexts();renderItems();
  $('#keyRow .key')&&($('#keyRow').lastElementChild.textContent=TX('or 1 to 5'));
@@ -2202,7 +2049,7 @@ Promise.race([
 ]).then(()=>{gameReady=true;$('#loader').classList.add('done');setTimeout(()=>{$('#loader').hidden=true;$('#introTap').hidden=false},300)});
 $$('[data-lang]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();setLang(b.dataset.lang)}));
 ['pointerdown','touchend'].forEach(ev=>$('#langSw').addEventListener(ev,e=>e.stopPropagation())); // tapping the switch on the first screen doesn't start the game
-window.__th={setLang,get LANG(){return LANG},TX,NAME,get canopy(){return canopy},THREE,get tut(){return tut},Q,renderer,scene,camera,sloth,setQ:g=>{save.set.gfx=g;applyQuality()},buildSong,SONGS,travelFor,lanesFor,get state(){return state},startLevel,get G(){return G1},press,release,unlock,go,introGo,save:()=>save,songNow};
+window.__th={setLang,get LANG(){return LANG},TX,NAME,THREE,get tut(){return tut},Q,renderer,scene,camera,chef,setQ:g=>{save.set.gfx=g;applyQuality()},buildSong,SONGS,travelFor,lanesFor,get state(){return state},startLevel,get G(){return G1},press,release,unlock,go,introGo,save:()=>save,songNow};
 }
 </script>
 </body>
