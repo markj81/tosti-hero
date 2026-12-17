@@ -1,0 +1,21 @@
+{
+  "steps": [
+    {"viewport": "1280x800"},
+    {"goto": "/?name=chloe%3C3"},
+    {"waitFor": "window.__th && !document.querySelector('#introTap').hidden", "timeout": 30000},
+    {"expect": "__th.NAME === 'Chloe'", "label": "?name=chloe<3 is cleaned to letters and capitalised"},
+    {"expect": "JSON.parse(localStorage.getItem('tostihero_v1')).name === 'Chloe'", "label": "the name is saved on this device"},
+    {"click": "#s-intro", "label": "Tap to start"},
+    {"waitFor": "__th.state === 'title'", "timeout": 10000},
+    {"click": "[data-go=levels]"},
+    {"waitFor": "__th.state === 'levels' && document.querySelector('#playBtn').offsetParent", "timeout": 10000},
+    {"expect": "/Chloe/.test(document.querySelector('#cards').textContent)", "label": "a song of her own is on the song list"},
+    {"shot": "levels-with-her-song"},
+    {"goto": "/"},
+    {"waitFor": "window.__th && !document.querySelector('#introTap').hidden", "timeout": 30000},
+    {"expect": "__th.NAME === 'Chloe'", "label": "the name survives a visit without ?name="},
+    {"goto": "/?name="},
+    {"waitFor": "window.__th && !document.querySelector('#introTap').hidden", "timeout": 30000},
+    {"expect": "__th.NAME === '' && !('name' in JSON.parse(localStorage.getItem('tostihero_v1')))", "label": "?name= on its own clears it"}
+  ]
+}

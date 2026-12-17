@@ -1,0 +1,23 @@
+{
+  "steps": [
+    {"viewport": "1280x800"},
+    {"goto": "/?lang=nl"},
+    {"waitFor": "window.__th && !document.querySelector('#introTap').hidden", "timeout": 30000},
+    {"expect": "__th.LANG === 'nl' && document.documentElement.lang === 'nl' && !/tap/i.test(document.querySelector('#introTap').textContent)", "label": "?lang=nl starts in Dutch"},
+    {"shot": "intro-dutch"},
+    {"click": "#langSw [data-lang=en]", "label": "tap EN on the switch"},
+    {"expect": "__th.LANG === 'en' && /tap/i.test(document.querySelector('#introTap').textContent) && __th.state === 'intro'", "label": "words switch to English and the game does not start"},
+    {"click": "#s-intro", "label": "Tap to start"},
+    {"waitFor": "__th.state === 'title'", "timeout": 10000},
+    {"click": "[data-go=settings]", "label": "open Settings"},
+    {"waitFor": "document.querySelector('#s-settings.on')", "timeout": 10000},
+    {"expect": "getComputedStyle(document.querySelector('#langSw')).display === 'none' || !document.querySelector('#langSw').classList.contains('on')", "label": "the corner switch hides on panels"},
+    {"click": "#langSeg [data-lang=nl]", "label": "pick Nederlands in Settings"},
+    {"expect": "__th.LANG === 'nl' && document.querySelector('#s-settings h2').textContent.trim() !== 'Settings'", "label": "Settings itself turns Dutch"},
+    {"shot": "settings-dutch"},
+    {"expect": "JSON.parse(localStorage.getItem('tostihero_v1')).set.lang === 'nl'", "label": "the choice is saved"},
+    {"goto": "/"},
+    {"waitFor": "window.__th && !document.querySelector('#introTap').hidden", "timeout": 30000},
+    {"expect": "__th.LANG === 'nl'", "label": "Dutch survives a reload"}
+  ]
+}
